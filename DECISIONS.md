@@ -129,6 +129,12 @@ Spatial Index 프로젝트에서 확정된 결정과, Claude가 기본값으로 
 | D-109 | 2026-12-18 | Vercel 환경 변수(DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET)는 Production·Preview에 Sensitive로 등록하고, 로컬은 .env를 쓴다 | 대시보드에서도 값이 보이지 않게 함 | Claude 기본값 |
 | D-110 | 2026-12-18 | vitest 설치를 위해 @types/node를 ^20에서 ^24로 올린다 | vitest 5가 @types/node 22 이상을 요구, 실행 환경은 Node 26 | Claude 기본값 |
 | D-111 | 2026-12-18 | 화면 디자인을 '인덱스 수첩'으로 바꾼다: 옅은 종이 바탕 위 흰 종이 한 장, 세로 칸과 가는 선, 세리프 제목(Cormorant Garamond·Noto Serif KR), 번호 탭이 붙은 인터랙티브 이미지 카드. 히어로 배경(bg.jpg)은 지우고 시안 이미지 1~9번과 로고만 쓴다. D-104를 대신한다 | 사용자가 새 레퍼런스(카드 격자형 웹 시안) 제공 | 사용자 (세부는 Claude 기본값) |
+| D-112 | 2026-12-18 | 태그 목록은 TAXONOMY.md의 표를 직접 읽어 만든다(`npm run taxonomy:build` → lib/taxonomy/taxonomy.json, `taxonomy:seed`로 DB 반영, `taxonomy:check`로 문서·json·DB 개수 비교). 문서에서 빠진 태그는 DB에서 지우지 않는다 | 손으로 옮겨 적는 실수 방지, 문서가 기준 | Claude 기본값 |
+| D-113 | 2026-12-18 | 레퍼런스 표 이름은 `reference_items`(SQL 예약어 references 회피)로 하고, 자동 증가 id를 화면의 고유 번호(No. 001)로 쓴다. 지운 번호는 다시 쓰지 않는다 | 사용자 요청 "고유 번호" | Claude 기본값 |
+| D-114 | 2026-12-18 | 레퍼런스 삭제는 실제 삭제(연결된 출처·태그·Credits 함께 삭제)로 하고, 분석 기록(analysis_jobs)은 사용량 계산을 위해 연결만 끊고 남긴다 | PRD 9번 삭제, 사용량 한도 기록 유지 | Claude 기본값 |
+| D-115 | 2026-12-18 | 중복 판정을 DB에서도 막는다: 이미지 URL·이미지 해시는 전체에서 유일, 이미지 없는 링크는 페이지 URL이 유일 | PRD Must 1 중복 규칙을 코드로도 검증 | Claude 기본값 |
+| D-116 | 2026-12-18 | 한국어 검색어는 태그 표의 괄호 안 문구를 쉼표로 나눠 넣고, 숫자만 있는 연도 범위(예: 1945–1970)는 검색어에서 뺀다 | 검색어로 쓸모없는 값 제외 | Claude 기본값 |
+| D-117 | 2026-12-18 | 로그인 후 상단에 Tags 메뉴(태그 색인 화면)를 둔다. 태그 확인과 이후 태그 수정 때 고를 목록으로 쓴다 | PLAN 3번 확인 화면, 검색 편의 | Claude 기본값 |
 
 ## 미결 사항
 

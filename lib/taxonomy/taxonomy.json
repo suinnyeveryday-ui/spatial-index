@@ -1,0 +1,6046 @@
+{
+ "version": "v0.1",
+ "layers": [
+  {
+   "id": "physical",
+   "name": "Physical",
+   "sort": 0
+  },
+  {
+   "id": "perceptual",
+   "name": "Perceptual",
+   "sort": 1
+  },
+  {
+   "id": "experiential",
+   "name": "Experiential",
+   "sort": 2
+  },
+  {
+   "id": "contextual",
+   "name": "Contextual",
+   "sort": 3
+  }
+ ],
+ "attributes": [
+  {
+   "id": "physical.material",
+   "layerId": "physical",
+   "name": "Material",
+   "scope": "common",
+   "refType": null,
+   "sort": 0
+  },
+  {
+   "id": "physical.finish",
+   "layerId": "physical",
+   "name": "Finish",
+   "scope": "common",
+   "refType": null,
+   "sort": 1
+  },
+  {
+   "id": "physical.structure",
+   "layerId": "physical",
+   "name": "Structure",
+   "scope": "common",
+   "refType": null,
+   "sort": 2
+  },
+  {
+   "id": "physical.form",
+   "layerId": "physical",
+   "name": "Form",
+   "scope": "common",
+   "refType": null,
+   "sort": 3
+  },
+  {
+   "id": "perceptual.light",
+   "layerId": "perceptual",
+   "name": "Light",
+   "scope": "common",
+   "refType": null,
+   "sort": 4
+  },
+  {
+   "id": "perceptual.colour",
+   "layerId": "perceptual",
+   "name": "Colour",
+   "scope": "common",
+   "refType": null,
+   "sort": 5
+  },
+  {
+   "id": "perceptual.density",
+   "layerId": "perceptual",
+   "name": "Density",
+   "scope": "common",
+   "refType": null,
+   "sort": 6
+  },
+  {
+   "id": "perceptual.texture",
+   "layerId": "perceptual",
+   "name": "Texture",
+   "scope": "common",
+   "refType": null,
+   "sort": 7
+  },
+  {
+   "id": "perceptual.contrast",
+   "layerId": "perceptual",
+   "name": "Contrast",
+   "scope": "common",
+   "refType": null,
+   "sort": 8
+  },
+  {
+   "id": "experiential.atmosphere",
+   "layerId": "experiential",
+   "name": "Atmosphere",
+   "scope": "common",
+   "refType": null,
+   "sort": 9
+  },
+  {
+   "id": "experiential.intimacy",
+   "layerId": "experiential",
+   "name": "Intimacy",
+   "scope": "common",
+   "refType": null,
+   "sort": 10
+  },
+  {
+   "id": "experiential.openness",
+   "layerId": "experiential",
+   "name": "Openness",
+   "scope": "common",
+   "refType": null,
+   "sort": 11
+  },
+  {
+   "id": "experiential.spatial_tension",
+   "layerId": "experiential",
+   "name": "Spatial Tension",
+   "scope": "common",
+   "refType": null,
+   "sort": 12
+  },
+  {
+   "id": "contextual.program",
+   "layerId": "contextual",
+   "name": "Program",
+   "scope": "common",
+   "refType": null,
+   "sort": 13
+  },
+  {
+   "id": "contextual.period",
+   "layerId": "contextual",
+   "name": "Period",
+   "scope": "common",
+   "refType": null,
+   "sort": 14
+  },
+  {
+   "id": "contextual.style",
+   "layerId": "contextual",
+   "name": "Style",
+   "scope": "common",
+   "refType": null,
+   "sort": 15
+  },
+  {
+   "id": "contextual.region",
+   "layerId": "contextual",
+   "name": "Region",
+   "scope": "common",
+   "refType": null,
+   "sort": 16
+  },
+  {
+   "id": "contextual.design_context",
+   "layerId": "contextual",
+   "name": "Design Context",
+   "scope": "common",
+   "refType": null,
+   "sort": 17
+  },
+  {
+   "id": "space.spatial_configuration",
+   "layerId": "physical",
+   "name": "Spatial Configuration",
+   "scope": "type",
+   "refType": "space",
+   "sort": 18
+  },
+  {
+   "id": "space.threshold",
+   "layerId": "experiential",
+   "name": "Threshold",
+   "scope": "type",
+   "refType": "space",
+   "sort": 19
+  },
+  {
+   "id": "material.pattern",
+   "layerId": "perceptual",
+   "name": "Pattern",
+   "scope": "type",
+   "refType": "material",
+   "sort": 20
+  },
+  {
+   "id": "material.format",
+   "layerId": "physical",
+   "name": "Format",
+   "scope": "type",
+   "refType": "material",
+   "sort": 21
+  },
+  {
+   "id": "graphic.typography",
+   "layerId": "perceptual",
+   "name": "Typography",
+   "scope": "type",
+   "refType": "graphic",
+   "sort": 22
+  },
+  {
+   "id": "graphic.composition",
+   "layerId": "perceptual",
+   "name": "Composition",
+   "scope": "type",
+   "refType": "graphic",
+   "sort": 23
+  },
+  {
+   "id": "graphic.medium",
+   "layerId": "contextual",
+   "name": "Medium",
+   "scope": "type",
+   "refType": "graphic",
+   "sort": 24
+  },
+  {
+   "id": "object.object_category",
+   "layerId": "contextual",
+   "name": "Object Category",
+   "scope": "type",
+   "refType": "object",
+   "sort": 25
+  },
+  {
+   "id": "object.construction",
+   "layerId": "physical",
+   "name": "Construction",
+   "scope": "type",
+   "refType": "object",
+   "sort": 26
+  },
+  {
+   "id": "archive.document",
+   "layerId": "contextual",
+   "name": "Document",
+   "scope": "type",
+   "refType": "archive",
+   "sort": 27
+  },
+  {
+   "id": "concept.abstract_quality",
+   "layerId": "perceptual",
+   "name": "Abstract Quality",
+   "scope": "type",
+   "refType": "concept",
+   "sort": 28
+  },
+  {
+   "id": "concept.source_medium",
+   "layerId": "contextual",
+   "name": "Source Medium",
+   "scope": "type",
+   "refType": "concept",
+   "sort": 29
+  }
+ ],
+ "axes": [
+  {
+   "id": "physical.material.material_appearance",
+   "attributeId": "physical.material",
+   "name": "Material Appearance",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 3,
+   "hasMixTag": false,
+   "sort": 0
+  },
+  {
+   "id": "physical.material.material_family",
+   "attributeId": "physical.material",
+   "name": "Material Family",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "multi",
+   "maxCount": 3,
+   "hasMixTag": false,
+   "sort": 1
+  },
+  {
+   "id": "physical.finish.surface_sheen",
+   "attributeId": "physical.finish",
+   "name": "Surface Sheen",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 2
+  },
+  {
+   "id": "physical.finish.surface_condition",
+   "attributeId": "physical.finish",
+   "name": "Surface Condition",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 3
+  },
+  {
+   "id": "physical.finish.finish_process",
+   "attributeId": "physical.finish",
+   "name": "Finish Process",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 4
+  },
+  {
+   "id": "physical.structure.structural_expression",
+   "attributeId": "physical.structure",
+   "name": "Structural Expression",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 5
+  },
+  {
+   "id": "physical.structure.ceiling_form",
+   "attributeId": "physical.structure",
+   "name": "Ceiling Form",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 6
+  },
+  {
+   "id": "physical.structure.structural_system",
+   "attributeId": "physical.structure",
+   "name": "Structural System",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 7
+  },
+  {
+   "id": "physical.form.form_language",
+   "attributeId": "physical.form",
+   "name": "Form Language",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": true,
+   "sort": 8
+  },
+  {
+   "id": "physical.form.massing",
+   "attributeId": "physical.form",
+   "name": "Massing",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 9
+  },
+  {
+   "id": "physical.form.edge_profile",
+   "attributeId": "physical.form",
+   "name": "Edge & Profile",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 10
+  },
+  {
+   "id": "physical.form.geometric_motif",
+   "attributeId": "physical.form",
+   "name": "Geometric Motif",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 11
+  },
+  {
+   "id": "perceptual.light.source",
+   "attributeId": "perceptual.light",
+   "name": "Source",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": true,
+   "sort": 12
+  },
+  {
+   "id": "perceptual.light.distribution",
+   "attributeId": "perceptual.light",
+   "name": "Distribution",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 13
+  },
+  {
+   "id": "perceptual.light.delivery",
+   "attributeId": "perceptual.light",
+   "name": "Delivery",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 14
+  },
+  {
+   "id": "perceptual.light.brightness",
+   "attributeId": "perceptual.light",
+   "name": "Brightness",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 15
+  },
+  {
+   "id": "perceptual.light.pattern",
+   "attributeId": "perceptual.light",
+   "name": "Pattern",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 16
+  },
+  {
+   "id": "perceptual.colour.hue",
+   "attributeId": "perceptual.colour",
+   "name": "Hue",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 3,
+   "hasMixTag": false,
+   "sort": 17
+  },
+  {
+   "id": "perceptual.colour.saturation",
+   "attributeId": "perceptual.colour",
+   "name": "Saturation",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 18
+  },
+  {
+   "id": "perceptual.colour.temperature",
+   "attributeId": "perceptual.colour",
+   "name": "Temperature",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 19
+  },
+  {
+   "id": "perceptual.colour.value",
+   "attributeId": "perceptual.colour",
+   "name": "Value",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 20
+  },
+  {
+   "id": "perceptual.colour.palette_strategy",
+   "attributeId": "perceptual.colour",
+   "name": "Palette Strategy",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 21
+  },
+  {
+   "id": "perceptual.density.visual_density",
+   "attributeId": "perceptual.density",
+   "name": "Visual Density",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 22
+  },
+  {
+   "id": "perceptual.density.arrangement",
+   "attributeId": "perceptual.density",
+   "name": "Arrangement",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 23
+  },
+  {
+   "id": "perceptual.density.repetition",
+   "attributeId": "perceptual.density",
+   "name": "Repetition",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 24
+  },
+  {
+   "id": "perceptual.texture.surface_texture",
+   "attributeId": "perceptual.texture",
+   "name": "Surface Texture",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 25
+  },
+  {
+   "id": "perceptual.texture.texture_scale",
+   "attributeId": "perceptual.texture",
+   "name": "Texture Scale",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 26
+  },
+  {
+   "id": "perceptual.texture.texture_variety",
+   "attributeId": "perceptual.texture",
+   "name": "Texture Variety",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": true,
+   "sort": 27
+  },
+  {
+   "id": "perceptual.contrast.contrast_type",
+   "attributeId": "perceptual.contrast",
+   "name": "Contrast Type",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 28
+  },
+  {
+   "id": "perceptual.contrast.contrast_level",
+   "attributeId": "perceptual.contrast",
+   "name": "Contrast Level",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 29
+  },
+  {
+   "id": "experiential.atmosphere.mood",
+   "attributeId": "experiential.atmosphere",
+   "name": "Mood",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 30
+  },
+  {
+   "id": "experiential.intimacy.human_scale",
+   "attributeId": "experiential.intimacy",
+   "name": "Human Scale",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 31
+  },
+  {
+   "id": "experiential.openness.spatial_enclosure",
+   "attributeId": "experiential.openness",
+   "name": "Spatial Enclosure",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 32
+  },
+  {
+   "id": "experiential.openness.view_relation",
+   "attributeId": "experiential.openness",
+   "name": "View Relation",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 33
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic",
+   "attributeId": "experiential.spatial_tension",
+   "name": "Spatial Dynamic",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 34
+  },
+  {
+   "id": "contextual.program.use_cues",
+   "attributeId": "contextual.program",
+   "name": "Use Cues",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 3,
+   "hasMixTag": false,
+   "sort": 35
+  },
+  {
+   "id": "contextual.program.program",
+   "attributeId": "contextual.program",
+   "name": "Program",
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 36
+  },
+  {
+   "id": "contextual.period.period",
+   "attributeId": "contextual.period",
+   "name": "Period",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 37
+  },
+  {
+   "id": "contextual.style.style",
+   "attributeId": "contextual.style",
+   "name": "Style",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 38
+  },
+  {
+   "id": "contextual.region.region",
+   "attributeId": "contextual.region",
+   "name": "Region",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 39
+  },
+  {
+   "id": "contextual.design_context.project_type",
+   "attributeId": "contextual.design_context",
+   "name": "Project Type",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 40
+  },
+  {
+   "id": "space.spatial_configuration.plan_type",
+   "attributeId": "space.spatial_configuration",
+   "name": "Plan Type",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 41
+  },
+  {
+   "id": "space.spatial_configuration.section_type",
+   "attributeId": "space.spatial_configuration",
+   "name": "Section Type",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 42
+  },
+  {
+   "id": "space.threshold.threshold_type",
+   "attributeId": "space.threshold",
+   "name": "Threshold Type",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 43
+  },
+  {
+   "id": "material.pattern.natural_pattern",
+   "attributeId": "material.pattern",
+   "name": "Natural Pattern",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 44
+  },
+  {
+   "id": "material.pattern.applied_pattern",
+   "attributeId": "material.pattern",
+   "name": "Applied Pattern",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 45
+  },
+  {
+   "id": "material.format.module",
+   "attributeId": "material.format",
+   "name": "Module",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 46
+  },
+  {
+   "id": "graphic.typography.typeface_class",
+   "attributeId": "graphic.typography",
+   "name": "Typeface Class",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 47
+  },
+  {
+   "id": "graphic.composition.layout",
+   "attributeId": "graphic.composition",
+   "name": "Layout",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 48
+  },
+  {
+   "id": "graphic.medium.format",
+   "attributeId": "graphic.medium",
+   "name": "Format",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 49
+  },
+  {
+   "id": "graphic.medium.print_technique",
+   "attributeId": "graphic.medium",
+   "name": "Print Technique",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 50
+  },
+  {
+   "id": "object.object_category.category",
+   "attributeId": "object.object_category",
+   "name": "Category",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 51
+  },
+  {
+   "id": "object.construction.visible_joinery",
+   "attributeId": "object.construction",
+   "name": "Visible Joinery",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 52
+  },
+  {
+   "id": "object.construction.joinery_technique",
+   "attributeId": "object.construction",
+   "name": "Joinery Technique",
+   "evidence": [
+    "metadata"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 53
+  },
+  {
+   "id": "archive.document.document_type",
+   "attributeId": "archive.document",
+   "name": "Document Type",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 54
+  },
+  {
+   "id": "archive.document.reproduction",
+   "attributeId": "archive.document",
+   "name": "Reproduction",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 55
+  },
+  {
+   "id": "concept.abstract_quality.quality",
+   "attributeId": "concept.abstract_quality",
+   "name": "Quality",
+   "evidence": [
+    "interpretive"
+   ],
+   "selection": "multi",
+   "maxCount": 2,
+   "hasMixTag": false,
+   "sort": 56
+  },
+  {
+   "id": "concept.source_medium.medium",
+   "attributeId": "concept.source_medium",
+   "name": "Medium",
+   "evidence": [
+    "visual"
+   ],
+   "selection": "single",
+   "maxCount": 1,
+   "hasMixTag": false,
+   "sort": 57
+  }
+ ],
+ "tags": [
+  {
+   "id": "physical.material.material_appearance.wood_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Wood-like",
+   "labelKo": "목재 느낌",
+   "synonymsKo": [
+    "목재 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 0
+  },
+  {
+   "id": "physical.material.material_appearance.stone_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Stone-like",
+   "labelKo": "석재 느낌",
+   "synonymsKo": [
+    "석재 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 1
+  },
+  {
+   "id": "physical.material.material_appearance.metal_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Metal-like",
+   "labelKo": "금속 느낌",
+   "synonymsKo": [
+    "금속 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 2
+  },
+  {
+   "id": "physical.material.material_appearance.concrete_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Concrete-like",
+   "labelKo": "콘크리트 느낌",
+   "synonymsKo": [
+    "콘크리트 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 3
+  },
+  {
+   "id": "physical.material.material_appearance.plaster_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Plaster-like",
+   "labelKo": "미장 느낌",
+   "synonymsKo": [
+    "미장 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 4
+  },
+  {
+   "id": "physical.material.material_appearance.glass_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Glass-like",
+   "labelKo": "유리 느낌",
+   "synonymsKo": [
+    "유리 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 5
+  },
+  {
+   "id": "physical.material.material_appearance.textile_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Textile-like",
+   "labelKo": "패브릭 느낌",
+   "synonymsKo": [
+    "패브릭 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 6
+  },
+  {
+   "id": "physical.material.material_appearance.ceramic_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Ceramic-like",
+   "labelKo": "세라믹·타일 느낌",
+   "synonymsKo": [
+    "세라믹·타일 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 7
+  },
+  {
+   "id": "physical.material.material_appearance.resin_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Resin-like",
+   "labelKo": "수지·플라스틱 느낌",
+   "synonymsKo": [
+    "수지·플라스틱 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 8
+  },
+  {
+   "id": "physical.material.material_appearance.paper_like",
+   "axisId": "physical.material.material_appearance",
+   "parentId": null,
+   "name": "Paper-like",
+   "labelKo": "종이 느낌",
+   "synonymsKo": [
+    "종이 느낌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 9
+  },
+  {
+   "id": "physical.material.material_family.timber",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Timber",
+   "labelKo": "목재",
+   "synonymsKo": [
+    "목재"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 10
+  },
+  {
+   "id": "physical.material.material_family.timber.oak",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.timber",
+   "name": "Oak",
+   "labelKo": "오크",
+   "synonymsKo": [
+    "오크"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 11
+  },
+  {
+   "id": "physical.material.material_family.timber.walnut",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.timber",
+   "name": "Walnut",
+   "labelKo": "월넛",
+   "synonymsKo": [
+    "월넛"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 12
+  },
+  {
+   "id": "physical.material.material_family.timber.ash",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.timber",
+   "name": "Ash",
+   "labelKo": "애쉬",
+   "synonymsKo": [
+    "애쉬"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 13
+  },
+  {
+   "id": "physical.material.material_family.timber.pine",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.timber",
+   "name": "Pine",
+   "labelKo": "파인",
+   "synonymsKo": [
+    "파인"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 14
+  },
+  {
+   "id": "physical.material.material_family.stone",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Stone",
+   "labelKo": "석재",
+   "synonymsKo": [
+    "석재"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 15
+  },
+  {
+   "id": "physical.material.material_family.stone.marble",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.stone",
+   "name": "Marble",
+   "labelKo": "대리석",
+   "synonymsKo": [
+    "대리석"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 16
+  },
+  {
+   "id": "physical.material.material_family.stone.travertine",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.stone",
+   "name": "Travertine",
+   "labelKo": "트래버틴",
+   "synonymsKo": [
+    "트래버틴"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 17
+  },
+  {
+   "id": "physical.material.material_family.stone.limestone",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.stone",
+   "name": "Limestone",
+   "labelKo": "라임스톤",
+   "synonymsKo": [
+    "라임스톤"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 18
+  },
+  {
+   "id": "physical.material.material_family.stone.granite",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.stone",
+   "name": "Granite",
+   "labelKo": "화강석",
+   "synonymsKo": [
+    "화강석"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 19
+  },
+  {
+   "id": "physical.material.material_family.stone.terrazzo",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.stone",
+   "name": "Terrazzo",
+   "labelKo": "테라조",
+   "synonymsKo": [
+    "테라조"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 20
+  },
+  {
+   "id": "physical.material.material_family.metal",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Metal",
+   "labelKo": "금속",
+   "synonymsKo": [
+    "금속"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 21
+  },
+  {
+   "id": "physical.material.material_family.metal.stainless_steel",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.metal",
+   "name": "Stainless steel",
+   "labelKo": "스테인리스",
+   "synonymsKo": [
+    "스테인리스"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 22
+  },
+  {
+   "id": "physical.material.material_family.metal.aluminium",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.metal",
+   "name": "Aluminium",
+   "labelKo": "알루미늄",
+   "synonymsKo": [
+    "알루미늄"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 23
+  },
+  {
+   "id": "physical.material.material_family.metal.brass",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.metal",
+   "name": "Brass",
+   "labelKo": "황동",
+   "synonymsKo": [
+    "황동"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 24
+  },
+  {
+   "id": "physical.material.material_family.metal.steel",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.metal",
+   "name": "Steel",
+   "labelKo": "스틸",
+   "synonymsKo": [
+    "스틸"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 25
+  },
+  {
+   "id": "physical.material.material_family.metal.copper",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.metal",
+   "name": "Copper",
+   "labelKo": "동",
+   "synonymsKo": [
+    "동"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 26
+  },
+  {
+   "id": "physical.material.material_family.concrete",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Concrete",
+   "labelKo": "콘크리트",
+   "synonymsKo": [
+    "콘크리트"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 27
+  },
+  {
+   "id": "physical.material.material_family.plaster_lime",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Plaster & Lime",
+   "labelKo": "미장·석회",
+   "synonymsKo": [
+    "미장·석회"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 28
+  },
+  {
+   "id": "physical.material.material_family.plaster_lime.lime_plaster",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.plaster_lime",
+   "name": "Lime plaster",
+   "labelKo": "석회 미장",
+   "synonymsKo": [
+    "석회 미장"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 29
+  },
+  {
+   "id": "physical.material.material_family.plaster_lime.microcement",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.plaster_lime",
+   "name": "Microcement",
+   "labelKo": "마이크로시멘트",
+   "synonymsKo": [
+    "마이크로시멘트"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 30
+  },
+  {
+   "id": "physical.material.material_family.glass",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Glass",
+   "labelKo": "유리",
+   "synonymsKo": [
+    "유리"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 31
+  },
+  {
+   "id": "physical.material.material_family.textile",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Textile",
+   "labelKo": "섬유",
+   "synonymsKo": [
+    "섬유"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 32
+  },
+  {
+   "id": "physical.material.material_family.textile.linen",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.textile",
+   "name": "Linen",
+   "labelKo": "린넨",
+   "synonymsKo": [
+    "린넨"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 33
+  },
+  {
+   "id": "physical.material.material_family.textile.wool",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.textile",
+   "name": "Wool",
+   "labelKo": "울",
+   "synonymsKo": [
+    "울"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 34
+  },
+  {
+   "id": "physical.material.material_family.textile.boucle",
+   "axisId": "physical.material.material_family",
+   "parentId": "physical.material.material_family.textile",
+   "name": "Bouclé",
+   "labelKo": "부클레",
+   "synonymsKo": [
+    "부클레"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 35
+  },
+  {
+   "id": "physical.material.material_family.ceramic",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Ceramic",
+   "labelKo": "세라믹",
+   "synonymsKo": [
+    "세라믹"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 36
+  },
+  {
+   "id": "physical.material.material_family.polymer",
+   "axisId": "physical.material.material_family",
+   "parentId": null,
+   "name": "Polymer",
+   "labelKo": "합성수지",
+   "synonymsKo": [
+    "합성수지"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 37
+  },
+  {
+   "id": "physical.finish.surface_sheen.matte_looking",
+   "axisId": "physical.finish.surface_sheen",
+   "parentId": null,
+   "name": "Matte-looking",
+   "labelKo": "무광으로 보임",
+   "synonymsKo": [
+    "무광으로 보임"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 38
+  },
+  {
+   "id": "physical.finish.surface_sheen.satin_looking",
+   "axisId": "physical.finish.surface_sheen",
+   "parentId": null,
+   "name": "Satin-looking",
+   "labelKo": "반광으로 보임",
+   "synonymsKo": [
+    "반광으로 보임"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 39
+  },
+  {
+   "id": "physical.finish.surface_sheen.glossy",
+   "axisId": "physical.finish.surface_sheen",
+   "parentId": null,
+   "name": "Glossy",
+   "labelKo": "유광",
+   "synonymsKo": [
+    "유광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 40
+  },
+  {
+   "id": "physical.finish.surface_sheen.mirror_reflective",
+   "axisId": "physical.finish.surface_sheen",
+   "parentId": null,
+   "name": "Mirror-reflective",
+   "labelKo": "거울 반사",
+   "synonymsKo": [
+    "거울 반사"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 41
+  },
+  {
+   "id": "physical.finish.surface_condition.raw_looking",
+   "axisId": "physical.finish.surface_condition",
+   "parentId": null,
+   "name": "Raw-looking",
+   "labelKo": "가공 안 된 듯한",
+   "synonymsKo": [
+    "가공 안 된 듯한"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 42
+  },
+  {
+   "id": "physical.finish.surface_condition.weathered_looking",
+   "axisId": "physical.finish.surface_condition",
+   "parentId": null,
+   "name": "Weathered-looking",
+   "labelKo": "세월감·파티나",
+   "synonymsKo": [
+    "세월감·파티나"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 43
+  },
+  {
+   "id": "physical.finish.surface_condition.pristine",
+   "axisId": "physical.finish.surface_condition",
+   "parentId": null,
+   "name": "Pristine",
+   "labelKo": "새것 같은",
+   "synonymsKo": [
+    "새것 같은"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 44
+  },
+  {
+   "id": "physical.finish.finish_process.honed",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Honed",
+   "labelKo": "혼드",
+   "synonymsKo": [
+    "혼드"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 45
+  },
+  {
+   "id": "physical.finish.finish_process.polished",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Polished",
+   "labelKo": "폴리싱",
+   "synonymsKo": [
+    "폴리싱"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 46
+  },
+  {
+   "id": "physical.finish.finish_process.brushed",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Brushed",
+   "labelKo": "브러시드",
+   "synonymsKo": [
+    "브러시드"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 47
+  },
+  {
+   "id": "physical.finish.finish_process.sandblasted",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Sandblasted",
+   "labelKo": "샌드블라스트",
+   "synonymsKo": [
+    "샌드블라스트"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 48
+  },
+  {
+   "id": "physical.finish.finish_process.bush_hammered",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Bush-hammered",
+   "labelKo": "부시해머",
+   "synonymsKo": [
+    "부시해머"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 49
+  },
+  {
+   "id": "physical.finish.finish_process.oiled",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Oiled",
+   "labelKo": "오일 마감",
+   "synonymsKo": [
+    "오일 마감"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 50
+  },
+  {
+   "id": "physical.finish.finish_process.lacquered",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Lacquered",
+   "labelKo": "래커 마감",
+   "synonymsKo": [
+    "래커 마감"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 51
+  },
+  {
+   "id": "physical.finish.finish_process.anodised",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Anodised",
+   "labelKo": "아노다이징",
+   "synonymsKo": [
+    "아노다이징"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 52
+  },
+  {
+   "id": "physical.finish.finish_process.patinated",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Patinated",
+   "labelKo": "파티나 처리",
+   "synonymsKo": [
+    "파티나 처리"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 53
+  },
+  {
+   "id": "physical.finish.finish_process.limewashed",
+   "axisId": "physical.finish.finish_process",
+   "parentId": null,
+   "name": "Limewashed",
+   "labelKo": "석회 워시",
+   "synonymsKo": [
+    "석회 워시"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 54
+  },
+  {
+   "id": "physical.structure.structural_expression.exposed_structure",
+   "axisId": "physical.structure.structural_expression",
+   "parentId": null,
+   "name": "Exposed structure",
+   "labelKo": "구조 노출",
+   "synonymsKo": [
+    "구조 노출"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 55
+  },
+  {
+   "id": "physical.structure.structural_expression.concealed_structure",
+   "axisId": "physical.structure.structural_expression",
+   "parentId": null,
+   "name": "Concealed structure",
+   "labelKo": "구조 은폐",
+   "synonymsKo": [
+    "구조 은폐"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 56
+  },
+  {
+   "id": "physical.structure.structural_expression.exposed_beams",
+   "axisId": "physical.structure.structural_expression",
+   "parentId": null,
+   "name": "Exposed beams",
+   "labelKo": "보 노출",
+   "synonymsKo": [
+    "보 노출"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 57
+  },
+  {
+   "id": "physical.structure.structural_expression.visible_column_grid",
+   "axisId": "physical.structure.structural_expression",
+   "parentId": null,
+   "name": "Visible column grid",
+   "labelKo": "기둥 격자 노출",
+   "synonymsKo": [
+    "기둥 격자 노출"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 58
+  },
+  {
+   "id": "physical.structure.ceiling_form.flat_ceiling",
+   "axisId": "physical.structure.ceiling_form",
+   "parentId": null,
+   "name": "Flat ceiling",
+   "labelKo": "평천장",
+   "synonymsKo": [
+    "평천장"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 59
+  },
+  {
+   "id": "physical.structure.ceiling_form.vaulted",
+   "axisId": "physical.structure.ceiling_form",
+   "parentId": null,
+   "name": "Vaulted",
+   "labelKo": "볼트 천장",
+   "synonymsKo": [
+    "볼트 천장"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 60
+  },
+  {
+   "id": "physical.structure.ceiling_form.pitched",
+   "axisId": "physical.structure.ceiling_form",
+   "parentId": null,
+   "name": "Pitched",
+   "labelKo": "경사 천장",
+   "synonymsKo": [
+    "경사 천장"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 61
+  },
+  {
+   "id": "physical.structure.ceiling_form.coffered",
+   "axisId": "physical.structure.ceiling_form",
+   "parentId": null,
+   "name": "Coffered",
+   "labelKo": "격자 천장",
+   "synonymsKo": [
+    "격자 천장"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 62
+  },
+  {
+   "id": "physical.structure.structural_system.timber_frame",
+   "axisId": "physical.structure.structural_system",
+   "parentId": null,
+   "name": "Timber frame",
+   "labelKo": "목구조",
+   "synonymsKo": [
+    "목구조"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 63
+  },
+  {
+   "id": "physical.structure.structural_system.steel_frame",
+   "axisId": "physical.structure.structural_system",
+   "parentId": null,
+   "name": "Steel frame",
+   "labelKo": "철골조",
+   "synonymsKo": [
+    "철골조"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 64
+  },
+  {
+   "id": "physical.structure.structural_system.concrete_frame",
+   "axisId": "physical.structure.structural_system",
+   "parentId": null,
+   "name": "Concrete frame",
+   "labelKo": "철근콘크리트조",
+   "synonymsKo": [
+    "철근콘크리트조"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 65
+  },
+  {
+   "id": "physical.structure.structural_system.load_bearing_masonry",
+   "axisId": "physical.structure.structural_system",
+   "parentId": null,
+   "name": "Load-bearing masonry",
+   "labelKo": "조적 내력벽",
+   "synonymsKo": [
+    "조적 내력벽"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 66
+  },
+  {
+   "id": "physical.structure.structural_system.clt",
+   "axisId": "physical.structure.structural_system",
+   "parentId": null,
+   "name": "CLT",
+   "labelKo": "CLT 구조",
+   "synonymsKo": [
+    "CLT 구조"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 67
+  },
+  {
+   "id": "physical.form.form_language.orthogonal",
+   "axisId": "physical.form.form_language",
+   "parentId": null,
+   "name": "Orthogonal",
+   "labelKo": "직교형",
+   "synonymsKo": [
+    "직교형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 68
+  },
+  {
+   "id": "physical.form.form_language.mostly_orthogonal",
+   "axisId": "physical.form.form_language",
+   "parentId": null,
+   "name": "Mostly orthogonal",
+   "labelKo": "직선 위주",
+   "synonymsKo": [
+    "직선 위주"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 69
+  },
+  {
+   "id": "physical.form.form_language.mixed",
+   "axisId": "physical.form.form_language",
+   "parentId": null,
+   "name": "Mixed",
+   "labelKo": "직선·곡선 혼합",
+   "synonymsKo": [
+    "직선·곡선 혼합"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 70
+  },
+  {
+   "id": "physical.form.form_language.curvilinear",
+   "axisId": "physical.form.form_language",
+   "parentId": null,
+   "name": "Curvilinear",
+   "labelKo": "곡선형",
+   "synonymsKo": [
+    "곡선형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 71
+  },
+  {
+   "id": "physical.form.form_language.organic",
+   "axisId": "physical.form.form_language",
+   "parentId": null,
+   "name": "Organic",
+   "labelKo": "유기적 형태",
+   "synonymsKo": [
+    "유기적 형태"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 72
+  },
+  {
+   "id": "physical.form.massing.monolithic",
+   "axisId": "physical.form.massing",
+   "parentId": null,
+   "name": "Monolithic",
+   "labelKo": "일체형 매스",
+   "synonymsKo": [
+    "일체형 매스"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 73
+  },
+  {
+   "id": "physical.form.massing.planar",
+   "axisId": "physical.form.massing",
+   "parentId": null,
+   "name": "Planar",
+   "labelKo": "면 구성",
+   "synonymsKo": [
+    "면 구성"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 74
+  },
+  {
+   "id": "physical.form.massing.volumetric",
+   "axisId": "physical.form.massing",
+   "parentId": null,
+   "name": "Volumetric",
+   "labelKo": "볼륨 조합",
+   "synonymsKo": [
+    "볼륨 조합"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 75
+  },
+  {
+   "id": "physical.form.massing.linear",
+   "axisId": "physical.form.massing",
+   "parentId": null,
+   "name": "Linear",
+   "labelKo": "선형 구성",
+   "synonymsKo": [
+    "선형 구성"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 76
+  },
+  {
+   "id": "physical.form.edge_profile.rounded_edges",
+   "axisId": "physical.form.edge_profile",
+   "parentId": null,
+   "name": "Rounded edges",
+   "labelKo": "둥근 모서리",
+   "synonymsKo": [
+    "둥근 모서리"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 77
+  },
+  {
+   "id": "physical.form.edge_profile.sharp_edges",
+   "axisId": "physical.form.edge_profile",
+   "parentId": null,
+   "name": "Sharp edges",
+   "labelKo": "날카로운 모서리",
+   "synonymsKo": [
+    "날카로운 모서리"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 78
+  },
+  {
+   "id": "physical.form.edge_profile.chamfered",
+   "axisId": "physical.form.edge_profile",
+   "parentId": null,
+   "name": "Chamfered",
+   "labelKo": "모따기",
+   "synonymsKo": [
+    "모따기"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 79
+  },
+  {
+   "id": "physical.form.edge_profile.thin_profile",
+   "axisId": "physical.form.edge_profile",
+   "parentId": null,
+   "name": "Thin profile",
+   "labelKo": "얇은 단면",
+   "synonymsKo": [
+    "얇은 단면"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 80
+  },
+  {
+   "id": "physical.form.edge_profile.chunky_profile",
+   "axisId": "physical.form.edge_profile",
+   "parentId": null,
+   "name": "Chunky profile",
+   "labelKo": "두꺼운 단면",
+   "synonymsKo": [
+    "두꺼운 단면"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 81
+  },
+  {
+   "id": "physical.form.geometric_motif.arch",
+   "axisId": "physical.form.geometric_motif",
+   "parentId": null,
+   "name": "Arch",
+   "labelKo": "아치",
+   "synonymsKo": [
+    "아치"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 82
+  },
+  {
+   "id": "physical.form.geometric_motif.circle",
+   "axisId": "physical.form.geometric_motif",
+   "parentId": null,
+   "name": "Circle",
+   "labelKo": "원형",
+   "synonymsKo": [
+    "원형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 83
+  },
+  {
+   "id": "physical.form.geometric_motif.grid",
+   "axisId": "physical.form.geometric_motif",
+   "parentId": null,
+   "name": "Grid",
+   "labelKo": "격자",
+   "synonymsKo": [
+    "격자"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 84
+  },
+  {
+   "id": "physical.form.geometric_motif.stepped",
+   "axisId": "physical.form.geometric_motif",
+   "parentId": null,
+   "name": "Stepped",
+   "labelKo": "계단형",
+   "synonymsKo": [
+    "계단형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 85
+  },
+  {
+   "id": "physical.form.geometric_motif.repeated_module",
+   "axisId": "physical.form.geometric_motif",
+   "parentId": null,
+   "name": "Repeated module",
+   "labelKo": "반복 모듈",
+   "synonymsKo": [
+    "반복 모듈"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 86
+  },
+  {
+   "id": "perceptual.light.source.natural_light",
+   "axisId": "perceptual.light.source",
+   "parentId": null,
+   "name": "Natural light",
+   "labelKo": "자연광",
+   "synonymsKo": [
+    "자연광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 87
+  },
+  {
+   "id": "perceptual.light.source.artificial_light",
+   "axisId": "perceptual.light.source",
+   "parentId": null,
+   "name": "Artificial light",
+   "labelKo": "인공조명",
+   "synonymsKo": [
+    "인공조명"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 88
+  },
+  {
+   "id": "perceptual.light.source.mixed_light",
+   "axisId": "perceptual.light.source",
+   "parentId": null,
+   "name": "Mixed light",
+   "labelKo": "혼합광",
+   "synonymsKo": [
+    "혼합광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 89
+  },
+  {
+   "id": "perceptual.light.distribution.even",
+   "axisId": "perceptual.light.distribution",
+   "parentId": null,
+   "name": "Even",
+   "labelKo": "균일한 분포",
+   "synonymsKo": [
+    "균일한 분포"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 90
+  },
+  {
+   "id": "perceptual.light.distribution.gradient",
+   "axisId": "perceptual.light.distribution",
+   "parentId": null,
+   "name": "Gradient",
+   "labelKo": "그라데이션",
+   "synonymsKo": [
+    "그라데이션"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 91
+  },
+  {
+   "id": "perceptual.light.distribution.directional",
+   "axisId": "perceptual.light.distribution",
+   "parentId": null,
+   "name": "Directional",
+   "labelKo": "한 방향",
+   "synonymsKo": [
+    "한 방향"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 92
+  },
+  {
+   "id": "perceptual.light.distribution.pooled",
+   "axisId": "perceptual.light.distribution",
+   "parentId": null,
+   "name": "Pooled",
+   "labelKo": "국부적 빛 웅덩이",
+   "synonymsKo": [
+    "국부적 빛 웅덩이"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 93
+  },
+  {
+   "id": "perceptual.light.delivery.direct",
+   "axisId": "perceptual.light.delivery",
+   "parentId": null,
+   "name": "Direct",
+   "labelKo": "직접광",
+   "synonymsKo": [
+    "직접광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 94
+  },
+  {
+   "id": "perceptual.light.delivery.indirect",
+   "axisId": "perceptual.light.delivery",
+   "parentId": null,
+   "name": "Indirect",
+   "labelKo": "간접광",
+   "synonymsKo": [
+    "간접광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 95
+  },
+  {
+   "id": "perceptual.light.delivery.diffused",
+   "axisId": "perceptual.light.delivery",
+   "parentId": null,
+   "name": "Diffused",
+   "labelKo": "확산광",
+   "synonymsKo": [
+    "확산광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 96
+  },
+  {
+   "id": "perceptual.light.delivery.backlit",
+   "axisId": "perceptual.light.delivery",
+   "parentId": null,
+   "name": "Backlit",
+   "labelKo": "후면 발광",
+   "synonymsKo": [
+    "후면 발광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 97
+  },
+  {
+   "id": "perceptual.light.delivery.grazing",
+   "axisId": "perceptual.light.delivery",
+   "parentId": null,
+   "name": "Grazing",
+   "labelKo": "면을 스치는 빛",
+   "synonymsKo": [
+    "면을 스치는 빛"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 98
+  },
+  {
+   "id": "perceptual.light.brightness.high_key",
+   "axisId": "perceptual.light.brightness",
+   "parentId": null,
+   "name": "High-key",
+   "labelKo": "밝은",
+   "synonymsKo": [
+    "밝은"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 99
+  },
+  {
+   "id": "perceptual.light.brightness.mid_key",
+   "axisId": "perceptual.light.brightness",
+   "parentId": null,
+   "name": "Mid-key",
+   "labelKo": "중간 밝기",
+   "synonymsKo": [
+    "중간 밝기"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 100
+  },
+  {
+   "id": "perceptual.light.brightness.low_key",
+   "axisId": "perceptual.light.brightness",
+   "parentId": null,
+   "name": "Low-key",
+   "labelKo": "어두운",
+   "synonymsKo": [
+    "어두운"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 101
+  },
+  {
+   "id": "perceptual.light.brightness.chiaroscuro",
+   "axisId": "perceptual.light.brightness",
+   "parentId": null,
+   "name": "Chiaroscuro",
+   "labelKo": "강한 명암",
+   "synonymsKo": [
+    "강한 명암"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 102
+  },
+  {
+   "id": "perceptual.light.pattern.soft_shadows",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Soft shadows",
+   "labelKo": "부드러운 그림자",
+   "synonymsKo": [
+    "부드러운 그림자"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 103
+  },
+  {
+   "id": "perceptual.light.pattern.hard_shadows",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Hard shadows",
+   "labelKo": "선명한 그림자",
+   "synonymsKo": [
+    "선명한 그림자"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 104
+  },
+  {
+   "id": "perceptual.light.pattern.dappled",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Dappled",
+   "labelKo": "얼룩진 빛",
+   "synonymsKo": [
+    "얼룩진 빛"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 105
+  },
+  {
+   "id": "perceptual.light.pattern.slatted_shadows",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Slatted shadows",
+   "labelKo": "줄무늬 그림자",
+   "synonymsKo": [
+    "줄무늬 그림자"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 106
+  },
+  {
+   "id": "perceptual.light.pattern.reflections",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Reflections",
+   "labelKo": "반사광",
+   "synonymsKo": [
+    "반사광"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 107
+  },
+  {
+   "id": "perceptual.light.pattern.light_wash",
+   "axisId": "perceptual.light.pattern",
+   "parentId": null,
+   "name": "Light wash",
+   "labelKo": "벽면 워시",
+   "synonymsKo": [
+    "벽면 워시"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 108
+  },
+  {
+   "id": "perceptual.colour.hue.red",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Red",
+   "labelKo": "빨강",
+   "synonymsKo": [
+    "빨강"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 109
+  },
+  {
+   "id": "perceptual.colour.hue.orange",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Orange",
+   "labelKo": "주황",
+   "synonymsKo": [
+    "주황"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 110
+  },
+  {
+   "id": "perceptual.colour.hue.yellow",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Yellow",
+   "labelKo": "노랑",
+   "synonymsKo": [
+    "노랑"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 111
+  },
+  {
+   "id": "perceptual.colour.hue.green",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Green",
+   "labelKo": "초록",
+   "synonymsKo": [
+    "초록"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 112
+  },
+  {
+   "id": "perceptual.colour.hue.blue",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Blue",
+   "labelKo": "파랑",
+   "synonymsKo": [
+    "파랑"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 113
+  },
+  {
+   "id": "perceptual.colour.hue.purple",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Purple",
+   "labelKo": "보라",
+   "synonymsKo": [
+    "보라"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 114
+  },
+  {
+   "id": "perceptual.colour.hue.pink",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Pink",
+   "labelKo": "분홍",
+   "synonymsKo": [
+    "분홍"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 115
+  },
+  {
+   "id": "perceptual.colour.hue.brown",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Brown",
+   "labelKo": "갈색",
+   "synonymsKo": [
+    "갈색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 116
+  },
+  {
+   "id": "perceptual.colour.hue.white",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "White",
+   "labelKo": "흰색",
+   "synonymsKo": [
+    "흰색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 117
+  },
+  {
+   "id": "perceptual.colour.hue.grey",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Grey",
+   "labelKo": "회색",
+   "synonymsKo": [
+    "회색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 118
+  },
+  {
+   "id": "perceptual.colour.hue.black",
+   "axisId": "perceptual.colour.hue",
+   "parentId": null,
+   "name": "Black",
+   "labelKo": "검정",
+   "synonymsKo": [
+    "검정"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 119
+  },
+  {
+   "id": "perceptual.colour.saturation.achromatic",
+   "axisId": "perceptual.colour.saturation",
+   "parentId": null,
+   "name": "Achromatic",
+   "labelKo": "무채색",
+   "synonymsKo": [
+    "무채색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 120
+  },
+  {
+   "id": "perceptual.colour.saturation.low_saturation",
+   "axisId": "perceptual.colour.saturation",
+   "parentId": null,
+   "name": "Low saturation",
+   "labelKo": "저채도",
+   "synonymsKo": [
+    "저채도"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 121
+  },
+  {
+   "id": "perceptual.colour.saturation.mid_saturation",
+   "axisId": "perceptual.colour.saturation",
+   "parentId": null,
+   "name": "Mid saturation",
+   "labelKo": "중간 채도",
+   "synonymsKo": [
+    "중간 채도"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 122
+  },
+  {
+   "id": "perceptual.colour.saturation.high_saturation",
+   "axisId": "perceptual.colour.saturation",
+   "parentId": null,
+   "name": "High saturation",
+   "labelKo": "고채도",
+   "synonymsKo": [
+    "고채도"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 123
+  },
+  {
+   "id": "perceptual.colour.temperature.cool",
+   "axisId": "perceptual.colour.temperature",
+   "parentId": null,
+   "name": "Cool",
+   "labelKo": "차가운",
+   "synonymsKo": [
+    "차가운"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 124
+  },
+  {
+   "id": "perceptual.colour.temperature.neutral",
+   "axisId": "perceptual.colour.temperature",
+   "parentId": null,
+   "name": "Neutral",
+   "labelKo": "중성",
+   "synonymsKo": [
+    "중성"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 125
+  },
+  {
+   "id": "perceptual.colour.temperature.warm",
+   "axisId": "perceptual.colour.temperature",
+   "parentId": null,
+   "name": "Warm",
+   "labelKo": "따뜻한",
+   "synonymsKo": [
+    "따뜻한"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 126
+  },
+  {
+   "id": "perceptual.colour.value.light_toned",
+   "axisId": "perceptual.colour.value",
+   "parentId": null,
+   "name": "Light-toned",
+   "labelKo": "밝은 톤",
+   "synonymsKo": [
+    "밝은 톤"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 127
+  },
+  {
+   "id": "perceptual.colour.value.mid_toned",
+   "axisId": "perceptual.colour.value",
+   "parentId": null,
+   "name": "Mid-toned",
+   "labelKo": "중간 톤",
+   "synonymsKo": [
+    "중간 톤"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 128
+  },
+  {
+   "id": "perceptual.colour.value.dark_toned",
+   "axisId": "perceptual.colour.value",
+   "parentId": null,
+   "name": "Dark-toned",
+   "labelKo": "어두운 톤",
+   "synonymsKo": [
+    "어두운 톤"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 129
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.monochrome",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Monochrome",
+   "labelKo": "단색",
+   "synonymsKo": [
+    "단색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 130
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.tonal",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Tonal",
+   "labelKo": "톤온톤",
+   "synonymsKo": [
+    "톤온톤"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 131
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.analogous",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Analogous",
+   "labelKo": "유사색",
+   "synonymsKo": [
+    "유사색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 132
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.complementary",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Complementary",
+   "labelKo": "보색",
+   "synonymsKo": [
+    "보색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 133
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.neutral_with_accent",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Neutral with accent",
+   "labelKo": "뉴트럴+포인트 컬러",
+   "synonymsKo": [
+    "뉴트럴+포인트 컬러"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 134
+  },
+  {
+   "id": "perceptual.colour.palette_strategy.polychrome",
+   "axisId": "perceptual.colour.palette_strategy",
+   "parentId": null,
+   "name": "Polychrome",
+   "labelKo": "다색",
+   "synonymsKo": [
+    "다색"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 135
+  },
+  {
+   "id": "perceptual.density.visual_density.sparse",
+   "axisId": "perceptual.density.visual_density",
+   "parentId": null,
+   "name": "Sparse",
+   "labelKo": "여백 많음",
+   "synonymsKo": [
+    "여백 많음"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 136
+  },
+  {
+   "id": "perceptual.density.visual_density.balanced",
+   "axisId": "perceptual.density.visual_density",
+   "parentId": null,
+   "name": "Balanced",
+   "labelKo": "균형",
+   "synonymsKo": [
+    "균형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 137
+  },
+  {
+   "id": "perceptual.density.visual_density.dense",
+   "axisId": "perceptual.density.visual_density",
+   "parentId": null,
+   "name": "Dense",
+   "labelKo": "밀집",
+   "synonymsKo": [
+    "밀집"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 138
+  },
+  {
+   "id": "perceptual.density.visual_density.maximal",
+   "axisId": "perceptual.density.visual_density",
+   "parentId": null,
+   "name": "Maximal",
+   "labelKo": "가득 찬",
+   "synonymsKo": [
+    "가득 찬"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 139
+  },
+  {
+   "id": "perceptual.density.arrangement.evenly_distributed",
+   "axisId": "perceptual.density.arrangement",
+   "parentId": null,
+   "name": "Evenly distributed",
+   "labelKo": "고르게 배치",
+   "synonymsKo": [
+    "고르게 배치"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 140
+  },
+  {
+   "id": "perceptual.density.arrangement.clustered",
+   "axisId": "perceptual.density.arrangement",
+   "parentId": null,
+   "name": "Clustered",
+   "labelKo": "군집 배치",
+   "synonymsKo": [
+    "군집 배치"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 141
+  },
+  {
+   "id": "perceptual.density.arrangement.layered",
+   "axisId": "perceptual.density.arrangement",
+   "parentId": null,
+   "name": "Layered",
+   "labelKo": "중첩",
+   "synonymsKo": [
+    "중첩"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 142
+  },
+  {
+   "id": "perceptual.density.arrangement.void_centred",
+   "axisId": "perceptual.density.arrangement",
+   "parentId": null,
+   "name": "Void-centred",
+   "labelKo": "비움 중심",
+   "synonymsKo": [
+    "비움 중심"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 143
+  },
+  {
+   "id": "perceptual.density.repetition.no_repetition",
+   "axisId": "perceptual.density.repetition",
+   "parentId": null,
+   "name": "No repetition",
+   "labelKo": "반복 없음",
+   "synonymsKo": [
+    "반복 없음"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 144
+  },
+  {
+   "id": "perceptual.density.repetition.repetitive",
+   "axisId": "perceptual.density.repetition",
+   "parentId": null,
+   "name": "Repetitive",
+   "labelKo": "반복적",
+   "synonymsKo": [
+    "반복적"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 145
+  },
+  {
+   "id": "perceptual.density.repetition.rhythmic",
+   "axisId": "perceptual.density.repetition",
+   "parentId": null,
+   "name": "Rhythmic",
+   "labelKo": "리듬감 있는",
+   "synonymsKo": [
+    "리듬감 있는"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 146
+  },
+  {
+   "id": "perceptual.texture.surface_texture.smooth",
+   "axisId": "perceptual.texture.surface_texture",
+   "parentId": null,
+   "name": "Smooth",
+   "labelKo": "매끈한",
+   "synonymsKo": [
+    "매끈한"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 147
+  },
+  {
+   "id": "perceptual.texture.surface_texture.fine_grained",
+   "axisId": "perceptual.texture.surface_texture",
+   "parentId": null,
+   "name": "Fine-grained",
+   "labelKo": "고운 결",
+   "synonymsKo": [
+    "고운 결"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 148
+  },
+  {
+   "id": "perceptual.texture.surface_texture.coarse",
+   "axisId": "perceptual.texture.surface_texture",
+   "parentId": null,
+   "name": "Coarse",
+   "labelKo": "거친 결",
+   "synonymsKo": [
+    "거친 결"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 149
+  },
+  {
+   "id": "perceptual.texture.surface_texture.rough",
+   "axisId": "perceptual.texture.surface_texture",
+   "parentId": null,
+   "name": "Rough",
+   "labelKo": "요철이 깊은",
+   "synonymsKo": [
+    "요철이 깊은"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 150
+  },
+  {
+   "id": "perceptual.texture.surface_texture.soft",
+   "axisId": "perceptual.texture.surface_texture",
+   "parentId": null,
+   "name": "Soft",
+   "labelKo": "부드러운 촉감",
+   "synonymsKo": [
+    "부드러운 촉감"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 151
+  },
+  {
+   "id": "perceptual.texture.texture_scale.micro_texture",
+   "axisId": "perceptual.texture.texture_scale",
+   "parentId": null,
+   "name": "Micro texture",
+   "labelKo": "미세 질감",
+   "synonymsKo": [
+    "미세 질감"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 152
+  },
+  {
+   "id": "perceptual.texture.texture_scale.macro_texture",
+   "axisId": "perceptual.texture.texture_scale",
+   "parentId": null,
+   "name": "Macro texture",
+   "labelKo": "큰 질감",
+   "synonymsKo": [
+    "큰 질감"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 153
+  },
+  {
+   "id": "perceptual.texture.texture_variety.uniform_texture",
+   "axisId": "perceptual.texture.texture_variety",
+   "parentId": null,
+   "name": "Uniform texture",
+   "labelKo": "단일 질감",
+   "synonymsKo": [
+    "단일 질감"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 154
+  },
+  {
+   "id": "perceptual.texture.texture_variety.mixed_textures",
+   "axisId": "perceptual.texture.texture_variety",
+   "parentId": null,
+   "name": "Mixed textures",
+   "labelKo": "질감 혼합",
+   "synonymsKo": [
+    "질감 혼합"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 155
+  },
+  {
+   "id": "perceptual.contrast.contrast_type.tonal_contrast",
+   "axisId": "perceptual.contrast.contrast_type",
+   "parentId": null,
+   "name": "Tonal contrast",
+   "labelKo": "명암 대비",
+   "synonymsKo": [
+    "명암 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 156
+  },
+  {
+   "id": "perceptual.contrast.contrast_type.colour_contrast",
+   "axisId": "perceptual.contrast.contrast_type",
+   "parentId": null,
+   "name": "Colour contrast",
+   "labelKo": "색 대비",
+   "synonymsKo": [
+    "색 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 157
+  },
+  {
+   "id": "perceptual.contrast.contrast_type.material_contrast",
+   "axisId": "perceptual.contrast.contrast_type",
+   "parentId": null,
+   "name": "Material contrast",
+   "labelKo": "소재 대비",
+   "synonymsKo": [
+    "소재 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 158
+  },
+  {
+   "id": "perceptual.contrast.contrast_type.texture_contrast",
+   "axisId": "perceptual.contrast.contrast_type",
+   "parentId": null,
+   "name": "Texture contrast",
+   "labelKo": "질감 대비",
+   "synonymsKo": [
+    "질감 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 159
+  },
+  {
+   "id": "perceptual.contrast.contrast_type.form_contrast",
+   "axisId": "perceptual.contrast.contrast_type",
+   "parentId": null,
+   "name": "Form contrast",
+   "labelKo": "형태 대비",
+   "synonymsKo": [
+    "형태 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 160
+  },
+  {
+   "id": "perceptual.contrast.contrast_level.low_contrast",
+   "axisId": "perceptual.contrast.contrast_level",
+   "parentId": null,
+   "name": "Low contrast",
+   "labelKo": "낮은 대비",
+   "synonymsKo": [
+    "낮은 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 161
+  },
+  {
+   "id": "perceptual.contrast.contrast_level.moderate_contrast",
+   "axisId": "perceptual.contrast.contrast_level",
+   "parentId": null,
+   "name": "Moderate contrast",
+   "labelKo": "중간 대비",
+   "synonymsKo": [
+    "중간 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 162
+  },
+  {
+   "id": "perceptual.contrast.contrast_level.high_contrast",
+   "axisId": "perceptual.contrast.contrast_level",
+   "parentId": null,
+   "name": "High contrast",
+   "labelKo": "강한 대비",
+   "synonymsKo": [
+    "강한 대비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 163
+  },
+  {
+   "id": "experiential.atmosphere.mood.calm",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Calm",
+   "labelKo": "고요한",
+   "synonymsKo": [
+    "고요한"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 164
+  },
+  {
+   "id": "experiential.atmosphere.mood.contemplative",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Contemplative",
+   "labelKo": "사색적인",
+   "synonymsKo": [
+    "사색적인"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 165
+  },
+  {
+   "id": "experiential.atmosphere.mood.austere",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Austere",
+   "labelKo": "절제된",
+   "synonymsKo": [
+    "절제된"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 166
+  },
+  {
+   "id": "experiential.atmosphere.mood.cosy",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Cosy",
+   "labelKo": "아늑한",
+   "synonymsKo": [
+    "아늑한"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 167
+  },
+  {
+   "id": "experiential.atmosphere.mood.refined",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Refined",
+   "labelKo": "정제된",
+   "synonymsKo": [
+    "정제된"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 168
+  },
+  {
+   "id": "experiential.atmosphere.mood.theatrical",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Theatrical",
+   "labelKo": "극적인",
+   "synonymsKo": [
+    "극적인"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 169
+  },
+  {
+   "id": "experiential.atmosphere.mood.playful",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Playful",
+   "labelKo": "경쾌한",
+   "synonymsKo": [
+    "경쾌한"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 170
+  },
+  {
+   "id": "experiential.atmosphere.mood.mysterious",
+   "axisId": "experiential.atmosphere.mood",
+   "parentId": null,
+   "name": "Mysterious",
+   "labelKo": "신비로운",
+   "synonymsKo": [
+    "신비로운"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 171
+  },
+  {
+   "id": "experiential.intimacy.human_scale.intimate",
+   "axisId": "experiential.intimacy.human_scale",
+   "parentId": null,
+   "name": "Intimate",
+   "labelKo": "친밀한 스케일",
+   "synonymsKo": [
+    "친밀한 스케일"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 172
+  },
+  {
+   "id": "experiential.intimacy.human_scale.human_scaled",
+   "axisId": "experiential.intimacy.human_scale",
+   "parentId": null,
+   "name": "Human-scaled",
+   "labelKo": "인체 척도",
+   "synonymsKo": [
+    "인체 척도"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 173
+  },
+  {
+   "id": "experiential.intimacy.human_scale.monumental",
+   "axisId": "experiential.intimacy.human_scale",
+   "parentId": null,
+   "name": "Monumental",
+   "labelKo": "기념비적 스케일",
+   "synonymsKo": [
+    "기념비적 스케일"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 174
+  },
+  {
+   "id": "experiential.openness.spatial_enclosure.enclosed",
+   "axisId": "experiential.openness.spatial_enclosure",
+   "parentId": null,
+   "name": "Enclosed",
+   "labelKo": "둘러싸인",
+   "synonymsKo": [
+    "둘러싸인"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 175
+  },
+  {
+   "id": "experiential.openness.spatial_enclosure.semi_open",
+   "axisId": "experiential.openness.spatial_enclosure",
+   "parentId": null,
+   "name": "Semi-open",
+   "labelKo": "반개방",
+   "synonymsKo": [
+    "반개방"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 176
+  },
+  {
+   "id": "experiential.openness.spatial_enclosure.expansive",
+   "axisId": "experiential.openness.spatial_enclosure",
+   "parentId": null,
+   "name": "Expansive",
+   "labelKo": "확장된",
+   "synonymsKo": [
+    "확장된"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 177
+  },
+  {
+   "id": "experiential.openness.view_relation.framed_view",
+   "axisId": "experiential.openness.view_relation",
+   "parentId": null,
+   "name": "Framed view",
+   "labelKo": "프레임된 시야",
+   "synonymsKo": [
+    "프레임된 시야"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 178
+  },
+  {
+   "id": "experiential.openness.view_relation.connection_to_outdoors",
+   "axisId": "experiential.openness.view_relation",
+   "parentId": null,
+   "name": "Connection to outdoors",
+   "labelKo": "외부와 연결",
+   "synonymsKo": [
+    "외부와 연결"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 179
+  },
+  {
+   "id": "experiential.openness.view_relation.inward_focused",
+   "axisId": "experiential.openness.view_relation",
+   "parentId": null,
+   "name": "Inward-focused",
+   "labelKo": "내부 지향",
+   "synonymsKo": [
+    "내부 지향"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 180
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic.static_balance",
+   "axisId": "experiential.spatial_tension.spatial_dynamic",
+   "parentId": null,
+   "name": "Static balance",
+   "labelKo": "정적인 균형",
+   "synonymsKo": [
+    "정적인 균형"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 181
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic.directional_pull",
+   "axisId": "experiential.spatial_tension.spatial_dynamic",
+   "parentId": null,
+   "name": "Directional pull",
+   "labelKo": "방향성",
+   "synonymsKo": [
+    "방향성"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 182
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic.compression_release",
+   "axisId": "experiential.spatial_tension.spatial_dynamic",
+   "parentId": null,
+   "name": "Compression-release",
+   "labelKo": "압축과 해방",
+   "synonymsKo": [
+    "압축과 해방"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 183
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic.suspended",
+   "axisId": "experiential.spatial_tension.spatial_dynamic",
+   "parentId": null,
+   "name": "Suspended",
+   "labelKo": "떠 있는 듯한",
+   "synonymsKo": [
+    "떠 있는 듯한"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 184
+  },
+  {
+   "id": "experiential.spatial_tension.spatial_dynamic.asymmetric_tension",
+   "axisId": "experiential.spatial_tension.spatial_dynamic",
+   "parentId": null,
+   "name": "Asymmetric tension",
+   "labelKo": "비대칭 긴장감",
+   "synonymsKo": [
+    "비대칭 긴장감"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 185
+  },
+  {
+   "id": "contextual.program.use_cues.seating_area",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Seating area",
+   "labelKo": "좌석 공간",
+   "synonymsKo": [
+    "좌석 공간"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 186
+  },
+  {
+   "id": "contextual.program.use_cues.counter_bar",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Counter/Bar",
+   "labelKo": "카운터·바",
+   "synonymsKo": [
+    "카운터·바"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 187
+  },
+  {
+   "id": "contextual.program.use_cues.display_shelving",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Display shelving",
+   "labelKo": "진열 선반",
+   "synonymsKo": [
+    "진열 선반"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 188
+  },
+  {
+   "id": "contextual.program.use_cues.bed",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Bed",
+   "labelKo": "침대",
+   "synonymsKo": [
+    "침대"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 189
+  },
+  {
+   "id": "contextual.program.use_cues.kitchen",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Kitchen",
+   "labelKo": "주방",
+   "synonymsKo": [
+    "주방"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 190
+  },
+  {
+   "id": "contextual.program.use_cues.workstation",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Workstation",
+   "labelKo": "업무 공간",
+   "synonymsKo": [
+    "업무 공간"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 191
+  },
+  {
+   "id": "contextual.program.use_cues.bath",
+   "axisId": "contextual.program.use_cues",
+   "parentId": null,
+   "name": "Bath",
+   "labelKo": "욕실 설비",
+   "synonymsKo": [
+    "욕실 설비"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 192
+  },
+  {
+   "id": "contextual.program.program.residential",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Residential",
+   "labelKo": "주거",
+   "synonymsKo": [
+    "주거"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 193
+  },
+  {
+   "id": "contextual.program.program.hospitality",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Hospitality",
+   "labelKo": "호스피탈리티",
+   "synonymsKo": [
+    "호스피탈리티"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 194
+  },
+  {
+   "id": "contextual.program.program.hospitality.hotel",
+   "axisId": "contextual.program.program",
+   "parentId": "contextual.program.program.hospitality",
+   "name": "Hotel",
+   "labelKo": "호텔",
+   "synonymsKo": [
+    "호텔"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 195
+  },
+  {
+   "id": "contextual.program.program.hospitality.restaurant",
+   "axisId": "contextual.program.program",
+   "parentId": "contextual.program.program.hospitality",
+   "name": "Restaurant",
+   "labelKo": "레스토랑",
+   "synonymsKo": [
+    "레스토랑"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 196
+  },
+  {
+   "id": "contextual.program.program.hospitality.cafe",
+   "axisId": "contextual.program.program",
+   "parentId": "contextual.program.program.hospitality",
+   "name": "Café",
+   "labelKo": "카페",
+   "synonymsKo": [
+    "카페"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 197
+  },
+  {
+   "id": "contextual.program.program.hospitality.bar",
+   "axisId": "contextual.program.program",
+   "parentId": "contextual.program.program.hospitality",
+   "name": "Bar",
+   "labelKo": "바",
+   "synonymsKo": [
+    "바"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 198
+  },
+  {
+   "id": "contextual.program.program.retail",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Retail",
+   "labelKo": "리테일",
+   "synonymsKo": [
+    "리테일"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 199
+  },
+  {
+   "id": "contextual.program.program.workplace",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Workplace",
+   "labelKo": "오피스",
+   "synonymsKo": [
+    "오피스"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 200
+  },
+  {
+   "id": "contextual.program.program.gallery_exhibition",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Gallery & Exhibition",
+   "labelKo": "전시",
+   "synonymsKo": [
+    "전시"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 201
+  },
+  {
+   "id": "contextual.program.program.cultural_public",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Cultural & Public",
+   "labelKo": "문화·공공",
+   "synonymsKo": [
+    "문화·공공"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 202
+  },
+  {
+   "id": "contextual.program.program.wellness",
+   "axisId": "contextual.program.program",
+   "parentId": null,
+   "name": "Wellness",
+   "labelKo": "웰니스",
+   "synonymsKo": [
+    "웰니스"
+   ],
+   "evidence": [
+    "metadata",
+    "interpretive"
+   ],
+   "sort": 203
+  },
+  {
+   "id": "contextual.period.period.pre_1900",
+   "axisId": "contextual.period.period",
+   "parentId": null,
+   "name": "Pre-1900",
+   "labelKo": "1900년 이전",
+   "synonymsKo": [
+    "1900년 이전"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 204
+  },
+  {
+   "id": "contextual.period.period.early_20th_century",
+   "axisId": "contextual.period.period",
+   "parentId": null,
+   "name": "Early 20th century",
+   "labelKo": "20세기 초",
+   "synonymsKo": [
+    "20세기 초"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 205
+  },
+  {
+   "id": "contextual.period.period.mid_century",
+   "axisId": "contextual.period.period",
+   "parentId": null,
+   "name": "Mid-century",
+   "labelKo": "1945–1970, 미드센추리",
+   "synonymsKo": [
+    "미드센추리"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 206
+  },
+  {
+   "id": "contextual.period.period.late_20th_century",
+   "axisId": "contextual.period.period",
+   "parentId": null,
+   "name": "Late 20th century",
+   "labelKo": "20세기 후반",
+   "synonymsKo": [
+    "20세기 후반"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 207
+  },
+  {
+   "id": "contextual.period.period.contemporary",
+   "axisId": "contextual.period.period",
+   "parentId": null,
+   "name": "Contemporary",
+   "labelKo": "2000년 이후, 동시대",
+   "synonymsKo": [
+    "2000년 이후",
+    "동시대"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 208
+  },
+  {
+   "id": "contextual.style.style.minimalism",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Minimalism",
+   "labelKo": "미니멀리즘",
+   "synonymsKo": [
+    "미니멀리즘"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 209
+  },
+  {
+   "id": "contextual.style.style.modernism",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Modernism",
+   "labelKo": "모더니즘",
+   "synonymsKo": [
+    "모더니즘"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 210
+  },
+  {
+   "id": "contextual.style.style.brutalism",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Brutalism",
+   "labelKo": "브루탈리즘",
+   "synonymsKo": [
+    "브루탈리즘"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 211
+  },
+  {
+   "id": "contextual.style.style.mid_century_modern",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Mid-century modern",
+   "labelKo": "미드센추리 모던",
+   "synonymsKo": [
+    "미드센추리 모던"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 212
+  },
+  {
+   "id": "contextual.style.style.postmodernism",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Postmodernism",
+   "labelKo": "포스트모더니즘",
+   "synonymsKo": [
+    "포스트모더니즘"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 213
+  },
+  {
+   "id": "contextual.style.style.art_deco",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Art Deco",
+   "labelKo": "아르데코",
+   "synonymsKo": [
+    "아르데코"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 214
+  },
+  {
+   "id": "contextual.style.style.wabi_sabi",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Wabi-sabi",
+   "labelKo": "와비사비",
+   "synonymsKo": [
+    "와비사비"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 215
+  },
+  {
+   "id": "contextual.style.style.vernacular",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Vernacular",
+   "labelKo": "버내큘러",
+   "synonymsKo": [
+    "버내큘러"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 216
+  },
+  {
+   "id": "contextual.style.style.industrial",
+   "axisId": "contextual.style.style",
+   "parentId": null,
+   "name": "Industrial",
+   "labelKo": "인더스트리얼",
+   "synonymsKo": [
+    "인더스트리얼"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 217
+  },
+  {
+   "id": "contextual.region.region.east_asia",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "East Asia",
+   "labelKo": "동아시아",
+   "synonymsKo": [
+    "동아시아"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 218
+  },
+  {
+   "id": "contextual.region.region.east_asia.korea",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.east_asia",
+   "name": "Korea",
+   "labelKo": "한국",
+   "synonymsKo": [
+    "한국"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 219
+  },
+  {
+   "id": "contextual.region.region.east_asia.japan",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.east_asia",
+   "name": "Japan",
+   "labelKo": "일본",
+   "synonymsKo": [
+    "일본"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 220
+  },
+  {
+   "id": "contextual.region.region.east_asia.china",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.east_asia",
+   "name": "China",
+   "labelKo": "중국",
+   "synonymsKo": [
+    "중국"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 221
+  },
+  {
+   "id": "contextual.region.region.europe",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "Europe",
+   "labelKo": "유럽",
+   "synonymsKo": [
+    "유럽"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 222
+  },
+  {
+   "id": "contextual.region.region.europe.nordic",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.europe",
+   "name": "Nordic",
+   "labelKo": "북유럽",
+   "synonymsKo": [
+    "북유럽"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 223
+  },
+  {
+   "id": "contextual.region.region.europe.mediterranean",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.europe",
+   "name": "Mediterranean",
+   "labelKo": "지중해",
+   "synonymsKo": [
+    "지중해"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 224
+  },
+  {
+   "id": "contextual.region.region.europe.western_europe",
+   "axisId": "contextual.region.region",
+   "parentId": "contextual.region.region.europe",
+   "name": "Western Europe",
+   "labelKo": "서유럽",
+   "synonymsKo": [
+    "서유럽"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 225
+  },
+  {
+   "id": "contextual.region.region.north_america",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "North America",
+   "labelKo": "북미",
+   "synonymsKo": [
+    "북미"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 226
+  },
+  {
+   "id": "contextual.region.region.latin_america",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "Latin America",
+   "labelKo": "중남미",
+   "synonymsKo": [
+    "중남미"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 227
+  },
+  {
+   "id": "contextual.region.region.middle_east",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "Middle East",
+   "labelKo": "중동",
+   "synonymsKo": [
+    "중동"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 228
+  },
+  {
+   "id": "contextual.region.region.oceania",
+   "axisId": "contextual.region.region",
+   "parentId": null,
+   "name": "Oceania",
+   "labelKo": "오세아니아",
+   "synonymsKo": [
+    "오세아니아"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 229
+  },
+  {
+   "id": "contextual.design_context.project_type.new_build",
+   "axisId": "contextual.design_context.project_type",
+   "parentId": null,
+   "name": "New build",
+   "labelKo": "신축",
+   "synonymsKo": [
+    "신축"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 230
+  },
+  {
+   "id": "contextual.design_context.project_type.renovation",
+   "axisId": "contextual.design_context.project_type",
+   "parentId": null,
+   "name": "Renovation",
+   "labelKo": "리노베이션",
+   "synonymsKo": [
+    "리노베이션"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 231
+  },
+  {
+   "id": "contextual.design_context.project_type.adaptive_reuse",
+   "axisId": "contextual.design_context.project_type",
+   "parentId": null,
+   "name": "Adaptive reuse",
+   "labelKo": "용도 변경 재생",
+   "synonymsKo": [
+    "용도 변경 재생"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 232
+  },
+  {
+   "id": "contextual.design_context.project_type.temporary_installation",
+   "axisId": "contextual.design_context.project_type",
+   "parentId": null,
+   "name": "Temporary installation",
+   "labelKo": "임시 설치",
+   "synonymsKo": [
+    "임시 설치"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 233
+  },
+  {
+   "id": "contextual.design_context.project_type.exhibition_design",
+   "axisId": "contextual.design_context.project_type",
+   "parentId": null,
+   "name": "Exhibition design",
+   "labelKo": "전시 디자인",
+   "synonymsKo": [
+    "전시 디자인"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 234
+  },
+  {
+   "id": "space.spatial_configuration.plan_type.open_plan",
+   "axisId": "space.spatial_configuration.plan_type",
+   "parentId": null,
+   "name": "Open plan",
+   "labelKo": "오픈 플랜",
+   "synonymsKo": [
+    "오픈 플랜"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 235
+  },
+  {
+   "id": "space.spatial_configuration.plan_type.cellular",
+   "axisId": "space.spatial_configuration.plan_type",
+   "parentId": null,
+   "name": "Cellular",
+   "labelKo": "구획형",
+   "synonymsKo": [
+    "구획형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 236
+  },
+  {
+   "id": "space.spatial_configuration.plan_type.enfilade",
+   "axisId": "space.spatial_configuration.plan_type",
+   "parentId": null,
+   "name": "Enfilade",
+   "labelKo": "엔필레이드",
+   "synonymsKo": [
+    "엔필레이드"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 237
+  },
+  {
+   "id": "space.spatial_configuration.plan_type.courtyard",
+   "axisId": "space.spatial_configuration.plan_type",
+   "parentId": null,
+   "name": "Courtyard",
+   "labelKo": "중정형",
+   "synonymsKo": [
+    "중정형"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 238
+  },
+  {
+   "id": "space.spatial_configuration.section_type.double_height",
+   "axisId": "space.spatial_configuration.section_type",
+   "parentId": null,
+   "name": "Double-height",
+   "labelKo": "복층 높이",
+   "synonymsKo": [
+    "복층 높이"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 239
+  },
+  {
+   "id": "space.spatial_configuration.section_type.mezzanine",
+   "axisId": "space.spatial_configuration.section_type",
+   "parentId": null,
+   "name": "Mezzanine",
+   "labelKo": "메자닌",
+   "synonymsKo": [
+    "메자닌"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 240
+  },
+  {
+   "id": "space.spatial_configuration.section_type.level_change",
+   "axisId": "space.spatial_configuration.section_type",
+   "parentId": null,
+   "name": "Level change",
+   "labelKo": "단차",
+   "synonymsKo": [
+    "단차"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 241
+  },
+  {
+   "id": "space.spatial_configuration.section_type.low_ceiling",
+   "axisId": "space.spatial_configuration.section_type",
+   "parentId": null,
+   "name": "Low ceiling",
+   "labelKo": "낮은 천장",
+   "synonymsKo": [
+    "낮은 천장"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 242
+  },
+  {
+   "id": "space.threshold.threshold_type.framed_opening",
+   "axisId": "space.threshold.threshold_type",
+   "parentId": null,
+   "name": "Framed opening",
+   "labelKo": "프레임된 개구부",
+   "synonymsKo": [
+    "프레임된 개구부"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 243
+  },
+  {
+   "id": "space.threshold.threshold_type.screen_partition",
+   "axisId": "space.threshold.threshold_type",
+   "parentId": null,
+   "name": "Screen partition",
+   "labelKo": "스크린 칸막이",
+   "synonymsKo": [
+    "스크린 칸막이"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 244
+  },
+  {
+   "id": "space.threshold.threshold_type.layered_thresholds",
+   "axisId": "space.threshold.threshold_type",
+   "parentId": null,
+   "name": "Layered thresholds",
+   "labelKo": "겹겹의 전이 공간",
+   "synonymsKo": [
+    "겹겹의 전이 공간"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 245
+  },
+  {
+   "id": "space.threshold.threshold_type.seamless_transition",
+   "axisId": "space.threshold.threshold_type",
+   "parentId": null,
+   "name": "Seamless transition",
+   "labelKo": "경계 없는 전이",
+   "synonymsKo": [
+    "경계 없는 전이"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 246
+  },
+  {
+   "id": "material.pattern.natural_pattern.veined",
+   "axisId": "material.pattern.natural_pattern",
+   "parentId": null,
+   "name": "Veined",
+   "labelKo": "베인",
+   "synonymsKo": [
+    "베인"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 247
+  },
+  {
+   "id": "material.pattern.natural_pattern.grained",
+   "axisId": "material.pattern.natural_pattern",
+   "parentId": null,
+   "name": "Grained",
+   "labelKo": "나뭇결",
+   "synonymsKo": [
+    "나뭇결"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 248
+  },
+  {
+   "id": "material.pattern.natural_pattern.speckled",
+   "axisId": "material.pattern.natural_pattern",
+   "parentId": null,
+   "name": "Speckled",
+   "labelKo": "반점",
+   "synonymsKo": [
+    "반점"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 249
+  },
+  {
+   "id": "material.pattern.natural_pattern.striated",
+   "axisId": "material.pattern.natural_pattern",
+   "parentId": null,
+   "name": "Striated",
+   "labelKo": "줄무늬 결",
+   "synonymsKo": [
+    "줄무늬 결"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 250
+  },
+  {
+   "id": "material.pattern.natural_pattern.plain",
+   "axisId": "material.pattern.natural_pattern",
+   "parentId": null,
+   "name": "Plain",
+   "labelKo": "무늬 없음",
+   "synonymsKo": [
+    "무늬 없음"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 251
+  },
+  {
+   "id": "material.pattern.applied_pattern.woven",
+   "axisId": "material.pattern.applied_pattern",
+   "parentId": null,
+   "name": "Woven",
+   "labelKo": "직조",
+   "synonymsKo": [
+    "직조"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 252
+  },
+  {
+   "id": "material.pattern.applied_pattern.geometric_pattern",
+   "axisId": "material.pattern.applied_pattern",
+   "parentId": null,
+   "name": "Geometric pattern",
+   "labelKo": "기하 패턴",
+   "synonymsKo": [
+    "기하 패턴"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 253
+  },
+  {
+   "id": "material.pattern.applied_pattern.herringbone",
+   "axisId": "material.pattern.applied_pattern",
+   "parentId": null,
+   "name": "Herringbone",
+   "labelKo": "헤링본",
+   "synonymsKo": [
+    "헤링본"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 254
+  },
+  {
+   "id": "material.pattern.applied_pattern.fluted",
+   "axisId": "material.pattern.applied_pattern",
+   "parentId": null,
+   "name": "Fluted",
+   "labelKo": "플루팅",
+   "synonymsKo": [
+    "플루팅"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 255
+  },
+  {
+   "id": "material.format.module.large_format_slab",
+   "axisId": "material.format.module",
+   "parentId": null,
+   "name": "Large-format slab",
+   "labelKo": "대형 판재",
+   "synonymsKo": [
+    "대형 판재"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 256
+  },
+  {
+   "id": "material.format.module.plank",
+   "axisId": "material.format.module",
+   "parentId": null,
+   "name": "Plank",
+   "labelKo": "판재",
+   "synonymsKo": [
+    "판재"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 257
+  },
+  {
+   "id": "material.format.module.small_tile",
+   "axisId": "material.format.module",
+   "parentId": null,
+   "name": "Small tile",
+   "labelKo": "소형 타일",
+   "synonymsKo": [
+    "소형 타일"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 258
+  },
+  {
+   "id": "material.format.module.mosaic",
+   "axisId": "material.format.module",
+   "parentId": null,
+   "name": "Mosaic",
+   "labelKo": "모자이크",
+   "synonymsKo": [
+    "모자이크"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 259
+  },
+  {
+   "id": "material.format.module.seamless",
+   "axisId": "material.format.module",
+   "parentId": null,
+   "name": "Seamless",
+   "labelKo": "이음 없음",
+   "synonymsKo": [
+    "이음 없음"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 260
+  },
+  {
+   "id": "graphic.typography.typeface_class.serif",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Serif",
+   "labelKo": "세리프",
+   "synonymsKo": [
+    "세리프"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 261
+  },
+  {
+   "id": "graphic.typography.typeface_class.grotesque",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Grotesque",
+   "labelKo": "그로테스크",
+   "synonymsKo": [
+    "그로테스크"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 262
+  },
+  {
+   "id": "graphic.typography.typeface_class.geometric_sans",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Geometric sans",
+   "labelKo": "지오메트릭 산스",
+   "synonymsKo": [
+    "지오메트릭 산스"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 263
+  },
+  {
+   "id": "graphic.typography.typeface_class.monospace",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Monospace",
+   "labelKo": "모노스페이스",
+   "synonymsKo": [
+    "모노스페이스"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 264
+  },
+  {
+   "id": "graphic.typography.typeface_class.script",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Script",
+   "labelKo": "스크립트",
+   "synonymsKo": [
+    "스크립트"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 265
+  },
+  {
+   "id": "graphic.typography.typeface_class.display",
+   "axisId": "graphic.typography.typeface_class",
+   "parentId": null,
+   "name": "Display",
+   "labelKo": "디스플레이",
+   "synonymsKo": [
+    "디스플레이"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 266
+  },
+  {
+   "id": "graphic.composition.layout.grid_based",
+   "axisId": "graphic.composition.layout",
+   "parentId": null,
+   "name": "Grid-based",
+   "labelKo": "그리드 기반",
+   "synonymsKo": [
+    "그리드 기반"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 267
+  },
+  {
+   "id": "graphic.composition.layout.asymmetric",
+   "axisId": "graphic.composition.layout",
+   "parentId": null,
+   "name": "Asymmetric",
+   "labelKo": "비대칭",
+   "synonymsKo": [
+    "비대칭"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 268
+  },
+  {
+   "id": "graphic.composition.layout.centred",
+   "axisId": "graphic.composition.layout",
+   "parentId": null,
+   "name": "Centred",
+   "labelKo": "중앙 정렬",
+   "synonymsKo": [
+    "중앙 정렬"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 269
+  },
+  {
+   "id": "graphic.composition.layout.collage",
+   "axisId": "graphic.composition.layout",
+   "parentId": null,
+   "name": "Collage",
+   "labelKo": "콜라주",
+   "synonymsKo": [
+    "콜라주"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 270
+  },
+  {
+   "id": "graphic.medium.format.poster",
+   "axisId": "graphic.medium.format",
+   "parentId": null,
+   "name": "Poster",
+   "labelKo": "포스터",
+   "synonymsKo": [
+    "포스터"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 271
+  },
+  {
+   "id": "graphic.medium.format.editorial",
+   "axisId": "graphic.medium.format",
+   "parentId": null,
+   "name": "Editorial",
+   "labelKo": "출판·편집",
+   "synonymsKo": [
+    "출판·편집"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 272
+  },
+  {
+   "id": "graphic.medium.format.signage",
+   "axisId": "graphic.medium.format",
+   "parentId": null,
+   "name": "Signage",
+   "labelKo": "사인",
+   "synonymsKo": [
+    "사인"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 273
+  },
+  {
+   "id": "graphic.medium.format.packaging",
+   "axisId": "graphic.medium.format",
+   "parentId": null,
+   "name": "Packaging",
+   "labelKo": "패키지",
+   "synonymsKo": [
+    "패키지"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 274
+  },
+  {
+   "id": "graphic.medium.format.identity",
+   "axisId": "graphic.medium.format",
+   "parentId": null,
+   "name": "Identity",
+   "labelKo": "아이덴티티",
+   "synonymsKo": [
+    "아이덴티티"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 275
+  },
+  {
+   "id": "graphic.medium.print_technique.risograph",
+   "axisId": "graphic.medium.print_technique",
+   "parentId": null,
+   "name": "Risograph",
+   "labelKo": "리소그래프",
+   "synonymsKo": [
+    "리소그래프"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 276
+  },
+  {
+   "id": "graphic.medium.print_technique.letterpress",
+   "axisId": "graphic.medium.print_technique",
+   "parentId": null,
+   "name": "Letterpress",
+   "labelKo": "활판 인쇄",
+   "synonymsKo": [
+    "활판 인쇄"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 277
+  },
+  {
+   "id": "graphic.medium.print_technique.screen_print",
+   "axisId": "graphic.medium.print_technique",
+   "parentId": null,
+   "name": "Screen print",
+   "labelKo": "실크스크린",
+   "synonymsKo": [
+    "실크스크린"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 278
+  },
+  {
+   "id": "graphic.medium.print_technique.offset",
+   "axisId": "graphic.medium.print_technique",
+   "parentId": null,
+   "name": "Offset",
+   "labelKo": "오프셋",
+   "synonymsKo": [
+    "오프셋"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 279
+  },
+  {
+   "id": "object.object_category.category.seating",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Seating",
+   "labelKo": "좌석",
+   "synonymsKo": [
+    "좌석"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 280
+  },
+  {
+   "id": "object.object_category.category.table",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Table",
+   "labelKo": "테이블",
+   "synonymsKo": [
+    "테이블"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 281
+  },
+  {
+   "id": "object.object_category.category.lighting",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Lighting",
+   "labelKo": "조명",
+   "synonymsKo": [
+    "조명"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 282
+  },
+  {
+   "id": "object.object_category.category.storage",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Storage",
+   "labelKo": "수납",
+   "synonymsKo": [
+    "수납"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 283
+  },
+  {
+   "id": "object.object_category.category.accessory",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Accessory",
+   "labelKo": "소품",
+   "synonymsKo": [
+    "소품"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 284
+  },
+  {
+   "id": "object.object_category.category.textile",
+   "axisId": "object.object_category.category",
+   "parentId": null,
+   "name": "Textile",
+   "labelKo": "텍스타일",
+   "synonymsKo": [
+    "텍스타일"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 285
+  },
+  {
+   "id": "object.construction.visible_joinery.visible_joinery",
+   "axisId": "object.construction.visible_joinery",
+   "parentId": null,
+   "name": "Visible joinery",
+   "labelKo": "접합부 노출",
+   "synonymsKo": [
+    "접합부 노출"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 286
+  },
+  {
+   "id": "object.construction.visible_joinery.concealed_joinery",
+   "axisId": "object.construction.visible_joinery",
+   "parentId": null,
+   "name": "Concealed joinery",
+   "labelKo": "접합부 은폐",
+   "synonymsKo": [
+    "접합부 은폐"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 287
+  },
+  {
+   "id": "object.construction.joinery_technique.dovetail",
+   "axisId": "object.construction.joinery_technique",
+   "parentId": null,
+   "name": "Dovetail",
+   "labelKo": "주먹장",
+   "synonymsKo": [
+    "주먹장"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 288
+  },
+  {
+   "id": "object.construction.joinery_technique.mortise_and_tenon",
+   "axisId": "object.construction.joinery_technique",
+   "parentId": null,
+   "name": "Mortise and tenon",
+   "labelKo": "장부 맞춤",
+   "synonymsKo": [
+    "장부 맞춤"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 289
+  },
+  {
+   "id": "object.construction.joinery_technique.bentwood",
+   "axisId": "object.construction.joinery_technique",
+   "parentId": null,
+   "name": "Bentwood",
+   "labelKo": "벤트우드",
+   "synonymsKo": [
+    "벤트우드"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 290
+  },
+  {
+   "id": "object.construction.joinery_technique.welded",
+   "axisId": "object.construction.joinery_technique",
+   "parentId": null,
+   "name": "Welded",
+   "labelKo": "용접",
+   "synonymsKo": [
+    "용접"
+   ],
+   "evidence": [
+    "metadata"
+   ],
+   "sort": 291
+  },
+  {
+   "id": "archive.document.document_type.plan_drawing",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Plan drawing",
+   "labelKo": "평면도",
+   "synonymsKo": [
+    "평면도"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 292
+  },
+  {
+   "id": "archive.document.document_type.section_drawing",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Section drawing",
+   "labelKo": "단면도",
+   "synonymsKo": [
+    "단면도"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 293
+  },
+  {
+   "id": "archive.document.document_type.sketch",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Sketch",
+   "labelKo": "스케치",
+   "synonymsKo": [
+    "스케치"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 294
+  },
+  {
+   "id": "archive.document.document_type.photograph",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Photograph",
+   "labelKo": "사진",
+   "synonymsKo": [
+    "사진"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 295
+  },
+  {
+   "id": "archive.document.document_type.publication_page",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Publication page",
+   "labelKo": "출판물 페이지",
+   "synonymsKo": [
+    "출판물 페이지"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 296
+  },
+  {
+   "id": "archive.document.document_type.model_photo",
+   "axisId": "archive.document.document_type",
+   "parentId": null,
+   "name": "Model photo",
+   "labelKo": "모형 사진",
+   "synonymsKo": [
+    "모형 사진"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 297
+  },
+  {
+   "id": "archive.document.reproduction.black_and_white",
+   "axisId": "archive.document.reproduction",
+   "parentId": null,
+   "name": "Black and white",
+   "labelKo": "흑백",
+   "synonymsKo": [
+    "흑백"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 298
+  },
+  {
+   "id": "archive.document.reproduction.colour",
+   "axisId": "archive.document.reproduction",
+   "parentId": null,
+   "name": "Colour",
+   "labelKo": "컬러",
+   "synonymsKo": [
+    "컬러"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 299
+  },
+  {
+   "id": "archive.document.reproduction.annotated",
+   "axisId": "archive.document.reproduction",
+   "parentId": null,
+   "name": "Annotated",
+   "labelKo": "주석 있음",
+   "synonymsKo": [
+    "주석 있음"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 300
+  },
+  {
+   "id": "concept.abstract_quality.quality.rhythm",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Rhythm",
+   "labelKo": "리듬",
+   "synonymsKo": [
+    "리듬"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 301
+  },
+  {
+   "id": "concept.abstract_quality.quality.repetition",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Repetition",
+   "labelKo": "반복",
+   "synonymsKo": [
+    "반복"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 302
+  },
+  {
+   "id": "concept.abstract_quality.quality.void",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Void",
+   "labelKo": "보이드",
+   "synonymsKo": [
+    "보이드"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 303
+  },
+  {
+   "id": "concept.abstract_quality.quality.layering",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Layering",
+   "labelKo": "레이어링",
+   "synonymsKo": [
+    "레이어링"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 304
+  },
+  {
+   "id": "concept.abstract_quality.quality.fragmentation",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Fragmentation",
+   "labelKo": "분절",
+   "synonymsKo": [
+    "분절"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 305
+  },
+  {
+   "id": "concept.abstract_quality.quality.balance",
+   "axisId": "concept.abstract_quality.quality",
+   "parentId": null,
+   "name": "Balance",
+   "labelKo": "균형",
+   "synonymsKo": [
+    "균형"
+   ],
+   "evidence": [
+    "interpretive"
+   ],
+   "sort": 306
+  },
+  {
+   "id": "concept.source_medium.medium.natural_phenomenon",
+   "axisId": "concept.source_medium.medium",
+   "parentId": null,
+   "name": "Natural phenomenon",
+   "labelKo": "자연 현상",
+   "synonymsKo": [
+    "자연 현상"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 307
+  },
+  {
+   "id": "concept.source_medium.medium.artwork",
+   "axisId": "concept.source_medium.medium",
+   "parentId": null,
+   "name": "Artwork",
+   "labelKo": "미술 작품",
+   "synonymsKo": [
+    "미술 작품"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 308
+  },
+  {
+   "id": "concept.source_medium.medium.photography",
+   "axisId": "concept.source_medium.medium",
+   "parentId": null,
+   "name": "Photography",
+   "labelKo": "사진",
+   "synonymsKo": [
+    "사진"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 309
+  },
+  {
+   "id": "concept.source_medium.medium.diagram",
+   "axisId": "concept.source_medium.medium",
+   "parentId": null,
+   "name": "Diagram",
+   "labelKo": "다이어그램",
+   "synonymsKo": [
+    "다이어그램"
+   ],
+   "evidence": [
+    "visual"
+   ],
+   "sort": 310
+  }
+ ],
+ "applicability": [
+  {
+   "attributeId": "physical.material",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.material",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.material",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.material",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.material",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.material",
+   "refType": "concept",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "archive",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.finish",
+   "refType": "concept",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.structure",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "physical.form",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.light",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.colour",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "object",
+   "level": "none"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.density",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "archive",
+   "level": "none"
+  },
+  {
+   "attributeId": "perceptual.texture",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "perceptual.contrast",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.atmosphere",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "object",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "archive",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.intimacy",
+   "refType": "concept",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "object",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.openness",
+   "refType": "concept",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "object",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "archive",
+   "level": "none"
+  },
+  {
+   "attributeId": "experiential.spatial_tension",
+   "refType": "concept",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "graphic",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.program",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "space",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "archive",
+   "level": "always"
+  },
+  {
+   "attributeId": "contextual.period",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "space",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.style",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "space",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "material",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.region",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "space",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "material",
+   "level": "none"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "graphic",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "object",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "archive",
+   "level": "if_visible"
+  },
+  {
+   "attributeId": "contextual.design_context",
+   "refType": "concept",
+   "level": "none"
+  },
+  {
+   "attributeId": "space.spatial_configuration",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "space.threshold",
+   "refType": "space",
+   "level": "always"
+  },
+  {
+   "attributeId": "material.pattern",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "material.format",
+   "refType": "material",
+   "level": "always"
+  },
+  {
+   "attributeId": "graphic.typography",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "graphic.composition",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "graphic.medium",
+   "refType": "graphic",
+   "level": "always"
+  },
+  {
+   "attributeId": "object.object_category",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "object.construction",
+   "refType": "object",
+   "level": "always"
+  },
+  {
+   "attributeId": "archive.document",
+   "refType": "archive",
+   "level": "always"
+  },
+  {
+   "attributeId": "concept.abstract_quality",
+   "refType": "concept",
+   "level": "always"
+  },
+  {
+   "attributeId": "concept.source_medium",
+   "refType": "concept",
+   "level": "always"
+  }
+ ],
+ "sensoryDimensions": [
+  {
+   "id": "visual_density",
+   "name": "Visual Density",
+   "criteria": [
+    "요소 1~2개, 화면 대부분이 여백",
+    "요소가 적고 여백이 넓다",
+    "요소와 여백이 균형을 이룬다",
+    "요소가 많고 여백이 좁다",
+    "화면 대부분이 요소로 채워지고 중첩된다"
+   ],
+   "sort": 0
+  },
+  {
+   "id": "surface_texture",
+   "name": "Surface Texture",
+   "criteria": [
+    "매끈하거나 반사되는 균일한 표면이 지배적",
+    "대체로 매끈하고 미세한 결이 약간 있다",
+    "매끈한 면과 질감 있는 면이 섞여 있다",
+    "눈에 띄는 결이나 요철이 주를 이룬다",
+    "거칠고 깊은 요철이 지배적이다"
+   ],
+   "sort": 1
+  },
+  {
+   "id": "colour_temperature",
+   "name": "Colour Temperature",
+   "criteria": [
+    "차가운 색(청색·청회색)이 지배적",
+    "약간 차가운 쪽",
+    "중성 (따뜻함과 차가움이 비슷)",
+    "약간 따뜻한 쪽",
+    "따뜻한 색(황색·적색·갈색)이 지배적"
+   ],
+   "sort": 2
+  },
+  {
+   "id": "light_level",
+   "name": "Light Level",
+   "criteria": [
+    "대부분 어둡고 일부만 밝다",
+    "어두운 편이다",
+    "중간 밝기",
+    "밝은 편이다",
+    "전체가 매우 밝고 그림자가 거의 없다"
+   ],
+   "sort": 3
+  },
+  {
+   "id": "light_distribution",
+   "name": "Light Distribution",
+   "criteria": [
+    "빛이 매우 국부적이고 강한 빛 웅덩이가 있다",
+    "국부적인 편이다",
+    "국부광과 균일광이 섞여 있다",
+    "대체로 균일하다",
+    "그림자가 거의 없을 만큼 완전히 균일하다"
+   ],
+   "sort": 4
+  },
+  {
+   "id": "saturation",
+   "name": "Saturation",
+   "criteria": [
+    "무채색",
+    "저채도가 지배적",
+    "중간 채도",
+    "채도 높은 색이 일부 있다",
+    "고채도 색이 지배적"
+   ],
+   "sort": 5
+  },
+  {
+   "id": "form_language",
+   "name": "Form Language",
+   "criteria": [
+    "직교·직선 형태만 있다",
+    "직선 위주에 곡선이 일부 있다",
+    "직선과 곡선이 균형을 이룬다",
+    "곡선 위주다",
+    "유기적 자유 곡면이 지배적"
+   ],
+   "sort": 6
+  },
+  {
+   "id": "contrast",
+   "name": "Contrast",
+   "criteria": [
+    "톤·소재·색이 거의 비슷하다",
+    "대비가 낮다",
+    "중간 정도의 대비",
+    "대비가 높다",
+    "명암·소재·색의 대비가 매우 강하다"
+   ],
+   "sort": 7
+  },
+  {
+   "id": "visual_openness",
+   "name": "Visual Openness",
+   "criteria": [
+    "시야가 막힌 닫힌 공간",
+    "시야가 대체로 막혀 있다",
+    "시야가 부분적으로 열려 있다",
+    "시야가 넓게 열려 있다",
+    "외부와 연결되거나 깊은 투시가 열려 있다"
+   ],
+   "sort": 8
+  }
+ ]
+}
