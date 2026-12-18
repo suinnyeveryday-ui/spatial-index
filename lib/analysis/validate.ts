@@ -41,7 +41,7 @@ const norm = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " 
 const isRefType = (s: string): s is RefType => (REF_TYPES as readonly string[]).includes(s);
 
 /** 태그가 이 유형 조합에서 분석 대상인가 (TAXONOMY.md 4장) */
-function applies(attributeId: string, primary: RefType, secondary: RefType[]): boolean {
+export function applies(attributeId: string, primary: RefType, secondary: RefType[]): boolean {
   const attr = attrById.get(attributeId);
   if (!attr) return false;
   if (attr.scope !== "common") return attr.refType === primary || secondary.includes(attr.refType as RefType);

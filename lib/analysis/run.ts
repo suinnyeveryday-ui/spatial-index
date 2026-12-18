@@ -6,6 +6,7 @@ import { safeFetch } from "@/lib/collect/safe-fetch";
 import { TAXONOMY } from "@/lib/taxonomy";
 import { analysisModel, analysisProvider } from "./model";
 import { callModel } from "./providers";
+import { mergeAiDescriptive, mergeAiTags } from "@/lib/references/edit-rules";
 import { finishCall, reserveCall } from "./usage";
 import { PROMPT_VERSION, SYSTEM_PROMPT, userPromptText } from "./prompt";
 import { AnalysisSchema } from "./schema";
@@ -23,7 +24,7 @@ const API_MEDIA: Record<string, "image/jpeg" | "image/png" | "image/gif" | "imag
   webp: "image/webp",
 };
 
-export type JobRow = { id: number; reference_id: number | null; attempts: number };
+export type JobRow = { id: number; reference_id: number | null; attempts: number; force?: boolean };
 export type RunOutcome = "succeeded" | "skipped" | "discarded" | "retry" | "failed" | "blocked";
 
 type Ref = {
@@ -101,7 +102,7 @@ export async function runJob(job: JobRow): Promise<RunOutcome> {
   // 같은 입력으로 이미 성공한 분석이 있으면 다시 분석하지 않는다 (D-046)
   const [same] = await sql`select id, raw_result from analysis_jobs where reference_id = ${ref.id} and status = 'succeeded'
                            and input_signature = ${signature} and id <> ${job.id} order by id desc limit 1`;
-  if (same) {
+  if (same && !job.force) {
     // 예전 결과의 상태로 되돌린다 (저장해 둔 AI 원본을 같은 규칙으로 다시 검사하면 같은 상태가 나온다)
     const parsed = AnalysisSchema.safeParse(same.raw_result);
     if (parsed.success) {
@@ -199,10 +200,22 @@ async function saveResult(refId: number, r: ValidatedAnalysis, jobId: number, ra
   const credits = [];
   for (const c of r.credits) credits.push({ ...c, entityId: await resolveCreditEntity(c.name, c.kind, c.aliases) });
 
+  // 사용자 수정 우선: 사용자 태그·지운 태그를 읽어 AI 결과를 걸러 낸다 (D-047)
+  const [userTags, excludedTags, userDesc, excludedDesc] = await Promise.all([
+    sql`select tag_id from reference_tags where reference_id = ${refId} and created_by = 'user'`,
+    sql`select tag_id from reference_tag_exclusions where reference_id = ${refId}`,
+    sql`select normalized from descriptive_tags where reference_id = ${refId} and created_by = 'user'`,
+    sql`select normalized from descriptive_tag_exclusions where reference_id = ${refId}`,
+  ]);
+  const aiTags = mergeAiTags(userTags.map((t) => t.tag_id as string), r.tags, excludedTags.map((t) => t.tag_id as string));
+  const aiDesc = mergeAiDescriptive(userDesc.map((d) => d.normalized as string), r.descriptive, excludedDesc.map((d) => d.normalized as string));
+
   const queries = [
     sql`update reference_items set
-          analysis_status = ${r.status},
-          needs_review_reason = ${r.needsReview},
+          -- 사용자가 이미 유형을 정했거나 검토를 마친 자료는, 분류 불확실 때문에 다시 Needs Review로 되돌리지 않는다
+          analysis_status = case when ${r.status} = 'needs_review' and (primary_type_by = 'user' or review_status = 'reviewed')
+                                 then case when image_url is null then 'metadata_only' else 'indexed' end else ${r.status} end,
+          needs_review_reason = case when primary_type_by = 'user' or review_status = 'reviewed' then null else ${r.needsReview} end,
           primary_type = case when primary_type_by = 'user' then primary_type else coalesce(${r.primaryType}, primary_type) end,
           updated_at = now()
         where id = ${refId}`,
@@ -215,13 +228,13 @@ async function saveResult(refId: number, r: ValidatedAnalysis, jobId: number, ra
     ),
     // AI 태그만 바꾼다. 사용자가 붙인 태그와 같은 태그는 사용자 것이 남는다
     sql`delete from reference_tags where reference_id = ${refId} and created_by = 'ai'`,
-    ...r.tags.map(
+    ...aiTags.map(
       (t) => sql`insert into reference_tags (reference_id, tag_id, role, evidence, evidence_quote, created_by, taxonomy_version)
                  values (${refId}, ${t.tagId}, ${t.role}, ${t.evidence}, ${t.quote}, 'ai', ${version})
                  on conflict (reference_id, tag_id) do nothing`,
     ),
     sql`delete from descriptive_tags where reference_id = ${refId} and created_by = 'ai'`,
-    ...r.descriptive.map(
+    ...aiDesc.map(
       (d) => sql`insert into descriptive_tags (reference_id, phrase, normalized, created_by)
                  values (${refId}, ${d}, ${d.toLowerCase()}, 'ai') on conflict (reference_id, normalized) do nothing`,
     ),

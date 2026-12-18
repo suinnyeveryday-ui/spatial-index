@@ -1,7 +1,12 @@
 // 라이브러리 필터 조건. 주소 뒤 조건(?type=space&collect=link_only)으로 주고받는다. (PLAN 7번)
 // - 같은 묶음 안에서 여러 개를 고르면 "또는"(OR), 묶음끼리는 "그리고"(AND). (PRD 검색 규칙과 같은 방식)
 // - 목록에 없는 값은 버린다. 주소를 직접 고쳐도 이상한 조건이 데이터베이스에 가지 않게 한다.
-// 태그 축·Credits·키워드는 PLAN 11번에서 더한다.
+// - tag: Standard Tag ID(상세 화면에서 태그를 누르면 들어온다). 같은 축 안은 OR, 축끼리는 AND, 상위 태그는 하위 태그를 포함한다
+// - desc: Descriptive Tag 문구(정확히 같은 문구)
+// 태그 축 필터 칸·Credits·키워드는 PLAN 11번에서 더한다.
+import { TAXONOMY } from "@/lib/taxonomy";
+
+const TAG_IDS = new Set(TAXONOMY.tags.map((t) => t.id));
 
 export const TYPE_VALUES = ["space", "material", "graphic", "object", "archive", "concept", "none"] as const;
 export const COLLECT_VALUES = ["complete", "partial", "link_only"] as const;
@@ -14,6 +19,8 @@ export type LibraryFilters = {
   collect: string[];
   analysis: string[];
   review: string[];
+  tag: string[];
+  desc: string[];
   sort: (typeof SORT_VALUES)[number];
 };
 
@@ -34,6 +41,13 @@ function pick(raw: RawParams, key: string, allowed: readonly string[]): string[]
   return [...new Set(list.map((s) => s.trim().toLowerCase()).filter((s) => allowed.includes(s)))];
 }
 
+/** 정해진 목록이 없는 값(태그 ID, 문구). 여러 개는 같은 이름을 반복해 받는다(?tag=a&tag=b) */
+function pickFree(raw: RawParams, key: string, max: number): string[] {
+  const v = raw[key];
+  const list = Array.isArray(v) ? v : v ? [v] : [];
+  return [...new Set(list.map((s) => s.normalize("NFKC").replace(/\s+/g, " ").trim()).filter(Boolean))].slice(0, max);
+}
+
 export function parseFilters(raw: RawParams): LibraryFilters {
   const sort = pick(raw, "sort", SORT_VALUES)[0] as LibraryFilters["sort"] | undefined;
   return {
@@ -41,18 +55,22 @@ export function parseFilters(raw: RawParams): LibraryFilters {
     collect: pick(raw, "collect", COLLECT_VALUES),
     analysis: pick(raw, "analysis", ANALYSIS_VALUES),
     review: pick(raw, "review", REVIEW_VALUES),
+    tag: pickFree(raw, "tag", 10).filter((t) => TAG_IDS.has(t)),
+    desc: pickFree(raw, "desc", 5).map((d) => d.toLowerCase()).filter((d) => d.length <= 60),
     sort: sort ?? "newest",
   };
 }
 
 export function hasActiveFilters(f: LibraryFilters) {
-  return f.type.length + f.collect.length + f.analysis.length + f.review.length > 0;
+  return f.type.length + f.collect.length + f.analysis.length + f.review.length + f.tag.length + f.desc.length > 0;
 }
 
 /** 필터를 주소 뒤 조건 문자열로. 기본값(최신순)과 빈 묶음은 적지 않는다. */
 export function toQuery(f: LibraryFilters): string {
   const p = new URLSearchParams();
   for (const { key } of FILTER_GROUPS) if (f[key].length) p.set(key, f[key].join(","));
+  for (const t of f.tag) p.append("tag", t);
+  for (const d of f.desc) p.append("desc", d);
   if (f.sort !== "newest") p.set("sort", f.sort);
   const s = p.toString();
   return s ? `?${s}` : "";
@@ -64,3 +82,14 @@ export function toggleHref(f: LibraryFilters, group: FilterGroup, value: string)
   const next = cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value];
   return `/library${toQuery({ ...f, [group]: next })}`;
 }
+
+/** 태그·문구 하나를 켜거나 끈 주소 */
+export function toggleFreeHref(f: LibraryFilters, group: "tag" | "desc", value: string): string {
+  const cur = f[group];
+  const next = cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value];
+  return `/library${toQuery({ ...f, [group]: next })}`;
+}
+
+/** 상세 화면에서 태그 하나로 검색하는 주소 */
+export const tagSearchHref = (tagId: string) => `/library?tag=${encodeURIComponent(tagId)}`;
+export const descSearchHref = (phrase: string) => `/library?desc=${encodeURIComponent(phrase.toLowerCase())}`;

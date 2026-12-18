@@ -3,8 +3,8 @@ import { hasActiveFilters, parseFilters, toggleHref, toQuery } from "./filters";
 
 describe("라이브러리 필터 조건", () => {
   it("쉼표로 여러 값을 받고, 목록 밖 값은 버린다", () => {
-    const f = parseFilters({ type: "space,Material,unknown", collect: ["link_only", "link_only"], analysis: "drop table", sort: "oldest" });
-    expect(f).toEqual({ type: ["space", "material"], collect: ["link_only"], analysis: [], review: [], sort: "oldest" });
+    const f = parseFilters({ type: "space,Material,unknown", collect: ["link_only", "link_only"], analysis: "drop table", sort: "oldest", tag: [], desc: [] });
+    expect(f).toEqual({ type: ["space", "material"], collect: ["link_only"], analysis: [], review: [], tag: [], desc: [], sort: "oldest" });
     expect(hasActiveFilters(f)).toBe(true);
   });
 
@@ -19,5 +19,12 @@ describe("라이브러리 필터 조건", () => {
     expect(toggleHref(f, "type", "graphic")).toBe("/library?type=space%2Cgraphic");
     expect(toggleHref(f, "type", "space")).toBe("/library");
     expect(toggleHref(f, "review", "unreviewed")).toBe("/library?type=space&review=unreviewed");
+  });
+
+  it("태그 ID는 분류 체계에 있는 것만, 문구는 소문자로 받는다", () => {
+    const f = parseFilters({ tag: ["physical.material.material_family.timber", "made.up"], desc: "Spiral  Stair" });
+    expect(f.tag).toEqual(["physical.material.material_family.timber"]);
+    expect(f.desc).toEqual(["spiral stair"]);
+    expect(toQuery(f)).toBe("?tag=physical.material.material_family.timber&desc=spiral+stair");
   });
 });

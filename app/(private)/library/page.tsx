@@ -7,9 +7,13 @@ import { kstLabel } from "@/lib/analysis/limits";
 import { IndexCard } from "@/app/components/index-card";
 import { INDEX_CARDS, pad } from "@/app/components/index-cards";
 import { ReferenceCard } from "@/app/components/reference-card";
+import { refNo } from "@/lib/references/labels";
 import { requireSession } from "@/lib/auth/session";
 import Link from "next/link";
-import { FILTER_GROUPS, parseFilters, toggleHref, toQuery } from "@/lib/references/filters";
+import { FILTER_GROUPS, parseFilters, toggleFreeHref, toggleHref, toQuery } from "@/lib/references/filters";
+import { TAXONOMY } from "@/lib/taxonomy";
+
+const TAG_NAME = new Map(TAXONOMY.tags.map((t) => [t.id, t.name]));
 import { countByFilter, listReferences } from "@/lib/references/store";
 import { FilterPanel, GROUP_TITLES, valueLabel } from "./filter-panel";
 import { AddReference } from "./add-reference";
@@ -60,7 +64,9 @@ async function FilterAside({ searchParams }: { searchParams: SearchParams }) {
 
 async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
   await requireSession();
-  const filters = parseFilters(await searchParams);
+  const raw = await searchParams;
+  const filters = parseFilters(raw);
+  const deletedId = Number(Array.isArray(raw.deleted) ? raw.deleted[0] : raw.deleted);
   await connection();
   const [items, counts, queue] = await Promise.all([listReferences(filters), countByFilter(), queueStatus()]);
 
@@ -70,7 +76,19 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
   const aiOn = analysisEnabled();
   if (aiOn && queue.waiting > 0 && !queue.limit.blocked) after(() => processQueue());
 
-  const active = FILTER_GROUPS.flatMap(({ key }) => filters[key].map((value) => ({ key, value })));
+  const statusChips = FILTER_GROUPS.flatMap(({ key }) => filters[key].map((value) => ({
+    id: key + value,
+    href: toggleHref(filters, key, value),
+    group: GROUP_TITLES[key].en,
+    label: valueLabel(key, value),
+    aria: `${GROUP_TITLES[key].ko} ${valueLabel(key, value)} 필터 빼기`,
+  })));
+  // 상세 화면에서 태그를 눌러 들어온 검색 조건
+  const tagChips = [
+    ...filters.tag.map((t) => ({ id: "tag" + t, href: toggleFreeHref(filters, "tag", t), group: "Tag", label: TAG_NAME.get(t) ?? t, aria: `${TAG_NAME.get(t) ?? t} 태그 조건 빼기` })),
+    ...filters.desc.map((d) => ({ id: "desc" + d, href: toggleFreeHref(filters, "desc", d), group: "Descriptive", label: d, aria: `${d} 조건 빼기` })),
+  ];
+  const active = [...statusChips, ...tagChips];
   const sortHref = (sort: "newest" | "oldest") => `/library${toQuery({ ...filters, sort })}`;
 
   return (
@@ -85,6 +103,11 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
         </div>
       </details>
 
+      {Number.isInteger(deletedId) && deletedId > 0 && (
+        <p role="status" className="mt-6 border-l-2 border-foreground bg-paper px-4 py-2.5 text-[12px] text-muted">
+          {refNo(deletedId)}을(를) 삭제했습니다. 태그·메모·추가 출처·분석 기록도 함께 지웠습니다.
+        </p>
+      )}
       <AnalysisWatcher active={aiOn && queue.waiting > 0 && !queue.limit.blocked} />
       <AnalysisNotice aiOn={aiOn} waiting={queue.waiting} limit={queue.limit} />
 
@@ -112,15 +135,15 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
 
       {active.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="적용된 필터">
-          {active.map(({ key, value }) => (
-            <li key={key + value}>
+          {active.map((c) => (
+            <li key={c.id}>
               <Link
-                href={toggleHref(filters, key, value)}
+                href={c.href}
                 scroll={false}
                 className="flex items-center gap-2 border border-foreground px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider hover:bg-foreground hover:text-white"
-                aria-label={`${GROUP_TITLES[key].ko} ${valueLabel(key, value)} 필터 빼기`}
+                aria-label={c.aria}
               >
-                <span className="text-muted">{GROUP_TITLES[key].en}</span> {valueLabel(key, value)} <span aria-hidden>×</span>
+                <span className="text-muted">{c.group}</span> {c.label} <span aria-hidden>×</span>
               </Link>
             </li>
           ))}

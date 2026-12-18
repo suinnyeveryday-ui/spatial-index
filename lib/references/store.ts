@@ -1,4 +1,5 @@
 import "server-only";
+import { TAXONOMY } from "@/lib/taxonomy";
 import { getSql } from "@/lib/db";
 import type { PageInspection } from "@/lib/collect/inspect-page";
 import { parseFilters, type FilterGroup, type LibraryFilters } from "./filters";
@@ -58,9 +59,20 @@ const toCard = (r: Row): ReferenceCard => ({
  * 필터에 맞는 레퍼런스 목록. 묶음 안은 OR, 묶음끼리는 AND (lib/references/filters.ts).
  * 유형은 대표 유형과 보조 유형을 모두 본다. "none"은 아직 유형이 없는(분석 전) 레퍼런스.
  */
+const axisOfTag = new Map(TAXONOMY.tags.map((t) => [t.id, t.axisId]));
+function groupTagsByAxis(ids: string[]): string[][] {
+  const m = new Map<string, string[]>();
+  for (const id of ids) {
+    const axis = axisOfTag.get(id) ?? id;
+    m.set(axis, [...(m.get(axis) ?? []), id]);
+  }
+  return [...m.values()];
+}
+
 export async function listReferences(f: LibraryFilters = parseFilters({}), limit = 300): Promise<ReferenceCard[]> {
   const types = f.type.filter((t) => t !== "none");
   const wantNone = f.type.includes("none");
+  const tagGroups = groupTagsByAxis(f.tag);
   const rows = await sqlOrThrow()`
     select r.id, r.title, r.page_url, r.image_url, r.image_width, r.image_height, r.source_platform,
            r.collect_status, r.collect_note, r.analysis_status, r.review_status, r.primary_type, r.created_at,
@@ -78,6 +90,15 @@ export async function listReferences(f: LibraryFilters = parseFilters({}), limit
       and (${f.collect.length} = 0 or r.collect_status = any(${f.collect}::text[]))
       and (${f.analysis.length} = 0 or r.analysis_status = any(${f.analysis}::text[]))
       and (${f.review.length} = 0 or r.review_status = any(${f.review}::text[]))
+      -- 태그: 축마다 하나 이상 맞아야 한다(축 안 OR, 축끼리 AND). 하위 태그(ID가 "상위.")도 상위 태그로 찾는다
+      and not exists (
+        select 1 from unnest(${tagGroups.map((g) => g.join("|"))}::text[]) as grp(ids)
+        where not exists (
+          select 1 from reference_tags rt, unnest(string_to_array(grp.ids, '|')) as want(id)
+          where rt.reference_id = r.id and (rt.tag_id = want.id or rt.tag_id like want.id || '.%')))
+      and not exists (
+        select 1 from unnest(${f.desc}::text[]) as d(n)
+        where not exists (select 1 from descriptive_tags dt where dt.reference_id = r.id and dt.normalized = d.n))
     order by
       case when ${f.sort} = 'oldest' then r.created_at end asc,
       case when ${f.sort} = 'oldest' then r.id end asc,

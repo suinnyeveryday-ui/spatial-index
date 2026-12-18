@@ -28,7 +28,8 @@ export async function enqueuePending(): Promise<void> {
     select r.id, case when r.image_url is null then 'metadata_only' else 'image_metadata' end, ${TAXONOMY.version}
     from reference_items r
     where r.analysis_status = 'pending'
-      and not exists (select 1 from analysis_jobs j where j.reference_id = r.id and j.status in ('queued', 'running'))`;
+      and not exists (select 1 from analysis_jobs j where j.reference_id = r.id and j.status in ('queued', 'running'))
+    on conflict (reference_id) where status in ('queued', 'running') do nothing`;
 }
 
 /** 가장 먼저 처리할 작업 하나를 잡는다. 3분 넘게 멈춘 작업은 다시 잡는다 */
@@ -40,8 +41,10 @@ async function claimJob(): Promise<JobRow | null> {
       where status = 'queued' or (status = 'running' and started_at < now() - interval '3 minutes')
       order by priority desc, created_at asc, id asc
       limit 1 for update skip locked)
-    returning id, reference_id, attempts`;
-  return row ? { id: Number(row.id), reference_id: row.reference_id === null ? null : Number(row.reference_id), attempts: Number(row.attempts) } : null;
+    returning id, reference_id, attempts, force`;
+  return row
+    ? { id: Number(row.id), reference_id: row.reference_id === null ? null : Number(row.reference_id), attempts: Number(row.attempts), force: Boolean(row.force) }
+    : null;
 }
 
 /**

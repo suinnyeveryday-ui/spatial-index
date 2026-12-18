@@ -17,7 +17,7 @@
 ## 기술 스택 (고정)
 
 - **Next.js** (16.5.3, App Router, `src/` 폴더 없음, `@/*` 경로 별칭), TypeScript, Tailwind CSS, ESLint
-- AI 분석: Claude API (Next.js 서버 쪽 코드에서만 호출)
+- AI 분석: **현재 OpenAI API**(`openai`, 기본 `gpt-5.4-mini`)로 운영. 원래 기준인 Claude API 코드도 남아 있어 `ANTHROPIC_API_KEY`가 있으면 Claude로 돌아간다. 어느 쪽이든 Next.js 서버 쪽 코드에서만 호출한다 (PRD 8번 「AI 제공사」, DECISIONS D-147·D-152)
 - 데이터베이스: Neon PostgreSQL (기본안, Vercel Marketplace 연동). 실습 조건에서 허용되지 않으면 교육용 프로토타입에 한해 브라우저 임시 저장 (PRD 8번)
 - 배포: **Vercel**
 - 패키지 관리: npm

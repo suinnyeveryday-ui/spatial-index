@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReferenceCard as Ref } from "@/lib/references/store";
 import { ANALYSIS_LABELS, COLLECT_LABELS, REVIEW_LABELS, refNo } from "@/lib/references/labels";
 import { REFERENCE_TYPE_LABELS } from "@/lib/taxonomy";
@@ -43,12 +44,14 @@ export function ReferenceCard({ item }: { item: Ref }) {
           </div>
         )}
 
+        {/* 카드 전체를 누르면 상세 화면으로 간다. 원본 링크는 그 위에 따로 둔다 */}
+        <Link href={`/library/${item.id}`} className="absolute inset-0 z-[1]" aria-label={`${refNo(item.id)} ${title} 상세 보기`} />
         <span className="caption absolute left-0 top-0 bg-paper px-2.5 py-1.5 text-foreground">{refNo(item.id)}</span>
         <a
           href={item.pageUrl}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="note absolute right-0 top-0 bg-paper px-3 py-1.5 opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
+          className="note absolute right-0 top-0 z-[2] bg-paper px-3 py-1.5 opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
           aria-label={`${refNo(item.id)} 원본 페이지 새 창으로 열기`}
         >
           Original ↗
