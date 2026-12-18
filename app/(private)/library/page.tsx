@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { after, connection } from "next/server";
 import { analysisEnabled, processQueue, queueStatus } from "@/lib/analysis/queue";
 import { AnalysisWatcher } from "./analysis-watcher";
+import { kstLabel } from "@/lib/analysis/limits";
 import { IndexCard } from "@/app/components/index-card";
 import { INDEX_CARDS, pad } from "@/app/components/index-cards";
 import { ReferenceCard } from "@/app/components/reference-card";
@@ -151,7 +152,7 @@ function AnalysisNotice({ aiOn, waiting, limit }: { aiOn: boolean; waiting: numb
   const text = !aiOn
     ? "AI 분석이 꺼져 있습니다. 서버 환경 변수 ANTHROPIC_API_KEY 또는 OPENAI_API_KEY가 필요합니다. 저장은 계속되고, 키를 넣으면 대기 중인 것부터 분석합니다."
     : limit.blocked
-      ? `${limit.reason} 저장은 계속되고, 분석은 한도가 풀리면 이어집니다.`
+      ? `${limit.reason} 저장은 계속되고, 분석은 ${kstLabel(limit.resumesAt)}(한국 시간)에 한도가 풀리면 이어집니다. 한도는 Settings에서 바꿀 수 있습니다.`
       : `분석 중 · 대기 ${waiting}건. 화면을 닫아도 계속됩니다.`;
   return (
     <p className="mt-6 flex items-center gap-2.5 border-l-2 border-foreground bg-paper px-4 py-2.5 text-[12px] text-muted" role="status">

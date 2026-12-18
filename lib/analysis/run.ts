@@ -6,6 +6,7 @@ import { safeFetch } from "@/lib/collect/safe-fetch";
 import { TAXONOMY } from "@/lib/taxonomy";
 import { analysisModel, analysisProvider } from "./model";
 import { callModel } from "./providers";
+import { finishCall, reserveCall } from "./usage";
 import { PROMPT_VERSION, SYSTEM_PROMPT, userPromptText } from "./prompt";
 import { AnalysisSchema } from "./schema";
 import { validateAnalysis, type ValidatedAnalysis } from "./validate";
@@ -23,7 +24,7 @@ const API_MEDIA: Record<string, "image/jpeg" | "image/png" | "image/gif" | "imag
 };
 
 export type JobRow = { id: number; reference_id: number | null; attempts: number };
-export type RunOutcome = "succeeded" | "skipped" | "discarded" | "retry" | "failed";
+export type RunOutcome = "succeeded" | "skipped" | "discarded" | "retry" | "failed" | "blocked";
 
 type Ref = {
   id: number;
@@ -123,7 +124,15 @@ export async function runJob(job: JobRow): Promise<RunOutcome> {
             image_hash = ${ref.image_hash}, scope = ${hasImage ? "image_metadata" : "metadata_only"},
             input_metadata = ${JSON.stringify(meta)} where id = ${job.id}`;
 
+  // 한도 안에서만 AI를 부른다. 걸리면 줄에 되돌려 두고(시도 횟수도 되돌림) 한도가 풀리면 이어서 한다 (PRD 7번)
+  const callId = await reserveCall({ id: job.id, referenceId: ref.id }, provider, model);
+  if (callId === null) {
+    await sql`update analysis_jobs set status = 'queued', started_at = null, attempts = greatest(attempts - 1, 0),
+              error = '사용량 한도에 걸려 대기' where id = ${job.id}`;
+    return "blocked";
+  }
   const response = await callModel(provider, model, { system: SYSTEM_PROMPT, text: userPromptText(meta, hasImage), image });
+  await finishCall(callId, { ok: response.kind === "ok", input: response.usage?.input, output: response.usage?.output, cost: response.usage?.cost });
   if (response.usage) {
     await sql`update analysis_jobs set input_tokens = ${response.usage.input}, output_tokens = ${response.usage.output},
               cost_usd = ${response.usage.cost} where id = ${job.id}`;

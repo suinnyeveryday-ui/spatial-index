@@ -21,6 +21,9 @@ export default function PrivateLayout({ children }: { children: React.ReactNode 
           <Link href="/tags" className="hover:opacity-60">
             Tags
           </Link>
+          <Link href="/settings" className="hover:opacity-60">
+            Settings
+          </Link>
           <form action={logout}>
             <button type="submit" className="text-muted hover:text-foreground">
               Log out

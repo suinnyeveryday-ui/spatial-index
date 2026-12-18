@@ -3,6 +3,7 @@ import { getSql } from "@/lib/db";
 import { TAXONOMY } from "@/lib/taxonomy";
 import { analysisProvider } from "./model";
 import { runJob, type JobRow } from "./run";
+import { usageSummary } from "./usage";
 
 // 분석 줄 세우기와 처리 (PLAN 8번, D-045·D-102)
 // - 저장 직후 after()로 바로 처리하고, 남은 것은 앱을 열 때 오래된 순서로 이어서 처리한다
@@ -30,25 +31,6 @@ export async function enqueuePending(): Promise<void> {
       and not exists (select 1 from analysis_jobs j where j.reference_id = r.id and j.status in ('queued', 'running'))`;
 }
 
-export type LimitState = { blocked: false } | { blocked: true; reason: string };
-
-/** 오늘(한국 시간)과 이번 달 사용량이 한도 안인가 */
-export async function checkLimits(): Promise<LimitState> {
-  const [row] = await sqlOrThrow()`
-    with s as (select daily_analysis_limit, monthly_budget_usd, timezone from settings where id = 1)
-    select s.daily_analysis_limit as daily_limit, s.monthly_budget_usd as budget,
-      (select count(*)::int from analysis_jobs j
-        where j.model is not null and j.started_at is not null
-          and (j.started_at at time zone s.timezone)::date = (now() at time zone s.timezone)::date) as today,
-      (select coalesce(sum(cost_usd), 0) from analysis_jobs j
-        where date_trunc('month', j.started_at at time zone s.timezone) = date_trunc('month', now() at time zone s.timezone)) as spent
-    from s`;
-  if (!row) return { blocked: false };
-  if (Number(row.today) >= Number(row.daily_limit)) return { blocked: true, reason: `오늘 분석 한도(${row.daily_limit}건)에 도달했습니다.` };
-  if (Number(row.spent) >= Number(row.budget)) return { blocked: true, reason: `이번 달 분석 예산($${row.budget})에 도달했습니다.` };
-  return { blocked: false };
-}
-
 /** 가장 먼저 처리할 작업 하나를 잡는다. 3분 넘게 멈춘 작업은 다시 잡는다 */
 async function claimJob(): Promise<JobRow | null> {
   const [row] = await sqlOrThrow()`
@@ -72,12 +54,12 @@ export async function processQueue({ maxJobs = 3, budgetMs = 60_000 } = {}): Pro
   await enqueuePending();
   let processed = 0;
   while (processed < maxJobs && Date.now() - started < budgetMs) {
-    const limits = await checkLimits();
-    if (limits.blocked) return { processed, stopped: limits.reason };
+    const { limit } = await usageSummary();
+    if (limit.blocked) return { processed, stopped: limit.reason };
     const job = await claimJob();
     if (!job) break;
     try {
-      await runJob(job);
+      if ((await runJob(job)) === "blocked") return { processed, stopped: "사용량 한도" };
     } catch {
       // 예상하지 못한 오류: 다음 차례에 다시 잡도록 되돌려 둔다
       await sqlOrThrow()`update analysis_jobs set status = 'queued', started_at = null, error = '처리 중 오류' where id = ${job.id} and status = 'running'`;
@@ -88,7 +70,10 @@ export async function processQueue({ maxJobs = 3, budgetMs = 60_000 } = {}): Pro
 }
 
 /** 라이브러리 화면에 보여 줄 분석 상황 */
-export async function queueStatus(): Promise<{ waiting: number; limit: LimitState }> {
-  const [row] = await sqlOrThrow()`select count(*)::int as n from reference_items where analysis_status = 'pending'`;
-  return { waiting: Number(row.n), limit: await checkLimits() };
+export async function queueStatus() {
+  const [[row], usage] = await Promise.all([
+    sqlOrThrow()`select count(*)::int as n from reference_items where analysis_status = 'pending'`,
+    usageSummary(),
+  ]);
+  return { waiting: Number(row.n), limit: usage.limit };
 }
