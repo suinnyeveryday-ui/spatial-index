@@ -23,6 +23,15 @@ describe("이미지 후보 뽑기", () => {
     expect(list[1]).toMatchObject({ hintWidth: 1200, hintHeight: 800 });
   });
 
+  it("Pinterest처럼 크기만 다른 같은 이미지는 한 번만", () => {
+    const html = `<meta property="og:image" content="https://i.pinimg.com/736x/2e/01/a.jpg">
+      <img src="https://i.pinimg.com/originals/2e/01/a.jpg"> <img src="https://i.pinimg.com/236x/9f/02/b.jpg">`;
+    expect(extractImageCandidates(html, page).map((c) => c.url)).toEqual([
+      "https://i.pinimg.com/736x/2e/01/a.jpg",
+      "https://i.pinimg.com/236x/9f/02/b.jpg",
+    ]);
+  });
+
   it("후보는 정한 개수까지만 뽑는다", () => {
     const html = Array.from({ length: 30 }, (_, i) => `<img src="/i${i}.jpg">`).join("");
     expect(extractImageCandidates(html, page, 20)).toHaveLength(20);

@@ -9,6 +9,13 @@ export type RawCandidate = { url: string; hintWidth: number | null; hintHeight: 
 
 const SKIP_EXT = /\.(svg|ico)(\?|#|$)/i;
 
+// 같은 이미지를 크기만 달리해 여러 번 싣는 이미지 서버는 크기 부분을 빼고 같은 이미지로 본다
+// 예: Pinterest i.pinimg.com/736x/ab/… 와 /originals/ab/… (PLAN 6번 시험에서 발견)
+function sameImageKey(url: URL): string {
+  if (url.hostname === "i.pinimg.com") return url.hostname + url.pathname.replace(/^\/(\d+x\d*|originals)\//, "/");
+  return url.toString();
+}
+
 // srcset에서 가장 큰 이미지를 고른다: "a.jpg 400w, b.jpg 1200w" → b.jpg
 function largestFromSrcset(srcset: string): string | null {
   let best: { url: string; size: number } | null = null;
@@ -43,10 +50,10 @@ export function extractImageCandidates(html: string, pageUrl: URL, max = 40): Ra
     }
     const check = checkUrl(abs);
     if (!check.ok) return;
-    const key = check.url.toString();
+    const key = sameImageKey(check.url);
     if (seen.has(key)) return;
     seen.add(key);
-    out.push({ url: key, hintWidth: num(hint.w), hintHeight: num(hint.h), fromMeta });
+    out.push({ url: check.url.toString(), hintWidth: num(hint.w), hintHeight: num(hint.h), fromMeta });
   };
 
   for (const key of ["og:image:secure_url", "og:image", "twitter:image", "twitter:image:src"]) {

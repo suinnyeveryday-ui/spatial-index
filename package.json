@@ -11,7 +11,8 @@
     "db:migrate": "node --env-file=.env scripts/db-migrate.mjs",
     "taxonomy:build": "node scripts/taxonomy.mjs build",
     "taxonomy:seed": "node --env-file=.env scripts/taxonomy.mjs seed",
-    "taxonomy:check": "node --env-file=.env scripts/taxonomy.mjs check"
+    "taxonomy:check": "node --env-file=.env scripts/taxonomy.mjs check",
+    "sites:check": "vitest run --config scripts/site-check/vitest.config.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -5,6 +5,7 @@ import { isLoggedIn } from "@/lib/auth/session";
 import { inspectPage, type ImageCandidate } from "@/lib/collect/inspect-page";
 import { saveImages, type SaveResult } from "@/lib/collect/save-images";
 import { checkUrl } from "@/lib/collect/url-safety";
+import type { PageInspection } from "@/lib/collect/inspect-page";
 import { insertLinkOnly, saveDraft, takeCollectSlot, takeDraft } from "@/lib/references/store";
 
 export type { SaveResult };
@@ -15,6 +16,19 @@ export type AddReferenceState =
   | { kind: "choose"; draftId: string; pageUrl: string; title: string | null; candidates: ImageCandidate[] };
 
 const fail = (reason: string): AddReferenceState => ({ kind: "results", items: [{ kind: "failed", reason }], ms: 0 });
+
+// 고른 이미지를 하나도 받지 못하면 링크로라도 저장한다 (D-032 "올바른 URL은 반드시 저장")
+async function saveImagesOrLink(page: PageInspection, urls: string[]): Promise<SaveResult[]> {
+  const results = await saveImages(page, urls);
+  if (results.length === 0 || results.some((r) => r.kind !== "failed")) return results;
+  const saved = await insertLinkOnly({ ...page, collectNote: "이미지를 받지 못해 링크로 저장했습니다." });
+  return [
+    ...results,
+    saved.created
+      ? { kind: "saved", id: saved.id, title: page.metadata.title, hasImage: false, note: "이미지를 받지 못해 링크로 저장했습니다." }
+      : { kind: "duplicate", id: saved.id },
+  ];
+}
 
 // URL을 받아 페이지를 읽는다 (PLAN 4·5번). 모든 Server Action은 로그인을 다시 확인한다. (PRD 7번 접근 보호)
 // - 큰 이미지 후보가 1장이면 고르지 않고 바로 저장
@@ -43,7 +57,7 @@ export async function addReference(_prev: AddReferenceState, formData: FormData)
     }
 
     if (large.length === 1) {
-      const items = await saveImages(page, [large[0].url]);
+      const items = await saveImagesOrLink(page, [large[0].url]);
       refresh();
       return { kind: "results", items, ms: Date.now() - started };
     }
@@ -75,7 +89,7 @@ export async function saveSelection(draftId: string, imageUrls: string[]): Promi
 
     const allowed = new Set(page.candidates.map((c) => c.url));
     const chosen = [...new Set(imageUrls)].filter((u) => allowed.has(u)).slice(0, 20);
-    const results = await saveImages(page, chosen);
+    const results = await saveImagesOrLink(page, chosen);
     refresh();
     return results;
   } catch {
