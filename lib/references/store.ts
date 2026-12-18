@@ -19,6 +19,10 @@ export type ReferenceCard = {
   analysisStatus: "pending" | "indexed" | "metadata_only" | "not_analyzed" | "needs_review";
   reviewStatus: "unreviewed" | "reviewed";
   primaryType: string | null;
+  needsReviewReason: string | null;
+  /** 카드에 보여 줄 태그 이름 몇 개 (Visual → Metadata → 해석 순) */
+  tagNames: string[];
+  creditNames: string[];
   createdAt: string;
 };
 
@@ -44,6 +48,9 @@ const toCard = (r: Row): ReferenceCard => ({
   analysisStatus: r.analysis_status as ReferenceCard["analysisStatus"],
   reviewStatus: r.review_status as ReferenceCard["reviewStatus"],
   primaryType: (r.primary_type as string) ?? null,
+  needsReviewReason: (r.needs_review_reason as string) ?? null,
+  tagNames: (r.tag_names as string[]) ?? [],
+  creditNames: (r.credit_names as string[]) ?? [],
   createdAt: new Date(r.created_at as string).toISOString(),
 });
 
@@ -57,7 +64,12 @@ export async function listReferences(f: LibraryFilters = parseFilters({}), limit
   const rows = await sqlOrThrow()`
     select r.id, r.title, r.page_url, r.image_url, r.image_width, r.image_height, r.source_platform,
            r.collect_status, r.collect_note, r.analysis_status, r.review_status, r.primary_type, r.created_at,
-           (select count(*) from reference_sources s where s.reference_id = r.id) as source_count
+           r.needs_review_reason,
+           (select count(*) from reference_sources s where s.reference_id = r.id) as source_count,
+           array(select t.name from reference_tags rt join tags t on t.id = rt.tag_id where rt.reference_id = r.id
+                 order by case rt.evidence when 'visual' then 0 when 'metadata' then 1 else 2 end, t.sort limit 4) as tag_names,
+           array(select ce.name from reference_credits rc join credit_entities ce on ce.id = rc.entity_id
+                 where rc.reference_id = r.id order by ce.name limit 2) as credit_names
     from reference_items r
     where (${f.type.length} = 0
            or (${wantNone} and r.primary_type is null)

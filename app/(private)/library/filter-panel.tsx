@@ -75,7 +75,7 @@ export function FilterPanel({ filters, counts }: { filters: LibraryFilters; coun
         );
       })}
 
-      <p className="note mt-8">빛·재료·Credits 같은 태그 필터와 검색은 AI 분석(PLAN 8번) 뒤 검색 단계(PLAN 11번)에서 열립니다.</p>
+      <p className="note mt-8">빛·재료·Credits 같은 태그 필터와 검색은 검색 단계(PLAN 11번)에서 열립니다.</p>
     </nav>
   );
 }

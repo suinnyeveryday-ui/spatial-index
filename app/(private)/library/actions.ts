@@ -1,6 +1,8 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
+import { processQueue } from "@/lib/analysis/queue";
 import { isLoggedIn } from "@/lib/auth/session";
 import { inspectPage, type ImageCandidate } from "@/lib/collect/inspect-page";
 import { saveImages, type SaveResult } from "@/lib/collect/save-images";
@@ -9,6 +11,11 @@ import type { PageInspection } from "@/lib/collect/inspect-page";
 import { insertLinkOnly, saveDraft, takeCollectSlot, takeDraft } from "@/lib/references/store";
 
 export type { SaveResult };
+
+// 새로 저장한 레퍼런스가 있으면 응답을 보낸 뒤 바로 분석을 시작한다 (D-102). 분석을 기다리지 않고 다음 URL을 넣을 수 있다.
+function analyzeSoon(items: SaveResult[]) {
+  if (items.some((i) => i.kind === "saved")) after(() => processQueue());
+}
 
 export type AddReferenceState =
   | { kind: "idle" }
@@ -53,12 +60,14 @@ export async function addReference(_prev: AddReferenceState, formData: FormData)
       const item: SaveResult = saved.created
         ? { kind: "saved", id: saved.id, title: page.metadata.title, hasImage: false, note: page.collectNote }
         : { kind: "duplicate", id: saved.id };
+      analyzeSoon([item]);
       return { kind: "results", items: [item], ms: Date.now() - started };
     }
 
     if (large.length === 1) {
       const items = await saveImagesOrLink(page, [large[0].url]);
       refresh();
+      analyzeSoon(items);
       return { kind: "results", items, ms: Date.now() - started };
     }
 
@@ -80,17 +89,20 @@ export async function saveSelection(draftId: string, imageUrls: string[]): Promi
     if (imageUrls.length === 0) {
       const saved = await insertLinkOnly({ ...page, collectNote: "이미지를 고르지 않고 링크로 저장했습니다." });
       refresh();
-      return [
+      const items: SaveResult[] = [
         saved.created
           ? { kind: "saved", id: saved.id, title: page.metadata.title, hasImage: false, note: null }
           : { kind: "duplicate", id: saved.id },
       ];
+      analyzeSoon(items);
+      return items;
     }
 
     const allowed = new Set(page.candidates.map((c) => c.url));
     const chosen = [...new Set(imageUrls)].filter((u) => allowed.has(u)).slice(0, 20);
     const results = await saveImagesOrLink(page, chosen);
     refresh();
+    analyzeSoon(results);
     return results;
   } catch {
     return [{ kind: "failed", reason: "저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요." }];

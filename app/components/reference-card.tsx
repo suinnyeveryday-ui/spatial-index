@@ -1,5 +1,6 @@
 import type { ReferenceCard as Ref } from "@/lib/references/store";
 import { ANALYSIS_LABELS, COLLECT_LABELS, REVIEW_LABELS, refNo } from "@/lib/references/labels";
+import { REFERENCE_TYPE_LABELS } from "@/lib/taxonomy";
 import { RemoteImage } from "./remote-image";
 
 // 실제 레퍼런스 카드. 견본 카드(IndexCard)와 같은 색인 탭·떠오르는 반응을 쓰되, 아래에 세 가지 상태를 보여 준다.
@@ -57,7 +58,24 @@ export function ReferenceCard({ item }: { item: Ref }) {
         )}
       </div>
 
-      <dl className="flex flex-wrap gap-1 border-t border-line px-3 py-2.5">
+      {(item.primaryType || item.tagNames.length > 0 || item.needsReviewReason) && (
+        <div className="space-y-1.5 border-t border-line px-3 pt-2.5">
+          {item.primaryType && (
+            <p className="caption text-foreground">
+              {REFERENCE_TYPE_LABELS[item.primaryType as keyof typeof REFERENCE_TYPE_LABELS]}
+              {item.creditNames.length > 0 && <span className="ml-2 normal-case tracking-normal text-muted">{item.creditNames.join(", ")}</span>}
+            </p>
+          )}
+          {item.tagNames.length > 0 && (
+            <p className="line-clamp-2 text-[11px] leading-relaxed text-muted">{item.tagNames.join(" · ")}</p>
+          )}
+          {item.analysisStatus === "needs_review" && item.needsReviewReason && (
+            <p className="line-clamp-2 text-[11px] leading-relaxed text-foreground">{item.needsReviewReason}</p>
+          )}
+        </div>
+      )}
+
+      <dl className="flex flex-wrap gap-1 px-3 py-2.5">
         <Badge label="수집" value={COLLECT_LABELS[item.collectStatus]} />
         <Badge label="분석" value={ANALYSIS_LABELS[item.analysisStatus]} tone={item.analysisStatus === "needs_review" ? "alert" : "muted"} />
         <Badge label="검토" value={REVIEW_LABELS[item.reviewStatus]} />

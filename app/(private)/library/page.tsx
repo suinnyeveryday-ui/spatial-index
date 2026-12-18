@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
+import { analysisEnabled, processQueue, queueStatus } from "@/lib/analysis/queue";
+import { AnalysisWatcher } from "./analysis-watcher";
 import { IndexCard } from "@/app/components/index-card";
 import { INDEX_CARDS, pad } from "@/app/components/index-cards";
 import { ReferenceCard } from "@/app/components/reference-card";
@@ -12,6 +14,9 @@ import { FilterPanel, GROUP_TITLES, valueLabel } from "./filter-panel";
 import { AddReference } from "./add-reference";
 
 export const metadata: Metadata = { title: "Library · Spatial Index" };
+
+// 화면을 보낸 뒤 after()로 AI 분석을 이어서 처리하므로, 서버 실행 시간을 넉넉히 둔다 (Vercel)
+export const maxDuration = 120;
 
 type SearchParams = PageProps<"/library">["searchParams"];
 
@@ -56,9 +61,13 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
   await requireSession();
   const filters = parseFilters(await searchParams);
   await connection();
-  const [items, counts] = await Promise.all([listReferences(filters), countByFilter()]);
+  const [items, counts, queue] = await Promise.all([listReferences(filters), countByFilter(), queueStatus()]);
 
   if (counts.total === 0) return <EmptyLibrary />;
+
+  // 앱을 열면 남은 Pending을 오래된 순서로 이어서 분석한다 (D-045, D-102)
+  const aiOn = analysisEnabled();
+  if (aiOn && queue.waiting > 0 && !queue.limit.blocked) after(() => processQueue());
 
   const active = FILTER_GROUPS.flatMap(({ key }) => filters[key].map((value) => ({ key, value })));
   const sortHref = (sort: "newest" | "oldest") => `/library${toQuery({ ...filters, sort })}`;
@@ -74,6 +83,9 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
           <FilterPanel filters={filters} counts={counts} />
         </div>
       </details>
+
+      <AnalysisWatcher active={aiOn && queue.waiting > 0 && !queue.limit.blocked} />
+      <AnalysisNotice aiOn={aiOn} waiting={queue.waiting} limit={queue.limit} />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="font-mono text-[11px] tabular-nums">
@@ -130,6 +142,22 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
         </div>
       )}
     </>
+  );
+}
+
+// AI 분석 상황 한 줄. 키가 없거나 한도에 걸리면 이유를 보여 준다 (수집·저장은 계속된다)
+function AnalysisNotice({ aiOn, waiting, limit }: { aiOn: boolean; waiting: number; limit: Awaited<ReturnType<typeof queueStatus>>["limit"] }) {
+  if (aiOn && waiting === 0) return null;
+  const text = !aiOn
+    ? "AI 분석이 꺼져 있습니다. 서버 환경 변수 ANTHROPIC_API_KEY가 필요합니다. 저장은 계속되고, 키를 넣으면 대기 중인 것부터 분석합니다."
+    : limit.blocked
+      ? `${limit.reason} 저장은 계속되고, 분석은 한도가 풀리면 이어집니다.`
+      : `분석 중 · 대기 ${waiting}건. 화면을 닫아도 계속됩니다.`;
+  return (
+    <p className="mt-6 flex items-center gap-2.5 border-l-2 border-foreground bg-paper px-4 py-2.5 text-[12px] text-muted" role="status">
+      {aiOn && !limit.blocked && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-foreground" />}
+      {text}
+    </p>
   );
 }
 
