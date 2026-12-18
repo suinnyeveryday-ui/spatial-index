@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
+/*
+  AE/static 홈페이지 시안을 따른 디자인 기반.
+  흑백 위주의 차분한 톤, 얇은 선, 작은 대문자 영문 캡션, 굵기 대비가 큰 한글 제목.
+  시안이 밝은 화면만 있어서 다크 모드는 두지 않는다.
+*/
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --muted: #7a7a7a;
+  --line: #d9d9d9;
+  --surface: #f4f4f3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-geist-sans), var(--font-noto-kr), sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-noto-kr), monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+/* 시안의 작은 영문 캡션: 대문자, 넓은 자간. 색은 text-* 유틸리티로 바꿀 수 있게 components 층에 둔다 */
+@layer components {
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
 }
