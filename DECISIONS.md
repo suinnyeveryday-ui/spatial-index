@@ -128,6 +128,7 @@ Spatial Index 프로젝트에서 확정된 결정과, Claude가 기본값으로 
 | D-108 | 2026-12-18 | DB 구조 변경은 db/migrations의 SQL 파일과 `npm run db:migrate`로 적용한다 | 적용 이력을 schema_migrations 표에 남겨 중복 적용 방지 | Claude 기본값 |
 | D-109 | 2026-12-18 | Vercel 환경 변수(DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET)는 Production·Preview에 Sensitive로 등록하고, 로컬은 .env를 쓴다 | 대시보드에서도 값이 보이지 않게 함 | Claude 기본값 |
 | D-110 | 2026-12-18 | vitest 설치를 위해 @types/node를 ^20에서 ^24로 올린다 | vitest 5가 @types/node 22 이상을 요구, 실행 환경은 Node 26 | Claude 기본값 |
+| D-111 | 2026-12-18 | 화면 디자인을 '인덱스 수첩'으로 바꾼다: 옅은 종이 바탕 위 흰 종이 한 장, 세로 칸과 가는 선, 세리프 제목(Cormorant Garamond·Noto Serif KR), 번호 탭이 붙은 인터랙티브 이미지 카드. 히어로 배경(bg.jpg)은 지우고 시안 이미지 1~9번과 로고만 쓴다. D-104를 대신한다 | 사용자가 새 레퍼런스(카드 격자형 웹 시안) 제공 | 사용자 (세부는 Claude 기본값) |
 
 ## 미결 사항
 

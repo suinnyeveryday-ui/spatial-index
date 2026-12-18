@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Status · Spatial Index" };
 export default function DevStatusPage() {
   return (
     <main className="px-6 py-12 sm:px-10 lg:px-24">
-      <p className="caption mb-4">Developer · Status</p>
-      <h1 className="text-3xl font-bold">연결 상태</h1>
+      <p className="note text-foreground">Developer · Status</p>
+      <h1 className="mt-2 font-serif text-4xl font-light">연결 상태</h1>
       <Suspense fallback={<p className="caption mt-10">Checking</p>}>
         <StatusList />
       </Suspense>

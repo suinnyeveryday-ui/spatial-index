@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
 /*
-  AE/static 홈페이지 시안을 따른 디자인 기반.
-  흑백 위주의 차분한 톤, 얇은 선, 작은 대문자 영문 캡션, 굵기 대비가 큰 한글 제목.
+  인덱스 수첩 디자인 기반 (D-111).
+  바깥은 옅은 종이색, 안쪽은 흰 종이 한 장. 세로 칸을 가는 선으로 나누고,
+  영문 제목은 세리프, 작은 안내는 기울인 세리프와 고정폭 숫자로 쓴다.
   시안이 밝은 화면만 있어서 다크 모드는 두지 않는다.
 */
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --muted: #7a7a7a;
-  --line: #d9d9d9;
-  --surface: #f4f4f3;
+  --background: #ebe9e3;
+  --paper: #ffffff;
+  --foreground: #141414;
+  --muted: #8a8780;
+  --line: #e4e1da;
+  --surface: #f5f4f0;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-paper: var(--paper);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans), var(--font-noto-kr), sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif-kr), serif;
   --font-mono: var(--font-geist-mono), var(--font-noto-kr), monospace;
+  --animate-fade-in: fade-in 0.7s ease both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: scale(1.02); }
+    to { opacity: 1; transform: scale(1); }
+  }
 }
 
 body {
@@ -30,13 +40,25 @@ body {
   word-break: keep-all;
 }
 
-/* 시안의 작은 영문 캡션: 대문자, 넓은 자간. 색은 text-* 유틸리티로 바꿀 수 있게 components 층에 둔다 */
 @layer components {
+  /* 작은 영문 안내: 고정폭 대문자, 넓은 자간. 색은 text-* 유틸리티로 바꿀 수 있다 */
   .caption {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+  /* 수첩 여백에 쓰는 기울인 세리프 메모 */
+  .note {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  /* 세로로 돌린 여백 글씨 (아래에서 위로 읽음) */
+  .vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
   }
 }
