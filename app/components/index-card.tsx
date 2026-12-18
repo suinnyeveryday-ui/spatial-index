@@ -10,6 +10,7 @@ export function IndexCard({
   onSelect,
   active = false,
   priority = false,
+  tab,
 }: {
   card: IndexCardData;
   sizes: string;
@@ -17,6 +18,8 @@ export function IndexCard({
   onSelect?: () => void;
   active?: boolean;
   priority?: boolean;
+  /** 색인 탭 글자. 견본 카드는 "Sample 01"처럼 실제 번호와 구분한다 */
+  tab?: string;
 }) {
   const body = (
     <>
@@ -33,7 +36,7 @@ export function IndexCard({
 
       {/* 수첩 색인 탭 */}
       <span className="caption absolute left-0 top-0 bg-paper px-2.5 py-1.5 text-foreground">
-        No. {pad(card.no)}
+        {tab ?? `No. ${pad(card.no)}`}
       </span>
 
       {/* 모서리 재단 표시: 올렸을 때만 */}
