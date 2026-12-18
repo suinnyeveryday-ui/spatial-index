@@ -5,27 +5,27 @@ import { IndexCard } from "@/app/components/index-card";
 import { INDEX_CARDS, pad } from "@/app/components/index-cards";
 import { ReferenceCard } from "@/app/components/reference-card";
 import { requireSession } from "@/lib/auth/session";
-import { listReferences } from "@/lib/references/store";
+import Link from "next/link";
+import { FILTER_GROUPS, parseFilters, toggleHref, toQuery } from "@/lib/references/filters";
+import { countByFilter, listReferences } from "@/lib/references/store";
+import { FilterPanel, GROUP_TITLES, valueLabel } from "./filter-panel";
 import { AddReference } from "./add-reference";
 
 export const metadata: Metadata = { title: "Library · Spatial Index" };
 
-// 라이브러리: 상단에 + Add Reference, 왼쪽 필터 칸, 오른쪽 카드 격자.
-// 필터는 PLAN 7번, 검색은 PLAN 11번에서 채운다.
-export default function LibraryPage() {
+type SearchParams = PageProps<"/library">["searchParams"];
+
+// 라이브러리: 상단에 + Add Reference, 왼쪽 필터, 오른쪽 카드 격자. (PLAN 7번)
+// 필터는 주소 뒤 조건으로 주고받아, 새로고침하거나 주소를 저장해도 같은 화면이 나온다.
+export default function LibraryPage({ searchParams }: PageProps<"/library">) {
   return (
-    <main className="grid flex-1 grid-cols-1 md:grid-cols-[220px_1fr]">
-      <aside className="hidden border-line px-8 py-8 md:block md:border-r" aria-label="필터">
-        <p className="caption">Filter</p>
-        <ul className="mt-5">
-          {["Type", "Light", "Material", "Credits", "Status"].map((name, i) => (
-            <li key={name} className="flex items-baseline justify-between border-b border-line py-3 text-muted">
-              <span className="font-serif text-lg">{name}</span>
-              <span className="font-mono text-[10px]">{pad(i + 1)}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="note mt-6">필터는 라이브러리 화면 단계(PLAN 7번)에서 열립니다.</p>
+    <main className="grid flex-1 grid-cols-1 md:grid-cols-[230px_1fr]">
+      <aside className="hidden border-line px-7 py-8 md:block md:border-r">
+        <div className="sticky top-8">
+          <Suspense fallback={<p className="caption">Filter</p>}>
+            <FilterAside searchParams={searchParams} />
+          </Suspense>
+        </div>
       </aside>
 
       <section className="min-w-0 px-6 py-8 sm:px-10">
@@ -36,32 +36,110 @@ export default function LibraryPage() {
           </div>
         </AddReference>
 
-        <Suspense fallback={<p className="note mt-8">Loading references…</p>}>
-          <ReferenceGrid />
+        <Suspense fallback={<GridSkeleton />}>
+          <ReferenceGrid searchParams={searchParams} />
         </Suspense>
       </section>
     </main>
   );
 }
 
-async function ReferenceGrid() {
+async function FilterAside({ searchParams }: { searchParams: SearchParams }) {
   await requireSession();
+  const filters = parseFilters(await searchParams);
   await connection();
-  const items = await listReferences();
+  const counts = await countByFilter();
+  return <FilterPanel filters={filters} counts={counts} />;
+}
 
-  if (items.length === 0) return <EmptyLibrary />;
+async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
+  await requireSession();
+  const filters = parseFilters(await searchParams);
+  await connection();
+  const [items, counts] = await Promise.all([listReferences(filters), countByFilter()]);
+
+  if (counts.total === 0) return <EmptyLibrary />;
+
+  const active = FILTER_GROUPS.flatMap(({ key }) => filters[key].map((value) => ({ key, value })));
+  const sortHref = (sort: "newest" | "oldest") => `/library${toQuery({ ...filters, sort })}`;
 
   return (
     <>
-      <p className="mt-6 font-mono text-[11px] tabular-nums">
-        {String(items.length).padStart(3, "0")} <span className="text-muted">references · 최신순</span>
-      </p>
-      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        {items.map((item) => (
-          <ReferenceCard key={item.id} item={item} />
-        ))}
+      {/* 좁은 화면에서는 필터를 접어 둔다 */}
+      <details className="mt-6 border border-line bg-paper px-4 py-3 md:hidden">
+        <summary className="caption cursor-pointer text-foreground">
+          Filter{active.length > 0 ? ` · ${active.length}` : ""}
+        </summary>
+        <div className="mt-4">
+          <FilterPanel filters={filters} counts={counts} />
+        </div>
+      </details>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="font-mono text-[11px] tabular-nums">
+          {String(items.length).padStart(3, "0")}
+          <span className="text-muted">
+            {active.length > 0 ? ` / ${String(counts.total).padStart(3, "0")}` : ""} references
+          </span>
+        </p>
+        <div className="flex items-center gap-4 text-[12px]" aria-label="정렬">
+          {(["newest", "oldest"] as const).map((sort) => (
+            <Link
+              key={sort}
+              href={sortHref(sort)}
+              scroll={false}
+              aria-current={filters.sort === sort ? "true" : undefined}
+              className={`font-serif text-base italic ${filters.sort === sort ? "text-foreground underline underline-offset-4" : "text-muted hover:text-foreground"}`}
+            >
+              {sort === "newest" ? "Newest" : "Oldest"}
+            </Link>
+          ))}
+        </div>
       </div>
+
+      {active.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label="적용된 필터">
+          {active.map(({ key, value }) => (
+            <li key={key + value}>
+              <Link
+                href={toggleHref(filters, key, value)}
+                scroll={false}
+                className="flex items-center gap-2 border border-foreground px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider hover:bg-foreground hover:text-white"
+                aria-label={`${GROUP_TITLES[key].ko} ${valueLabel(key, value)} 필터 빼기`}
+              >
+                <span className="text-muted">{GROUP_TITLES[key].en}</span> {valueLabel(key, value)} <span aria-hidden>×</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {items.length === 0 ? (
+        <div className="mt-10 border border-dashed border-line px-8 py-14 text-center">
+          <p className="font-serif text-2xl font-light">조건에 맞는 레퍼런스가 없습니다.</p>
+          <p className="note mt-2">필터를 하나씩 빼 보거나</p>
+          <Link href="/library" scroll={false} className="mt-4 inline-block bg-foreground px-5 py-2 font-serif italic text-white">
+            Show all
+          </Link>
+        </div>
+      ) : (
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+          {items.map((item) => (
+            <ReferenceCard key={item.id} item={item} />
+          ))}
+        </div>
+      )}
     </>
+  );
+}
+
+function GridSkeleton() {
+  return (
+    <div className="mt-11 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5" aria-label="불러오는 중">
+      {Array.from({ length: 8 }, (_, i) => (
+        <div key={i} className="aspect-[3/4] animate-pulse bg-surface" />
+      ))}
+    </div>
   );
 }
 

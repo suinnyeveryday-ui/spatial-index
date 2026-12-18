@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { hasActiveFilters, parseFilters, toggleHref, toQuery } from "./filters";
+
+describe("라이브러리 필터 조건", () => {
+  it("쉼표로 여러 값을 받고, 목록 밖 값은 버린다", () => {
+    const f = parseFilters({ type: "space,Material,unknown", collect: ["link_only", "link_only"], analysis: "drop table", sort: "oldest" });
+    expect(f).toEqual({ type: ["space", "material"], collect: ["link_only"], analysis: [], review: [], sort: "oldest" });
+    expect(hasActiveFilters(f)).toBe(true);
+  });
+
+  it("아무 조건이 없으면 최신순 전체", () => {
+    const f = parseFilters({});
+    expect(hasActiveFilters(f)).toBe(false);
+    expect(toQuery(f)).toBe("");
+  });
+
+  it("값을 켜고 끄는 주소를 만든다", () => {
+    const f = parseFilters({ type: "space" });
+    expect(toggleHref(f, "type", "graphic")).toBe("/library?type=space%2Cgraphic");
+    expect(toggleHref(f, "type", "space")).toBe("/library");
+    expect(toggleHref(f, "review", "unreviewed")).toBe("/library?type=space&review=unreviewed");
+  });
+});

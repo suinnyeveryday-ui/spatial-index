@@ -1,6 +1,7 @@
 import "server-only";
 import { getSql } from "@/lib/db";
 import type { PageInspection } from "@/lib/collect/inspect-page";
+import { parseFilters, type FilterGroup, type LibraryFilters } from "./filters";
 
 // 레퍼런스 읽고 쓰기. 화면과 Server Action은 이 함수들만 통해 데이터베이스를 쓴다.
 
@@ -46,13 +47,57 @@ const toCard = (r: Row): ReferenceCard => ({
   createdAt: new Date(r.created_at as string).toISOString(),
 });
 
-export async function listReferences(limit = 200): Promise<ReferenceCard[]> {
+/**
+ * 필터에 맞는 레퍼런스 목록. 묶음 안은 OR, 묶음끼리는 AND (lib/references/filters.ts).
+ * 유형은 대표 유형과 보조 유형을 모두 본다. "none"은 아직 유형이 없는(분석 전) 레퍼런스.
+ */
+export async function listReferences(f: LibraryFilters = parseFilters({}), limit = 300): Promise<ReferenceCard[]> {
+  const types = f.type.filter((t) => t !== "none");
+  const wantNone = f.type.includes("none");
   const rows = await sqlOrThrow()`
     select r.id, r.title, r.page_url, r.image_url, r.image_width, r.image_height, r.source_platform,
            r.collect_status, r.collect_note, r.analysis_status, r.review_status, r.primary_type, r.created_at,
            (select count(*) from reference_sources s where s.reference_id = r.id) as source_count
-    from reference_items r order by r.created_at desc, r.id desc limit ${limit}`;
+    from reference_items r
+    where (${f.type.length} = 0
+           or (${wantNone} and r.primary_type is null)
+           or r.primary_type = any(${types}::text[])
+           or exists (select 1 from reference_secondary_types st where st.reference_id = r.id and st.ref_type = any(${types}::text[])))
+      and (${f.collect.length} = 0 or r.collect_status = any(${f.collect}::text[]))
+      and (${f.analysis.length} = 0 or r.analysis_status = any(${f.analysis}::text[]))
+      and (${f.review.length} = 0 or r.review_status = any(${f.review}::text[]))
+    order by
+      case when ${f.sort} = 'oldest' then r.created_at end asc,
+      case when ${f.sort} = 'oldest' then r.id end asc,
+      r.created_at desc, r.id desc
+    limit ${limit}`;
   return rows.map(toCard);
+}
+
+export type FilterCounts = { total: number } & Record<FilterGroup, Record<string, number>>;
+
+/** 필터 칸에 보여 줄 값별 개수 (전체 라이브러리 기준) */
+export async function countByFilter(): Promise<FilterCounts> {
+  const sql = sqlOrThrow();
+  const [rows, secondary] = await Promise.all([
+    sql`select coalesce(primary_type, 'none') as type, collect_status, analysis_status, review_status, count(*)::int as n
+        from reference_items group by 1, 2, 3, 4`,
+    sql`select st.ref_type as type, count(*)::int as n from reference_secondary_types st
+        join reference_items r on r.id = st.reference_id
+        where r.primary_type is distinct from st.ref_type group by 1`,
+  ]);
+  const out: FilterCounts = { total: 0, type: {}, collect: {}, analysis: {}, review: {} };
+  const add = (g: FilterGroup, k: string, n: number) => (out[g][k] = (out[g][k] ?? 0) + n);
+  for (const r of rows) {
+    const n = r.n as number;
+    out.total += n;
+    add("type", r.type as string, n);
+    add("collect", r.collect_status as string, n);
+    add("analysis", r.analysis_status as string, n);
+    add("review", r.review_status as string, n);
+  }
+  for (const r of secondary) add("type", r.type as string, r.n as number);
+  return out;
 }
 
 // ── 링크 저장 ────────────────────────────────────────────
