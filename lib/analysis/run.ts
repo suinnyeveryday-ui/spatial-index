@@ -1,12 +1,11 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { getSql } from "@/lib/db";
 import { readImageInfo } from "@/lib/collect/image-size";
 import { safeFetch } from "@/lib/collect/safe-fetch";
 import { TAXONOMY } from "@/lib/taxonomy";
-import { analysisModel, estimateCost } from "./model";
+import { analysisModel, analysisProvider } from "./model";
+import { callModel } from "./providers";
 import { PROMPT_VERSION, SYSTEM_PROMPT, userPromptText } from "./prompt";
 import { AnalysisSchema } from "./schema";
 import { validateAnalysis, type ValidatedAnalysis } from "./validate";
@@ -46,8 +45,6 @@ function sqlOrThrow() {
 /** Metadata 근거와 Credits 이름이 실제로 있는지 확인할 출처 글 */
 const sourceTextOf = (ref: Ref) => [ref.title, ref.description, ref.source_platform, ref.uploader, ref.page_url].filter(Boolean).join("\n");
 
-let client: Anthropic | null = null;
-const anthropic = () => (client ??= new Anthropic());
 
 async function loadImage(url: string): Promise<{ data: string; media: (typeof API_MEDIA)[string]; hash: string } | { error: string }> {
   const r = await safeFetch(new URL(url), { accept: "image/avif,image/webp,image/png,image/jpeg,image/gif;q=0.9" });
@@ -93,7 +90,9 @@ export async function runJob(job: JobRow): Promise<RunOutcome> {
     return "succeeded";
   }
 
-  const model = analysisModel();
+  const provider = analysisProvider();
+  if (!provider) return failOrRetry(job, "AI 키가 설정되지 않았습니다.");
+  const model = analysisModel(provider);
   const signature = createHash("sha256")
     .update(JSON.stringify({ imageHash: ref.image_hash, meta, taxonomy: TAXONOMY.version, prompt: PROMPT_VERSION, model }))
     .digest("hex");
@@ -113,50 +112,28 @@ export async function runJob(job: JobRow): Promise<RunOutcome> {
     return "skipped";
   }
 
-  const content: Anthropic.ContentBlockParam[] = [];
+  let image = null;
   if (hasImage) {
     const img = await loadImage(ref.image_url!);
     if ("error" in img) return failOrRetry(job, img.error);
-    content.push({ type: "image", source: { type: "base64", media_type: img.media, data: img.data } });
+    image = { data: img.data, media: img.media };
   }
-  content.push({ type: "text", text: userPromptText(meta, hasImage) });
 
   await sql`update analysis_jobs set model = ${model}, prompt_version = ${PROMPT_VERSION}, input_signature = ${signature},
             image_hash = ${ref.image_hash}, scope = ${hasImage ? "image_metadata" : "metadata_only"},
             input_metadata = ${JSON.stringify(meta)} where id = ${job.id}`;
 
-  let response;
-  try {
-    response = await anthropic().messages.parse({
-      model,
-      max_tokens: 8000,
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content }],
-      output_config: { format: zodOutputFormat(AnalysisSchema) },
-    });
-  } catch (e) {
-    const reason =
-      e instanceof Anthropic.AuthenticationError
-        ? "API 키가 올바르지 않습니다."
-        : e instanceof Anthropic.RateLimitError
-          ? "AI 요청이 많아 잠시 막혔습니다."
-          : e instanceof Anthropic.APIError
-            ? `AI 요청 실패 (${e.status ?? "연결 오류"})`
-            : "AI 요청 실패";
-    return failOrRetry(job, reason, !(e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.BadRequestError));
+  const response = await callModel(provider, model, { system: SYSTEM_PROMPT, text: userPromptText(meta, hasImage), image });
+  if (response.usage) {
+    await sql`update analysis_jobs set input_tokens = ${response.usage.input}, output_tokens = ${response.usage.output},
+              cost_usd = ${response.usage.cost} where id = ${job.id}`;
   }
+  if (response.kind === "error") return failOrRetry(job, response.reason, response.retryable);
 
-  const cost = estimateCost(model, response.usage);
-  await sql`update analysis_jobs set input_tokens = ${response.usage.input_tokens + (response.usage.cache_creation_input_tokens ?? 0) + (response.usage.cache_read_input_tokens ?? 0)},
-            output_tokens = ${response.usage.output_tokens}, cost_usd = ${cost} where id = ${job.id}`;
-
-  if (response.stop_reason === "refusal") return failOrRetry(job, "AI가 이 자료의 분석을 거절했습니다.", false);
-  if (response.stop_reason === "max_tokens" || !response.parsed_output) return failOrRetry(job, "AI 응답이 형식에 맞지 않았습니다.");
-
-  const result = validateAnalysis(response.parsed_output, { hasImage, sourceText: sourceTextOf(ref) });
+  const result = validateAnalysis(response.parsed, { hasImage, sourceText: sourceTextOf(ref) });
 
   try {
-    const saved = await saveResult(ref.id, result, job.id, response.parsed_output);
+    const saved = await saveResult(ref.id, result, job.id, response.parsed);
     if (!saved) {
       await finish("discarded", { error: "분석 도중 레퍼런스가 삭제됨" });
       return "discarded";

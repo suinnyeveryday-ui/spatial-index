@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { TAXONOMY } from "@/lib/taxonomy";
 
-// AI에게 요구하는 응답 모양. Claude API의 구조화된 응답(output_config.format)으로 이 모양을 강제한다.
+// AI에게 요구하는 응답 모양. 제공사의 구조화된 응답 기능(Claude output_config.format, OpenAI response_format)으로 이 모양을 강제한다.
 // 모양이 맞아도 내용(개수, 축 규칙, 목록 밖 태그 등)은 validate.ts에서 다시 검사한다. (D-052)
 
 export const REF_TYPES = ["space", "material", "graphic", "object", "archive", "concept"] as const;

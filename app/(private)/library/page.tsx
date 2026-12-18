@@ -149,7 +149,7 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
 function AnalysisNotice({ aiOn, waiting, limit }: { aiOn: boolean; waiting: number; limit: Awaited<ReturnType<typeof queueStatus>>["limit"] }) {
   if (aiOn && waiting === 0) return null;
   const text = !aiOn
-    ? "AI 분석이 꺼져 있습니다. 서버 환경 변수 ANTHROPIC_API_KEY가 필요합니다. 저장은 계속되고, 키를 넣으면 대기 중인 것부터 분석합니다."
+    ? "AI 분석이 꺼져 있습니다. 서버 환경 변수 ANTHROPIC_API_KEY 또는 OPENAI_API_KEY가 필요합니다. 저장은 계속되고, 키를 넣으면 대기 중인 것부터 분석합니다."
     : limit.blocked
       ? `${limit.reason} 저장은 계속되고, 분석은 한도가 풀리면 이어집니다.`
       : `분석 중 · 대기 ${waiting}건. 화면을 닫아도 계속됩니다.`;

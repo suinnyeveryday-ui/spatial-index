@@ -1,6 +1,7 @@
 import "server-only";
 import { getSql } from "@/lib/db";
 import { TAXONOMY } from "@/lib/taxonomy";
+import { analysisProvider } from "./model";
 import { runJob, type JobRow } from "./run";
 
 // 분석 줄 세우기와 처리 (PLAN 8번, D-045·D-102)
@@ -10,7 +11,7 @@ import { runJob, type JobRow } from "./run";
 // - 하루 분석 건수와 월 예산을 넘으면 분석만 멈춘다. 수집·저장은 계속된다 (PRD 7번. 한도 화면은 PLAN 9번)
 
 export function analysisEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return analysisProvider() !== null;
 }
 
 function sqlOrThrow() {
@@ -66,7 +67,7 @@ async function claimJob(): Promise<JobRow | null> {
  * 한 번에 너무 오래 붙잡지 않도록 개수와 시간을 제한한다.
  */
 export async function processQueue({ maxJobs = 3, budgetMs = 60_000 } = {}): Promise<{ processed: number; stopped?: string }> {
-  if (!analysisEnabled()) return { processed: 0, stopped: "ANTHROPIC_API_KEY 없음" };
+  if (!analysisEnabled()) return { processed: 0, stopped: "AI 키 없음" };
   const started = Date.now();
   await enqueuePending();
   let processed = 0;
