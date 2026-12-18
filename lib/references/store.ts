@@ -2,6 +2,7 @@ import "server-only";
 import { TAXONOMY } from "@/lib/taxonomy";
 import { getSql } from "@/lib/db";
 import type { PageInspection } from "@/lib/collect/inspect-page";
+import { likeEscape, parseKeywords } from "@/lib/search/keywords";
 import { parseFilters, type FilterGroup, type LibraryFilters } from "./filters";
 
 // 레퍼런스 읽고 쓰기. 화면과 Server Action은 이 함수들만 통해 데이터베이스를 쓴다.
@@ -21,8 +22,8 @@ export type ReferenceCard = {
   reviewStatus: "unreviewed" | "reviewed";
   primaryType: string | null;
   needsReviewReason: string | null;
-  /** 카드에 보여 줄 태그 이름 몇 개 (Visual → Metadata → 해석 순) */
-  tagNames: string[];
+  /** 카드에 보여 줄 태그 ID 몇 개 (Visual → Metadata → 해석 순). 이름은 표시 방식에 맞춰 화면에서 고른다 */
+  tagIds: string[];
   creditNames: string[];
   createdAt: string;
 };
@@ -50,7 +51,7 @@ const toCard = (r: Row): ReferenceCard => ({
   reviewStatus: r.review_status as ReferenceCard["reviewStatus"],
   primaryType: (r.primary_type as string) ?? null,
   needsReviewReason: (r.needs_review_reason as string) ?? null,
-  tagNames: (r.tag_names as string[]) ?? [],
+  tagIds: (r.tag_ids as string[]) ?? [],
   creditNames: (r.credit_names as string[]) ?? [],
   createdAt: new Date(r.created_at as string).toISOString(),
 });
@@ -73,16 +74,32 @@ export async function listReferences(f: LibraryFilters = parseFilters({}), limit
   const types = f.type.filter((t) => t !== "none");
   const wantNone = f.type.includes("none");
   const tagGroups = groupTagsByAxis(f.tag);
+  // 키워드: 말마다 (연결된 태그가 붙었거나) 또는 (글에 그 말이 있으면) 맞는다. 말끼리는 AND
+  const terms = parseKeywords(f.q);
+  const termTexts = terms.map((t) => likeEscape(t.text));
+  const termTags = terms.map((t) => t.tagIds.join("|"));
   const rows = await sqlOrThrow()`
     select r.id, r.title, r.page_url, r.image_url, r.image_width, r.image_height, r.source_platform,
            r.collect_status, r.collect_note, r.analysis_status, r.review_status, r.primary_type, r.created_at,
            r.needs_review_reason,
            (select count(*) from reference_sources s where s.reference_id = r.id) as source_count,
-           array(select t.name from reference_tags rt join tags t on t.id = rt.tag_id where rt.reference_id = r.id
-                 order by case rt.evidence when 'visual' then 0 when 'metadata' then 1 else 2 end, t.sort limit 4) as tag_names,
+           array(select t.id from reference_tags rt join tags t on t.id = rt.tag_id where rt.reference_id = r.id
+                 order by case rt.evidence when 'visual' then 0 when 'metadata' then 1 else 2 end, t.sort limit 4) as tag_ids,
            array(select ce.name from reference_credits rc join credit_entities ce on ce.id = rc.entity_id
                  where rc.reference_id = r.id order by ce.name limit 2) as credit_names
     from reference_items r
+    -- 키워드를 찾을 글: 원래 언어 그대로의 제목·출처·메모·저장 이유 + Credits(다른 표기 포함) + Descriptive(원문·번역) + 태그 이름(영어·한국어·검색어)
+    left join lateral (
+      select case when ${terms.length} = 0 then '' else lower(concat_ws(' ',
+        r.title, r.description, r.page_url, r.source_platform, r.uploader, r.original_author, r.license, r.user_memo, r.save_reason,
+        (select string_agg(ce.name || ' ' || array_to_string(ce.aliases, ' '), ' ')
+           from reference_credits rc join credit_entities ce on ce.id = rc.entity_id where rc.reference_id = r.id),
+        (select string_agg(dt.phrase || ' ' || coalesce(dt.translation, ''), ' ') from descriptive_tags dt where dt.reference_id = r.id),
+        (select string_agg(t.name || ' ' || coalesce(t.label_ko, '') || ' ' ||
+                  coalesce((select string_agg(ts.term, ' ') from tag_synonyms ts where ts.tag_id = t.id), ''), ' ')
+           from reference_tags rt join tags t on t.id = rt.tag_id where rt.reference_id = r.id)
+      )) end as doc
+    ) d on true
     where (${f.type.length} = 0
            or (${wantNone} and r.primary_type is null)
            or r.primary_type = any(${types}::text[])
@@ -99,6 +116,16 @@ export async function listReferences(f: LibraryFilters = parseFilters({}), limit
       and not exists (
         select 1 from unnest(${f.desc}::text[]) as d(n)
         where not exists (select 1 from descriptive_tags dt where dt.reference_id = r.id and dt.normalized = d.n))
+      -- Credits: 고른 대상 중 하나라도 (OR), 다른 조건과는 AND
+      and (${f.credit.length} = 0 or exists (
+        select 1 from reference_credits rc where rc.reference_id = r.id and rc.entity_id = any(${f.credit}::bigint[])))
+      and not exists (
+        select 1 from unnest(${termTexts}::text[], ${termTags}::text[]) as k(txt, ids)
+        where not (
+          (k.ids <> '' and exists (
+            select 1 from reference_tags rt, unnest(string_to_array(k.ids, '|')) as want(id)
+            where rt.reference_id = r.id and (rt.tag_id = want.id or rt.tag_id like want.id || '.%')))
+          or d.doc like '%' || k.txt || '%' escape '\\'))
     order by
       case when ${f.sort} = 'oldest' then r.created_at end asc,
       case when ${f.sort} = 'oldest' then r.id end asc,
@@ -131,6 +158,33 @@ export async function countByFilter(): Promise<FilterCounts> {
   }
   for (const r of secondary) add("type", r.type as string, r.n as number);
   return out;
+}
+
+/** 태그 필터 칸의 개수: 태그마다 붙은 레퍼런스 수. 상위 태그는 하위 태그가 붙은 것도 센다 */
+const parentOf = new Map(TAXONOMY.tags.map((t) => [t.id, t.parentId]));
+export async function tagFacets(): Promise<Record<string, number>> {
+  const rows = await sqlOrThrow()`select reference_id, tag_id from reference_tags`;
+  const sets = new Map<string, Set<number>>();
+  for (const r of rows) {
+    let id: string | null | undefined = r.tag_id as string;
+    while (id) {
+      if (!sets.has(id)) sets.set(id, new Set());
+      sets.get(id)!.add(Number(r.reference_id));
+      id = parentOf.get(id);
+    }
+  }
+  return Object.fromEntries([...sets].map(([k, v]) => [k, v.size]));
+}
+
+export type CreditFacet = { id: number; name: string; kind: string; count: number };
+
+/** Credits 필터 칸: 라이브러리에 실제로 있는 대상과 레퍼런스 수 */
+export async function creditFacets(): Promise<CreditFacet[]> {
+  const rows = await sqlOrThrow()`
+    select ce.id, ce.name, ce.kind, count(distinct rc.reference_id)::int as n
+    from credit_entities ce join reference_credits rc on rc.entity_id = ce.id
+    group by ce.id, ce.name, ce.kind order by n desc, ce.name limit 60`;
+  return rows.map((r) => ({ id: Number(r.id), name: r.name as string, kind: r.kind as string, count: r.n as number }));
 }
 
 // ── 링크 저장 ────────────────────────────────────────────

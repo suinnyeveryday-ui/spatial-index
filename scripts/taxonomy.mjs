@@ -30,18 +30,18 @@ if (command === "build") {
   const t = fromDoc;
   const q = [];
   for (const l of t.layers) {
-    q.push(sql`insert into taxonomy_layers (id, name, sort) values (${l.id}, ${l.name}, ${l.sort})
-      on conflict (id) do update set name = excluded.name, sort = excluded.sort`);
+    q.push(sql`insert into taxonomy_layers (id, name, label_ko, sort) values (${l.id}, ${l.name}, ${l.labelKo}, ${l.sort})
+      on conflict (id) do update set name = excluded.name, label_ko = excluded.label_ko, sort = excluded.sort`);
   }
   for (const a of t.attributes) {
-    q.push(sql`insert into taxonomy_attributes (id, layer_id, name, scope, ref_type, sort)
-      values (${a.id}, ${a.layerId}, ${a.name}, ${a.scope}, ${a.refType}, ${a.sort})
-      on conflict (id) do update set name = excluded.name, sort = excluded.sort`);
+    q.push(sql`insert into taxonomy_attributes (id, layer_id, name, label_ko, scope, ref_type, sort)
+      values (${a.id}, ${a.layerId}, ${a.name}, ${a.labelKo}, ${a.scope}, ${a.refType}, ${a.sort})
+      on conflict (id) do update set name = excluded.name, label_ko = excluded.label_ko, sort = excluded.sort`);
   }
   for (const x of t.axes) {
-    q.push(sql`insert into taxonomy_axes (id, attribute_id, name, evidence, selection, max_count, has_mix_tag, sort)
-      values (${x.id}, ${x.attributeId}, ${x.name}, ${x.evidence}, ${x.selection}, ${x.maxCount}, ${x.hasMixTag}, ${x.sort})
-      on conflict (id) do update set name = excluded.name, evidence = excluded.evidence, selection = excluded.selection,
+    q.push(sql`insert into taxonomy_axes (id, attribute_id, name, label_ko, evidence, selection, max_count, has_mix_tag, sort)
+      values (${x.id}, ${x.attributeId}, ${x.name}, ${x.labelKo}, ${x.evidence}, ${x.selection}, ${x.maxCount}, ${x.hasMixTag}, ${x.sort})
+      on conflict (id) do update set name = excluded.name, label_ko = excluded.label_ko, evidence = excluded.evidence, selection = excluded.selection,
         max_count = excluded.max_count, has_mix_tag = excluded.has_mix_tag, sort = excluded.sort`);
   }
   // 상위 태그가 먼저 들어가야 하므로 상위 → 하위 순서로 넣는다

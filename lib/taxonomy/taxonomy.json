@@ -4,22 +4,26 @@
   {
    "id": "physical",
    "name": "Physical",
-   "sort": 0
+   "sort": 0,
+   "labelKo": "물리"
   },
   {
    "id": "perceptual",
    "name": "Perceptual",
-   "sort": 1
+   "sort": 1,
+   "labelKo": "지각"
   },
   {
    "id": "experiential",
    "name": "Experiential",
-   "sort": 2
+   "sort": 2,
+   "labelKo": "경험"
   },
   {
    "id": "contextual",
    "name": "Contextual",
-   "sort": 3
+   "sort": 3,
+   "labelKo": "맥락"
   }
  ],
  "attributes": [
@@ -29,7 +33,8 @@
    "name": "Material",
    "scope": "common",
    "refType": null,
-   "sort": 0
+   "sort": 0,
+   "labelKo": "재료"
   },
   {
    "id": "physical.finish",
@@ -37,7 +42,8 @@
    "name": "Finish",
    "scope": "common",
    "refType": null,
-   "sort": 1
+   "sort": 1,
+   "labelKo": "마감"
   },
   {
    "id": "physical.structure",
@@ -45,7 +51,8 @@
    "name": "Structure",
    "scope": "common",
    "refType": null,
-   "sort": 2
+   "sort": 2,
+   "labelKo": "구조"
   },
   {
    "id": "physical.form",
@@ -53,7 +60,8 @@
    "name": "Form",
    "scope": "common",
    "refType": null,
-   "sort": 3
+   "sort": 3,
+   "labelKo": "형태"
   },
   {
    "id": "perceptual.light",
@@ -61,7 +69,8 @@
    "name": "Light",
    "scope": "common",
    "refType": null,
-   "sort": 4
+   "sort": 4,
+   "labelKo": "빛"
   },
   {
    "id": "perceptual.colour",
@@ -69,7 +78,8 @@
    "name": "Colour",
    "scope": "common",
    "refType": null,
-   "sort": 5
+   "sort": 5,
+   "labelKo": "색"
   },
   {
    "id": "perceptual.density",
@@ -77,7 +87,8 @@
    "name": "Density",
    "scope": "common",
    "refType": null,
-   "sort": 6
+   "sort": 6,
+   "labelKo": "밀도"
   },
   {
    "id": "perceptual.texture",
@@ -85,7 +96,8 @@
    "name": "Texture",
    "scope": "common",
    "refType": null,
-   "sort": 7
+   "sort": 7,
+   "labelKo": "질감"
   },
   {
    "id": "perceptual.contrast",
@@ -93,7 +105,8 @@
    "name": "Contrast",
    "scope": "common",
    "refType": null,
-   "sort": 8
+   "sort": 8,
+   "labelKo": "대비"
   },
   {
    "id": "experiential.atmosphere",
@@ -101,7 +114,8 @@
    "name": "Atmosphere",
    "scope": "common",
    "refType": null,
-   "sort": 9
+   "sort": 9,
+   "labelKo": "분위기"
   },
   {
    "id": "experiential.intimacy",
@@ -109,7 +123,8 @@
    "name": "Intimacy",
    "scope": "common",
    "refType": null,
-   "sort": 10
+   "sort": 10,
+   "labelKo": "친밀감"
   },
   {
    "id": "experiential.openness",
@@ -117,7 +132,8 @@
    "name": "Openness",
    "scope": "common",
    "refType": null,
-   "sort": 11
+   "sort": 11,
+   "labelKo": "개방감"
   },
   {
    "id": "experiential.spatial_tension",
@@ -125,7 +141,8 @@
    "name": "Spatial Tension",
    "scope": "common",
    "refType": null,
-   "sort": 12
+   "sort": 12,
+   "labelKo": "공간 긴장감"
   },
   {
    "id": "contextual.program",
@@ -133,7 +150,8 @@
    "name": "Program",
    "scope": "common",
    "refType": null,
-   "sort": 13
+   "sort": 13,
+   "labelKo": "용도"
   },
   {
    "id": "contextual.period",
@@ -141,7 +159,8 @@
    "name": "Period",
    "scope": "common",
    "refType": null,
-   "sort": 14
+   "sort": 14,
+   "labelKo": "시대"
   },
   {
    "id": "contextual.style",
@@ -149,7 +168,8 @@
    "name": "Style",
    "scope": "common",
    "refType": null,
-   "sort": 15
+   "sort": 15,
+   "labelKo": "양식"
   },
   {
    "id": "contextual.region",
@@ -157,7 +177,8 @@
    "name": "Region",
    "scope": "common",
    "refType": null,
-   "sort": 16
+   "sort": 16,
+   "labelKo": "지역"
   },
   {
    "id": "contextual.design_context",
@@ -165,7 +186,8 @@
    "name": "Design Context",
    "scope": "common",
    "refType": null,
-   "sort": 17
+   "sort": 17,
+   "labelKo": "디자인 맥락"
   },
   {
    "id": "space.spatial_configuration",
@@ -173,7 +195,8 @@
    "name": "Spatial Configuration",
    "scope": "type",
    "refType": "space",
-   "sort": 18
+   "sort": 18,
+   "labelKo": "공간 구성"
   },
   {
    "id": "space.threshold",
@@ -181,7 +204,8 @@
    "name": "Threshold",
    "scope": "type",
    "refType": "space",
-   "sort": 19
+   "sort": 19,
+   "labelKo": "경계·전이"
   },
   {
    "id": "material.pattern",
@@ -189,7 +213,8 @@
    "name": "Pattern",
    "scope": "type",
    "refType": "material",
-   "sort": 20
+   "sort": 20,
+   "labelKo": "패턴"
   },
   {
    "id": "material.format",
@@ -197,7 +222,8 @@
    "name": "Format",
    "scope": "type",
    "refType": "material",
-   "sort": 21
+   "sort": 21,
+   "labelKo": "규격"
   },
   {
    "id": "graphic.typography",
@@ -205,7 +231,8 @@
    "name": "Typography",
    "scope": "type",
    "refType": "graphic",
-   "sort": 22
+   "sort": 22,
+   "labelKo": "타이포그래피"
   },
   {
    "id": "graphic.composition",
@@ -213,7 +240,8 @@
    "name": "Composition",
    "scope": "type",
    "refType": "graphic",
-   "sort": 23
+   "sort": 23,
+   "labelKo": "구성"
   },
   {
    "id": "graphic.medium",
@@ -221,7 +249,8 @@
    "name": "Medium",
    "scope": "type",
    "refType": "graphic",
-   "sort": 24
+   "sort": 24,
+   "labelKo": "매체"
   },
   {
    "id": "object.object_category",
@@ -229,7 +258,8 @@
    "name": "Object Category",
    "scope": "type",
    "refType": "object",
-   "sort": 25
+   "sort": 25,
+   "labelKo": "오브제 분류"
   },
   {
    "id": "object.construction",
@@ -237,7 +267,8 @@
    "name": "Construction",
    "scope": "type",
    "refType": "object",
-   "sort": 26
+   "sort": 26,
+   "labelKo": "제작 방식"
   },
   {
    "id": "archive.document",
@@ -245,7 +276,8 @@
    "name": "Document",
    "scope": "type",
    "refType": "archive",
-   "sort": 27
+   "sort": 27,
+   "labelKo": "기록 자료"
   },
   {
    "id": "concept.abstract_quality",
@@ -253,7 +285,8 @@
    "name": "Abstract Quality",
    "scope": "type",
    "refType": "concept",
-   "sort": 28
+   "sort": 28,
+   "labelKo": "추상적 특성"
   },
   {
    "id": "concept.source_medium",
@@ -261,7 +294,8 @@
    "name": "Source Medium",
    "scope": "type",
    "refType": "concept",
-   "sort": 29
+   "sort": 29,
+   "labelKo": "원천 매체"
   }
  ],
  "axes": [
@@ -275,7 +309,8 @@
    "selection": "multi",
    "maxCount": 3,
    "hasMixTag": false,
-   "sort": 0
+   "sort": 0,
+   "labelKo": "재료 외관"
   },
   {
    "id": "physical.material.material_family",
@@ -287,7 +322,8 @@
    "selection": "multi",
    "maxCount": 3,
    "hasMixTag": false,
-   "sort": 1
+   "sort": 1,
+   "labelKo": "재료 계열"
   },
   {
    "id": "physical.finish.surface_sheen",
@@ -299,7 +335,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 2
+   "sort": 2,
+   "labelKo": "표면 광택"
   },
   {
    "id": "physical.finish.surface_condition",
@@ -311,7 +348,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 3
+   "sort": 3,
+   "labelKo": "표면 상태"
   },
   {
    "id": "physical.finish.finish_process",
@@ -323,7 +361,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 4
+   "sort": 4,
+   "labelKo": "마감 공법"
   },
   {
    "id": "physical.structure.structural_expression",
@@ -335,7 +374,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 5
+   "sort": 5,
+   "labelKo": "구조 표현"
   },
   {
    "id": "physical.structure.ceiling_form",
@@ -347,7 +387,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 6
+   "sort": 6,
+   "labelKo": "천장 형태"
   },
   {
    "id": "physical.structure.structural_system",
@@ -359,7 +400,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 7
+   "sort": 7,
+   "labelKo": "구조 방식"
   },
   {
    "id": "physical.form.form_language",
@@ -371,7 +413,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": true,
-   "sort": 8
+   "sort": 8,
+   "labelKo": "형태 언어"
   },
   {
    "id": "physical.form.massing",
@@ -383,7 +426,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 9
+   "sort": 9,
+   "labelKo": "매스"
   },
   {
    "id": "physical.form.edge_profile",
@@ -395,7 +439,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 10
+   "sort": 10,
+   "labelKo": "모서리·윤곽"
   },
   {
    "id": "physical.form.geometric_motif",
@@ -407,7 +452,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 11
+   "sort": 11,
+   "labelKo": "기하 모티프"
   },
   {
    "id": "perceptual.light.source",
@@ -419,7 +465,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": true,
-   "sort": 12
+   "sort": 12,
+   "labelKo": "광원"
   },
   {
    "id": "perceptual.light.distribution",
@@ -431,7 +478,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 13
+   "sort": 13,
+   "labelKo": "빛 분포"
   },
   {
    "id": "perceptual.light.delivery",
@@ -443,7 +491,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 14
+   "sort": 14,
+   "labelKo": "조사 방식"
   },
   {
    "id": "perceptual.light.brightness",
@@ -455,7 +504,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 15
+   "sort": 15,
+   "labelKo": "밝기"
   },
   {
    "id": "perceptual.light.pattern",
@@ -467,7 +517,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 16
+   "sort": 16,
+   "labelKo": "빛 무늬"
   },
   {
    "id": "perceptual.colour.hue",
@@ -479,7 +530,8 @@
    "selection": "multi",
    "maxCount": 3,
    "hasMixTag": false,
-   "sort": 17
+   "sort": 17,
+   "labelKo": "색상"
   },
   {
    "id": "perceptual.colour.saturation",
@@ -491,7 +543,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 18
+   "sort": 18,
+   "labelKo": "채도"
   },
   {
    "id": "perceptual.colour.temperature",
@@ -503,7 +556,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 19
+   "sort": 19,
+   "labelKo": "색온도"
   },
   {
    "id": "perceptual.colour.value",
@@ -515,7 +569,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 20
+   "sort": 20,
+   "labelKo": "명도"
   },
   {
    "id": "perceptual.colour.palette_strategy",
@@ -527,7 +582,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 21
+   "sort": 21,
+   "labelKo": "배색 방식"
   },
   {
    "id": "perceptual.density.visual_density",
@@ -539,7 +595,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 22
+   "sort": 22,
+   "labelKo": "시각 밀도"
   },
   {
    "id": "perceptual.density.arrangement",
@@ -551,7 +608,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 23
+   "sort": 23,
+   "labelKo": "배치"
   },
   {
    "id": "perceptual.density.repetition",
@@ -563,7 +621,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 24
+   "sort": 24,
+   "labelKo": "반복"
   },
   {
    "id": "perceptual.texture.surface_texture",
@@ -575,7 +634,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 25
+   "sort": 25,
+   "labelKo": "표면 질감"
   },
   {
    "id": "perceptual.texture.texture_scale",
@@ -587,7 +647,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 26
+   "sort": 26,
+   "labelKo": "질감 스케일"
   },
   {
    "id": "perceptual.texture.texture_variety",
@@ -599,7 +660,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": true,
-   "sort": 27
+   "sort": 27,
+   "labelKo": "질감 다양성"
   },
   {
    "id": "perceptual.contrast.contrast_type",
@@ -611,7 +673,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 28
+   "sort": 28,
+   "labelKo": "대비 종류"
   },
   {
    "id": "perceptual.contrast.contrast_level",
@@ -623,7 +686,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 29
+   "sort": 29,
+   "labelKo": "대비 정도"
   },
   {
    "id": "experiential.atmosphere.mood",
@@ -635,7 +699,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 30
+   "sort": 30,
+   "labelKo": "무드"
   },
   {
    "id": "experiential.intimacy.human_scale",
@@ -647,7 +712,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 31
+   "sort": 31,
+   "labelKo": "인체 척도"
   },
   {
    "id": "experiential.openness.spatial_enclosure",
@@ -659,7 +725,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 32
+   "sort": 32,
+   "labelKo": "위요감"
   },
   {
    "id": "experiential.openness.view_relation",
@@ -671,7 +738,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 33
+   "sort": 33,
+   "labelKo": "시야 관계"
   },
   {
    "id": "experiential.spatial_tension.spatial_dynamic",
@@ -683,7 +751,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 34
+   "sort": 34,
+   "labelKo": "공간 역학"
   },
   {
    "id": "contextual.program.use_cues",
@@ -695,7 +764,8 @@
    "selection": "multi",
    "maxCount": 3,
    "hasMixTag": false,
-   "sort": 35
+   "sort": 35,
+   "labelKo": "사용 단서"
   },
   {
    "id": "contextual.program.program",
@@ -708,7 +778,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 36
+   "sort": 36,
+   "labelKo": "용도"
   },
   {
    "id": "contextual.period.period",
@@ -720,7 +791,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 37
+   "sort": 37,
+   "labelKo": "시대"
   },
   {
    "id": "contextual.style.style",
@@ -732,7 +804,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 38
+   "sort": 38,
+   "labelKo": "양식"
   },
   {
    "id": "contextual.region.region",
@@ -744,7 +817,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 39
+   "sort": 39,
+   "labelKo": "지역"
   },
   {
    "id": "contextual.design_context.project_type",
@@ -756,7 +830,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 40
+   "sort": 40,
+   "labelKo": "프로젝트 유형"
   },
   {
    "id": "space.spatial_configuration.plan_type",
@@ -768,7 +843,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 41
+   "sort": 41,
+   "labelKo": "평면 유형"
   },
   {
    "id": "space.spatial_configuration.section_type",
@@ -780,7 +856,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 42
+   "sort": 42,
+   "labelKo": "단면 유형"
   },
   {
    "id": "space.threshold.threshold_type",
@@ -792,7 +869,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 43
+   "sort": 43,
+   "labelKo": "전이 유형"
   },
   {
    "id": "material.pattern.natural_pattern",
@@ -804,7 +882,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 44
+   "sort": 44,
+   "labelKo": "자연 무늬"
   },
   {
    "id": "material.pattern.applied_pattern",
@@ -816,7 +895,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 45
+   "sort": 45,
+   "labelKo": "적용 패턴"
   },
   {
    "id": "material.format.module",
@@ -828,7 +908,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 46
+   "sort": 46,
+   "labelKo": "모듈"
   },
   {
    "id": "graphic.typography.typeface_class",
@@ -840,7 +921,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 47
+   "sort": 47,
+   "labelKo": "서체 분류"
   },
   {
    "id": "graphic.composition.layout",
@@ -852,7 +934,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 48
+   "sort": 48,
+   "labelKo": "레이아웃"
   },
   {
    "id": "graphic.medium.format",
@@ -864,7 +947,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 49
+   "sort": 49,
+   "labelKo": "형식"
   },
   {
    "id": "graphic.medium.print_technique",
@@ -876,7 +960,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 50
+   "sort": 50,
+   "labelKo": "인쇄 기법"
   },
   {
    "id": "object.object_category.category",
@@ -888,7 +973,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 51
+   "sort": 51,
+   "labelKo": "분류"
   },
   {
    "id": "object.construction.visible_joinery",
@@ -900,7 +986,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 52
+   "sort": 52,
+   "labelKo": "접합부 노출"
   },
   {
    "id": "object.construction.joinery_technique",
@@ -912,7 +999,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 53
+   "sort": 53,
+   "labelKo": "접합 기법"
   },
   {
    "id": "archive.document.document_type",
@@ -924,7 +1012,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 54
+   "sort": 54,
+   "labelKo": "자료 종류"
   },
   {
    "id": "archive.document.reproduction",
@@ -936,7 +1025,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 55
+   "sort": 55,
+   "labelKo": "재현 방식"
   },
   {
    "id": "concept.abstract_quality.quality",
@@ -948,7 +1038,8 @@
    "selection": "multi",
    "maxCount": 2,
    "hasMixTag": false,
-   "sort": 56
+   "sort": 56,
+   "labelKo": "특성"
   },
   {
    "id": "concept.source_medium.medium",
@@ -960,7 +1051,8 @@
    "selection": "single",
    "maxCount": 1,
    "hasMixTag": false,
-   "sort": 57
+   "sort": 57,
+   "labelKo": "매체"
   }
  ],
  "tags": [

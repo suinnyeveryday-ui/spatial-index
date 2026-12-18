@@ -10,11 +10,12 @@ import { ReferenceCard } from "@/app/components/reference-card";
 import { refNo } from "@/lib/references/labels";
 import { requireSession } from "@/lib/auth/session";
 import Link from "next/link";
-import { FILTER_GROUPS, parseFilters, toggleFreeHref, toggleHref, toQuery } from "@/lib/references/filters";
-import { TAXONOMY } from "@/lib/taxonomy";
-
-const TAG_NAME = new Map(TAXONOMY.tags.map((t) => [t.id, t.name]));
-import { countByFilter, listReferences } from "@/lib/references/store";
+import { clearQueryHref, FILTER_GROUPS, parseFilters, toggleCreditHref, toggleFreeHref, toggleHref, toQuery, type LibraryFilters } from "@/lib/references/filters";
+import { plain, tagLabel, type TagDisplay } from "@/lib/display/labels";
+import { getTagDisplay } from "@/lib/display/settings";
+import { parseKeywords } from "@/lib/search/keywords";
+import { Bi } from "@/app/components/bi";
+import { countByFilter, creditFacets, listReferences, tagFacets } from "@/lib/references/store";
 import { FilterPanel, GROUP_TITLES, valueLabel } from "./filter-panel";
 import { AddReference } from "./add-reference";
 
@@ -31,7 +32,8 @@ export default function LibraryPage({ searchParams }: PageProps<"/library">) {
   return (
     <main className="grid flex-1 grid-cols-1 md:grid-cols-[230px_1fr]">
       <aside className="hidden border-line px-7 py-8 md:block md:border-r">
-        <div className="sticky top-8">
+        {/* 태그가 많아도 필터 칸만 따로 스크롤된다 */}
+        <div className="sticky top-8 -mr-3 max-h-[calc(100vh-4rem)] overflow-y-auto pr-3 [scrollbar-width:thin]">
           <Suspense fallback={<p className="caption">Filter</p>}>
             <FilterAside searchParams={searchParams} />
           </Suspense>
@@ -58,8 +60,8 @@ async function FilterAside({ searchParams }: { searchParams: SearchParams }) {
   await requireSession();
   const filters = parseFilters(await searchParams);
   await connection();
-  const counts = await countByFilter();
-  return <FilterPanel filters={filters} counts={counts} />;
+  const [counts, tagCounts, credits, display] = await Promise.all([countByFilter(), tagFacets(), creditFacets(), getTagDisplay()]);
+  return <FilterPanel filters={filters} counts={counts} tagCounts={tagCounts} credits={credits} display={display} />;
 }
 
 async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
@@ -68,7 +70,9 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
   const filters = parseFilters(raw);
   const deletedId = Number(Array.isArray(raw.deleted) ? raw.deleted[0] : raw.deleted);
   await connection();
-  const [items, counts, queue] = await Promise.all([listReferences(filters), countByFilter(), queueStatus()]);
+  const [items, counts, queue, display, tagCounts, credits] = await Promise.all([
+    listReferences(filters), countByFilter(), queueStatus(), getTagDisplay(), tagFacets(), creditFacets(),
+  ]);
 
   if (counts.total === 0) return <EmptyLibrary />;
 
@@ -83,10 +87,13 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
     label: valueLabel(key, value),
     aria: `${GROUP_TITLES[key].ko} ${valueLabel(key, value)} 필터 빼기`,
   })));
-  // 상세 화면에서 태그를 눌러 들어온 검색 조건
+  // 태그·Descriptive·Credits·키워드 조건
+  const creditName = new Map(credits.map((c) => [c.id, c.name]));
   const tagChips = [
-    ...filters.tag.map((t) => ({ id: "tag" + t, href: toggleFreeHref(filters, "tag", t), group: "Tag", label: TAG_NAME.get(t) ?? t, aria: `${TAG_NAME.get(t) ?? t} 태그 조건 빼기` })),
+    ...filters.tag.map((t) => ({ id: "tag" + t, href: toggleFreeHref(filters, "tag", t), group: "Tag", label: plain(tagLabel(t, display)), aria: `${plain(tagLabel(t, display))} 태그 조건 빼기` })),
     ...filters.desc.map((d) => ({ id: "desc" + d, href: toggleFreeHref(filters, "desc", d), group: "Descriptive", label: d, aria: `${d} 조건 빼기` })),
+    ...filters.credit.map((c) => ({ id: "credit" + c, href: toggleCreditHref(filters, c), group: "Credit", label: creditName.get(c) ?? `#${c}`, aria: `${creditName.get(c) ?? c} 조건 빼기` })),
+    ...(filters.q ? [{ id: "q", href: clearQueryHref(filters), group: "Search", label: filters.q, aria: `검색어 ${filters.q} 빼기` }] : []),
   ];
   const active = [...statusChips, ...tagChips];
   const sortHref = (sort: "newest" | "oldest") => `/library${toQuery({ ...filters, sort })}`;
@@ -99,7 +106,7 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
           Filter{active.length > 0 ? ` · ${active.length}` : ""}
         </summary>
         <div className="mt-4">
-          <FilterPanel filters={filters} counts={counts} />
+          <FilterPanel filters={filters} counts={counts} tagCounts={tagCounts} credits={credits} display={display} />
         </div>
       </details>
 
@@ -108,6 +115,7 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
           {refNo(deletedId)}을(를) 삭제했습니다. 태그·메모·추가 출처·분석 기록도 함께 지웠습니다.
         </p>
       )}
+      <SearchBox filters={filters} display={display} />
       <AnalysisWatcher active={aiOn && queue.waiting > 0 && !queue.limit.blocked} />
       <AnalysisNotice aiOn={aiOn} waiting={queue.waiting} limit={queue.limit} />
 
@@ -153,7 +161,7 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
       {items.length === 0 ? (
         <div className="mt-10 border border-dashed border-line px-8 py-14 text-center">
           <p className="font-serif text-2xl font-light">조건에 맞는 레퍼런스가 없습니다.</p>
-          <p className="note mt-2">필터를 하나씩 빼 보거나</p>
+          <p className="note mt-2">{filters.q ? "다른 말(영어·한국어)로 찾아보거나, 필터를 하나씩 빼 보거나" : "필터를 하나씩 빼 보거나"}</p>
           <Link href="/library" scroll={false} className="mt-4 inline-block bg-foreground px-5 py-2 font-serif italic text-white">
             Show all
           </Link>
@@ -161,11 +169,65 @@ async function ReferenceGrid({ searchParams }: { searchParams: SearchParams }) {
       ) : (
         <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {items.map((item) => (
-            <ReferenceCard key={item.id} item={item} />
+            <ReferenceCard key={item.id} item={item} display={display} />
           ))}
         </div>
       )}
     </>
+  );
+}
+
+// 키워드 검색창. 주소 뒤 조건(q)으로 보내 다른 필터와 함께 쓴다(그리고).
+// 검색어가 어떤 표준 태그로 바뀌었는지 아래에 보여 줘서, 한국어로 찾아도 같은 태그로 찾는다는 것을 알 수 있게 한다.
+function SearchBox({ filters, display }: { filters: LibraryFilters; display: TagDisplay }) {
+  const keep = [...new URLSearchParams(toQuery({ ...filters, q: "" }).slice(1))];
+  const terms = parseKeywords(filters.q);
+  return (
+    <div className="mt-6">
+      <form action="/library" role="search" className="flex items-stretch border border-foreground bg-paper">
+        {keep.map(([k, v], i) => (
+          <input key={k + i} type="hidden" name={k} value={v} />
+        ))}
+        <label htmlFor="library-q" className="caption flex items-center border-r border-line px-3 text-foreground">Search</label>
+        <input
+          id="library-q"
+          name="q"
+          type="search"
+          defaultValue={filters.q}
+          maxLength={100}
+          placeholder="오크 diffused, 따뜻한 간접광, Tadao Ando, 메모 속 낱말…"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[14px] placeholder:text-muted/70 focus:outline-none"
+        />
+        <button type="submit" className="bg-foreground px-4 font-serif text-[15px] italic text-white hover:opacity-80">Find</button>
+      </form>
+      {terms.length > 0 ? (
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[12px] text-muted" aria-label="검색어 해석">
+          <span className="caption">검색어 해석</span>
+          {terms.map((t) => (
+            <span key={t.text}>
+              <span className="text-foreground">{t.text}</span>
+              {t.tagIds.length > 0 ? (
+                <>
+                  <span aria-hidden> → </span>
+                  {t.tagIds.slice(0, 3).map((id, i) => (
+                    <span key={id}>
+                      {i > 0 && " / "}
+                      <Bi label={tagLabel(id, display)} className="font-serif text-[13px] italic text-foreground" subClassName="!text-[11px]" />
+                    </span>
+                  ))}
+                  {t.tagIds.length > 3 && ` 외 ${t.tagIds.length - 3}`}
+                  <span className="ml-1 text-[11px]">· 태그 또는 글</span>
+                </>
+              ) : (
+                <span className="ml-1 text-[11px]">· 글에서 찾기</span>
+              )}
+            </span>
+          ))}
+        </p>
+      ) : (
+        <p className="note mt-2">제목·태그(영어·한국어)·Descriptive·출처·Credits·메모·저장 이유에서 찾습니다. 낱말끼리는 모두 만족해야 합니다.</p>
+      )}
+    </div>
   );
 }
 

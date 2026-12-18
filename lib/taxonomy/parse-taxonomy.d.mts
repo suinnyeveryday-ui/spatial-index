@@ -2,12 +2,13 @@
 export type RefType = "space" | "material" | "graphic" | "object" | "archive" | "concept";
 export type Evidence = "visual" | "interpretive" | "metadata";
 
-export type Layer = { id: string; name: string; sort: number };
-export type Attribute = { id: string; layerId: string; name: string; scope: "common" | "type"; refType: RefType | null; sort: number };
+export type Layer = { id: string; name: string; labelKo: string; sort: number };
+export type Attribute = { id: string; layerId: string; name: string; labelKo: string; scope: "common" | "type"; refType: RefType | null; sort: number };
 export type Axis = {
   id: string;
   attributeId: string;
   name: string;
+  labelKo: string;
   evidence: Evidence[];
   selection: "single" | "multi";
   maxCount: number;

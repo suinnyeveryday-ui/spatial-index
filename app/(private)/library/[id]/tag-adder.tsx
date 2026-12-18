@@ -1,11 +1,14 @@
 "use client";
 
 import { useActionState, useMemo, useState } from "react";
+import { Bi } from "@/app/components/bi";
+import type { Label } from "@/lib/display/labels";
 import type { FormState } from "./actions";
 
-export type TagOption = { id: string; name: string; labelKo: string | null; terms: string; path: string; single: boolean };
+/** label: 표시 방식에 맞춘 이름, terms: 영어·한국어 이름과 검색어(소문자), path: 속성 › 축 */
+export type TagOption = { id: string; label: Label; terms: string; path: string; single: boolean };
 
-// Standard Tag 붙이기·바꾸기. 영어 이름, 한국어 이름, 한국어 검색어로 찾는다.
+// Standard Tag 붙이기·바꾸기. 영어 이름, 한국어 이름, 한국어 검색어, 속성·축 이름(두 언어)으로 찾는다.
 // 단일 선택 축에서 고르면 그 축의 기존 태그와 바뀐다(서버에서 규칙을 다시 확인한다).
 export function TagAdder({ action, id, options, current }: { action: (p: FormState, f: FormData) => Promise<FormState>; id: number; options: TagOption[]; current: string[] }) {
   const [open, setOpen] = useState(false);
@@ -14,7 +17,7 @@ export function TagAdder({ action, id, options, current }: { action: (p: FormSta
   const matches = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return [];
-    return options.filter((o) => !current.includes(o.id) && (o.name.toLowerCase().includes(s) || o.terms.includes(s) || o.path.toLowerCase().includes(s))).slice(0, 12);
+    return options.filter((o) => !current.includes(o.id) && o.terms.includes(s)).slice(0, 12);
   }, [q, options, current]);
 
   if (!open) {
@@ -43,10 +46,7 @@ export function TagAdder({ action, id, options, current }: { action: (p: FormSta
               <input type="hidden" name="id" value={id} />
               <input type="hidden" name="tagId" value={o.id} />
               <button type="submit" disabled={pending} className="flex w-full items-baseline justify-between gap-3 border-b border-line px-1 py-2 text-left hover:bg-surface disabled:opacity-50">
-                <span className="text-[13px]">
-                  {o.name}
-                  {o.labelKo && <span className="ml-1.5 text-muted">{o.labelKo}</span>}
-                </span>
+                <Bi label={o.label} className="text-[13px]" subClassName="text-[12px]" />
                 <span className="note shrink-0 text-right">{o.path}{o.single ? " · 바꾸기" : ""}</span>
               </button>
             </form>

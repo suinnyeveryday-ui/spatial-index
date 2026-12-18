@@ -3,7 +3,9 @@
 // - 목록에 없는 값은 버린다. 주소를 직접 고쳐도 이상한 조건이 데이터베이스에 가지 않게 한다.
 // - tag: Standard Tag ID(상세 화면에서 태그를 누르면 들어온다). 같은 축 안은 OR, 축끼리는 AND, 상위 태그는 하위 태그를 포함한다
 // - desc: Descriptive Tag 문구(정확히 같은 문구)
-// 태그 축 필터 칸·Credits·키워드는 PLAN 11번에서 더한다.
+// - credit: Credits 대상 번호. 여러 개는 OR, 태그 조건과는 AND (TAXONOMY.md 9장 7번)
+// - q: 키워드. 한국어·영어·혼용 모두 같은 태그 ID로 바꿔 찾는다 (lib/search/keywords.ts)
+import { MAX_QUERY } from "@/lib/search/keywords";
 import { TAXONOMY } from "@/lib/taxonomy";
 
 const TAG_IDS = new Set(TAXONOMY.tags.map((t) => t.id));
@@ -21,6 +23,8 @@ export type LibraryFilters = {
   review: string[];
   tag: string[];
   desc: string[];
+  credit: number[];
+  q: string;
   sort: (typeof SORT_VALUES)[number];
 };
 
@@ -57,12 +61,14 @@ export function parseFilters(raw: RawParams): LibraryFilters {
     review: pick(raw, "review", REVIEW_VALUES),
     tag: pickFree(raw, "tag", 10).filter((t) => TAG_IDS.has(t)),
     desc: pickFree(raw, "desc", 5).map((d) => d.toLowerCase()).filter((d) => d.length <= 60),
+    credit: pickFree(raw, "credit", 10).map(Number).filter((n) => Number.isInteger(n) && n > 0),
+    q: (Array.isArray(raw.q) ? raw.q[0] : raw.q ?? "").normalize("NFKC").replace(/\s+/g, " ").trim().slice(0, MAX_QUERY),
     sort: sort ?? "newest",
   };
 }
 
 export function hasActiveFilters(f: LibraryFilters) {
-  return f.type.length + f.collect.length + f.analysis.length + f.review.length + f.tag.length + f.desc.length > 0;
+  return f.type.length + f.collect.length + f.analysis.length + f.review.length + f.tag.length + f.desc.length + f.credit.length > 0 || f.q !== "";
 }
 
 /** 필터를 주소 뒤 조건 문자열로. 기본값(최신순)과 빈 묶음은 적지 않는다. */
@@ -71,6 +77,8 @@ export function toQuery(f: LibraryFilters): string {
   for (const { key } of FILTER_GROUPS) if (f[key].length) p.set(key, f[key].join(","));
   for (const t of f.tag) p.append("tag", t);
   for (const d of f.desc) p.append("desc", d);
+  for (const c of f.credit) p.append("credit", String(c));
+  if (f.q) p.set("q", f.q);
   if (f.sort !== "newest") p.set("sort", f.sort);
   const s = p.toString();
   return s ? `?${s}` : "";
@@ -89,6 +97,15 @@ export function toggleFreeHref(f: LibraryFilters, group: "tag" | "desc", value: 
   const next = cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value];
   return `/library${toQuery({ ...f, [group]: next })}`;
 }
+
+/** Credits 대상 하나를 켜거나 끈 주소 */
+export function toggleCreditHref(f: LibraryFilters, id: number): string {
+  const next = f.credit.includes(id) ? f.credit.filter((v) => v !== id) : [...f.credit, id];
+  return `/library${toQuery({ ...f, credit: next })}`;
+}
+
+/** 키워드를 뺀 주소 */
+export const clearQueryHref = (f: LibraryFilters) => `/library${toQuery({ ...f, q: "" })}`;
 
 /** 상세 화면에서 태그 하나로 검색하는 주소 */
 export const tagSearchHref = (tagId: string) => `/library?tag=${encodeURIComponent(tagId)}`;

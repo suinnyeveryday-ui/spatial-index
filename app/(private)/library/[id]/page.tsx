@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { Bi } from "@/app/components/bi";
 import { RemoteImage } from "@/app/components/remote-image";
+import { attributeLabel, axisLabel, descriptiveLabel, layerLabel, pickLabel, plain, tagLabel, type TagDisplay } from "@/lib/display/labels";
+import { getTagDisplay } from "@/lib/display/settings";
 import { applies } from "@/lib/analysis/validate";
 import { requireSession } from "@/lib/auth/session";
 import { getReferenceDetail, type ReferenceDetail } from "@/lib/references/detail";
@@ -19,6 +22,7 @@ import {
   removeDescriptive,
   removeReference,
   removeTag,
+  saveDescriptiveTranslation,
   saveInfo,
   saveNotes,
   saveTypes,
@@ -54,7 +58,7 @@ async function Detail({ params }: { params: PageProps<"/library/[id]">["params"]
   await connection();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const ref = await getReferenceDetail(id);
+  const [ref, display] = await Promise.all([getReferenceDetail(id), getTagDisplay()]);
   if (!ref) notFound();
 
   const host = new URL(ref.pageUrl).hostname.replace(/^www\./, "");
@@ -76,8 +80,8 @@ async function Detail({ params }: { params: PageProps<"/library/[id]">["params"]
         <div className="min-w-0 space-y-10">
           <Header ref_={ref} title={title} host={host} analyzing={analyzing} />
           <Types ref_={ref} />
-          <StandardTags ref_={ref} />
-          <Descriptive ref_={ref} />
+          <StandardTags ref_={ref} display={display} />
+          <Descriptive ref_={ref} display={display} />
           <Credits ref_={ref} />
           <Sensory ref_={ref} />
           <Notes ref_={ref} />
@@ -238,7 +242,7 @@ function Types({ ref_: r }: { ref_: ReferenceDetail }) {
   );
 }
 
-function StandardTags({ ref_: r }: { ref_: ReferenceDetail }) {
+function StandardTags({ ref_: r, display }: { ref_: ReferenceDetail; display: TagDisplay }) {
   // 4개 층위 → 하위 분류 축 순서로 묶는다
   const byAxis = new Map<string, ReferenceDetail["tags"]>();
   for (const t of r.tags) {
@@ -256,10 +260,10 @@ function StandardTags({ ref_: r }: { ref_: ReferenceDetail }) {
       const attr = attrById.get(ax.attributeId)!;
       return {
         id: t.id,
-        name: t.name,
-        labelKo: t.labelKo,
-        terms: [t.labelKo ?? "", ...(t.synonymsKo ?? [])].join(" ").toLowerCase(),
-        path: `${attr.name} › ${ax.name}`,
+        label: tagLabel(t.id, display),
+        // 영어·한국어 어느 쪽으로 찾아도 같은 태그 (TAXONOMY.md 2.4)
+        terms: [t.name, t.labelKo ?? "", ...t.synonymsKo, attr.name, attr.labelKo, ax.name, ax.labelKo].join(" ").toLowerCase(),
+        path: `${attributeLabel(attr.id, display).main} › ${axisLabel(ax.id, display).main}`,
         single: ax.selection === "single",
       };
     });
@@ -272,29 +276,35 @@ function StandardTags({ ref_: r }: { ref_: ReferenceDetail }) {
           const axes = TAXONOMY.axes.filter((a) => attrById.get(a.attributeId)?.layerId === layer.id && byAxis.has(a.id));
           return (
             <div key={layer.id}>
-              <h3 className="caption text-foreground">{layer.name}</h3>
+              <h3 className="caption text-foreground">
+                <Bi label={layerLabel(layer.id, display)} subClassName="!text-[11px] !ml-2 normal-case tracking-normal" />
+              </h3>
               {axes.length === 0 ? (
                 <p className="note mt-1">—</p>
               ) : (
                 <dl className="mt-2 space-y-2">
                   {axes.map((ax) => (
                     <div key={ax.id} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-3 border-b border-line pb-2">
-                      <dt className="text-[12px] text-muted">
-                        {attrById.get(ax.attributeId)?.name}
-                        <span className="block text-[11px]">{ax.name}</span>
+                      {/* 속성 › 축: 영어가 위, 한국어는 한 단계 작고 옅게 */}
+                      <dt className="text-[12px] leading-snug text-foreground/80">
+                        <Bi label={pickLabel(
+                          attrById.get(ax.attributeId)?.name === ax.name ? ax.name : `${attrById.get(ax.attributeId)?.name} › ${ax.name}`,
+                          attrById.get(ax.attributeId)?.labelKo === ax.labelKo ? ax.labelKo : `${attrById.get(ax.attributeId)?.labelKo} › ${ax.labelKo}`,
+                          display,
+                        )} stack subClassName="!text-[11px]" />
                       </dt>
                       <dd className="flex flex-wrap gap-1.5">
                         {byAxis.get(ax.id)!.map((t) => {
-                          const tag = tagById.get(t.tagId)!;
+                          const label = tagLabel(t.tagId, display);
                           return (
                             <span key={t.tagId} className="inline-flex items-center border border-line bg-paper text-[12px]">
                               <Link href={tagSearchHref(t.tagId)} className="flex items-center gap-1.5 py-1 pl-2 hover:underline"
                                 title={`${EVIDENCE_TITLE[t.evidence as keyof typeof EVIDENCE_TITLE]}${t.quote ? ` — “${t.quote}”` : ""}${t.role === "secondary" ? " · 보조" : ""}`}>
                                 {t.createdBy === "user" && <span aria-label="직접 고친 태그" className="text-[8px]">●</span>}
-                                {tag.name}
+                                <Bi label={label} subClassName="!text-[11px]" />
                                 <span className="font-mono text-[9px] text-muted">{EVIDENCE_MARK[t.evidence as keyof typeof EVIDENCE_MARK]}{t.role === "secondary" ? "·2" : ""}</span>
                               </Link>
-                              <RemoveButton action={removeTag} id={r.id} hidden={{ tagId: t.tagId }} label={`${tag.name} 태그 빼기`} />
+                              <RemoveButton action={removeTag} id={r.id} hidden={{ tagId: t.tagId }} label={`${plain(label)} 태그 빼기`} />
                             </span>
                           );
                         })}
@@ -314,32 +324,60 @@ function StandardTags({ ref_: r }: { ref_: ReferenceDetail }) {
   );
 }
 
-function Descriptive({ ref_: r }: { ref_: ReferenceDetail }) {
+// 한 태그 = 원문 + 번역. 번역을 따로 등록하지 않고, 원문·번역 어느 쪽으로 찾아도 같은 태그가 나온다 (TAXONOMY.md 2.4)
+function Descriptive({ ref_: r, display }: { ref_: ReferenceDetail; display: TagDisplay }) {
+  const field = "min-w-0 flex-1 border border-line bg-transparent px-3 py-1.5 text-[13px] focus:border-foreground focus:outline-none";
+  const missing = r.descriptive.filter((d) => !d.translation).length;
   return (
     <Section en="Descriptive Tags" ko="자유 태그" aside={`${r.descriptive.length} / ${MAX_DESCRIPTIVE}`}>
       {r.descriptive.length === 0 ? (
         <p className="note">아직 없습니다. 표준 태그에 없는 특징을 짧게 적을 수 있습니다.</p>
       ) : (
         <ul className="flex flex-wrap gap-1.5">
-          {r.descriptive.map((d) => (
-            <li key={d.normalized} className="inline-flex items-center border border-dashed border-foreground/40 text-[12px]">
-              <Link href={descSearchHref(d.phrase)} className="py-1 pl-2 font-serif italic hover:underline">
-                {d.createdBy === "user" && <span aria-label="직접 붙인 태그" className="mr-1 text-[8px] not-italic">●</span>}
-                {d.phrase}
-              </Link>
-              <RemoveButton action={removeDescriptive} id={r.id} hidden={{ normalized: d.normalized }} label={`${d.phrase} 빼기`} />
-            </li>
-          ))}
+          {r.descriptive.map((d) => {
+            const label = descriptiveLabel(d, display);
+            return (
+              <li key={d.normalized} className="inline-flex items-center border border-dashed border-foreground/40 text-[12px]">
+                <Link href={descSearchHref(d.normalized)} className="py-1 pl-2 hover:underline" title={d.translation ? `${d.phrase} · ${d.translation}` : d.phrase}>
+                  {d.createdBy === "user" && <span aria-label="직접 붙인 태그" className="mr-1 text-[8px]">●</span>}
+                  <Bi label={label} className={label.mainLang === "en" ? "font-serif text-[13px] italic" : ""} subClassName="!text-[11px]" />
+                </Link>
+                <RemoveButton action={removeDescriptive} id={r.id} hidden={{ normalized: d.normalized }} label={`${plain(label)} 빼기`} />
+              </li>
+            );
+          })}
         </ul>
       )}
       {r.descriptive.length < MAX_DESCRIPTIVE && (
         <ActionForm action={addDescriptive} id={r.id} className="mt-3">
-          <div className="flex gap-2">
-            <input name="phrase" maxLength={60} placeholder="예: spiral stair" aria-label="Descriptive Tag 추가"
-              className="min-w-0 flex-1 border border-line bg-transparent px-3 py-1.5 text-[13px] focus:border-foreground focus:outline-none" />
+          <div className="flex flex-wrap gap-2">
+            <input name="phrase" maxLength={60} placeholder="문구 (영어·한국어): spiral stair" aria-label="Descriptive Tag 추가" className={field} />
+            <input name="translation" maxLength={60} placeholder="번역 · 선택: 나선 계단" aria-label="다른 언어 번역 (선택)" className={field} />
             <Submit variant="line" className="!py-1.5">Add</Submit>
           </div>
+          <p className="note mt-1.5">적은 언어 그대로 저장합니다. 번역은 같은 태그의 다른 언어 표기라 따로 세지 않습니다.</p>
         </ActionForm>
+      )}
+      {r.descriptive.length > 0 && (
+        <details className="mt-3">
+          <summary className="note cursor-pointer hover:text-foreground">
+            번역 고치기{missing > 0 ? ` · 번역 없는 태그 ${missing}개` : ""}
+          </summary>
+          <ul className="mt-2 space-y-2">
+            {r.descriptive.map((d) => (
+              <li key={d.normalized}>
+                <ActionForm action={saveDescriptiveTranslation} id={r.id} hidden={{ normalized: d.normalized }}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="w-40 shrink-0 truncate text-[12px]" lang={d.lang}>{d.phrase}</span>
+                    <input name="translation" maxLength={60} defaultValue={d.translation ?? ""} placeholder={d.lang === "en" ? "한국어 번역" : "English translation"}
+                      aria-label={`${d.phrase} 번역`} className={field} />
+                    <Submit variant="line" className="!py-1.5">Save</Submit>
+                  </div>
+                </ActionForm>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </Section>
   );

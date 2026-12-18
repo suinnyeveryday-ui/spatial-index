@@ -6,6 +6,8 @@ import { after } from "next/server";
 import { isLoggedIn } from "@/lib/auth/session";
 import { processQueue } from "@/lib/analysis/queue";
 import { updateLimits } from "@/lib/analysis/usage";
+import { TAG_DISPLAY_VALUES, type TagDisplay } from "@/lib/display/labels";
+import { saveTagDisplay } from "@/lib/display/settings";
 
 // 한도 바꾸기 (PLAN 9번). 로그인을 다시 확인하고, 값 범위를 서버에서 검사한다.
 export async function saveLimits(formData: FormData) {
@@ -19,4 +21,14 @@ export async function saveLimits(formData: FormData) {
   after(() => processQueue());
   refresh();
   redirect("/settings?saved=1");
+}
+
+// 태그 표시 방식 바꾸기 (PLAN 11번). 목록에 있는 값만 받는다.
+export async function saveDisplay(formData: FormData) {
+  if (!(await isLoggedIn())) redirect("/login");
+  const mode = formData.get("display");
+  if (!TAG_DISPLAY_VALUES.includes(mode as TagDisplay)) redirect("/settings?error=display");
+  await saveTagDisplay(mode as TagDisplay);
+  refresh();
+  redirect("/settings?display=saved");
 }

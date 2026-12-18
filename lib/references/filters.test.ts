@@ -4,7 +4,7 @@ import { hasActiveFilters, parseFilters, toggleHref, toQuery } from "./filters";
 describe("라이브러리 필터 조건", () => {
   it("쉼표로 여러 값을 받고, 목록 밖 값은 버린다", () => {
     const f = parseFilters({ type: "space,Material,unknown", collect: ["link_only", "link_only"], analysis: "drop table", sort: "oldest", tag: [], desc: [] });
-    expect(f).toEqual({ type: ["space", "material"], collect: ["link_only"], analysis: [], review: [], tag: [], desc: [], sort: "oldest" });
+    expect(f).toEqual({ type: ["space", "material"], collect: ["link_only"], analysis: [], review: [], tag: [], desc: [], credit: [], q: "", sort: "oldest" });
     expect(hasActiveFilters(f)).toBe(true);
   });
 
@@ -26,5 +26,13 @@ describe("라이브러리 필터 조건", () => {
     expect(f.tag).toEqual(["physical.material.material_family.timber"]);
     expect(f.desc).toEqual(["spiral stair"]);
     expect(toQuery(f)).toBe("?tag=physical.material.material_family.timber&desc=spiral+stair");
+  });
+
+  it("키워드는 원래 언어 그대로, Credits는 번호만 받는다", () => {
+    const f = parseFilters({ q: "  오크   diffused ", credit: ["3", "x", "-1"] });
+    expect(f.q).toBe("오크 diffused");
+    expect(f.credit).toEqual([3]);
+    expect(hasActiveFilters(f)).toBe(true);
+    expect(toQuery(f)).toBe("?credit=3&q=%EC%98%A4%ED%81%AC+diffused");
   });
 });

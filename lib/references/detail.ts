@@ -1,6 +1,7 @@
 import "server-only";
 import { getSql } from "@/lib/db";
 import { TAXONOMY, type RefType } from "@/lib/taxonomy";
+import { isKorean } from "@/lib/display/labels";
 import { checkAddTag, cleanDescriptive, MAX_DESCRIPTIVE } from "./edit-rules";
 
 // 레퍼런스 상세 읽기와 사용자 수정 (PLAN 10번)
@@ -44,7 +45,7 @@ export type ReferenceDetail = {
   createdAt: Date;
   userEditedAt: Date | null;
   tags: DetailTag[];
-  descriptive: { phrase: string; normalized: string; createdBy: string }[];
+  descriptive: { phrase: string; normalized: string; lang: "en" | "ko"; translation: string | null; createdBy: string }[];
   credits: { id: number; name: string; role: string; quote: string | null }[];
   sources: { pageUrl: string; imageUrl: string | null; sourcePlatform: string | null }[];
   sensory: { dimension: string; score: number | null; state: string }[];
@@ -59,7 +60,7 @@ export async function getReferenceDetail(id: number): Promise<ReferenceDetail | 
   const [secondary, tags, descriptive, credits, sources, sensory, jobs] = await Promise.all([
     sql`select ref_type from reference_secondary_types where reference_id = ${id} order by ref_type`,
     sql`select tag_id, role, evidence, evidence_quote, created_by from reference_tags where reference_id = ${id}`,
-    sql`select phrase, normalized, created_by from descriptive_tags where reference_id = ${id} order by id`,
+    sql`select phrase, normalized, lang, translation, created_by from descriptive_tags where reference_id = ${id} order by id`,
     sql`select ce.id, ce.name, rc.role, rc.evidence_quote from reference_credits rc join credit_entities ce on ce.id = rc.entity_id
         where rc.reference_id = ${id} order by ce.name`,
     sql`select page_url, image_url, source_platform from reference_sources where reference_id = ${id} order by id`,
@@ -92,7 +93,7 @@ export async function getReferenceDetail(id: number): Promise<ReferenceDetail | 
     createdAt: new Date(r.created_at),
     userEditedAt: r.user_edited_at ? new Date(r.user_edited_at) : null,
     tags: tags.map((t) => ({ tagId: t.tag_id, role: t.role, evidence: t.evidence, quote: t.evidence_quote, createdBy: t.created_by })),
-    descriptive: descriptive.map((d) => ({ phrase: d.phrase, normalized: d.normalized, createdBy: d.created_by })),
+    descriptive: descriptive.map((d) => ({ phrase: d.phrase, normalized: d.normalized, lang: d.lang, translation: d.translation, createdBy: d.created_by })),
     credits: credits.map((c) => ({ id: Number(c.id), name: c.name, role: c.role, quote: c.evidence_quote })),
     sources: sources.map((s) => ({ pageUrl: s.page_url, imageUrl: s.image_url, sourcePlatform: s.source_platform })),
     sensory: sensory.map((s) => ({ dimension: s.dimension_id, score: s.score, state: s.state })),
@@ -194,26 +195,66 @@ export async function removeTag(id: number, tagId: string): Promise<EditResult> 
   return done(`${tagById.get(tagId)?.name ?? "태그"}를 뺐습니다. 재분석해도 다시 붙지 않습니다.`);
 }
 
-export async function addDescriptive(id: number, raw: string): Promise<EditResult> {
+/** 번역 정리: 비었거나 원문과 같으면 없음(null), 60자 넘으면 오류 */
+function cleanTranslation(raw: string, phrase: string): { ok: true; value: string | null } | { ok: false; error: string } {
+  const t = raw.normalize("NFKC").replace(/\s+/g, " ").trim();
+  if (!t || t.toLowerCase() === phrase.toLowerCase()) return { ok: true, value: null };
+  if (t.length > 60) return { ok: false, error: "번역은 60자 이하로 적어 주세요." };
+  return { ok: true, value: t };
+}
+
+/**
+ * Descriptive Tag 붙이기. 원문은 적은 언어 그대로 두고(한글이 있으면 ko), 다른 언어 번역은 선택으로 함께 저장한다.
+ * 원문이나 번역이 이미 있는 태그의 원문·번역과 같으면 같은 태그로 보고 막는다.
+ */
+export async function addDescriptive(id: number, raw: string, rawTranslation = ""): Promise<EditResult> {
   const c = cleanDescriptive(raw);
   if (!c.ok) return fail(c.error);
+  const tr = cleanTranslation(rawTranslation, c.phrase);
+  if (!tr.ok) return fail(tr.error);
+  const keys = [c.normalized, tr.value?.toLowerCase()].filter((k): k is string => !!k);
   const sql = sqlOrThrow();
-  const [row] = await sql`select count(*)::int n, bool_or(normalized = ${c.normalized}) dup from descriptive_tags where reference_id = ${id}`;
-  if (row.dup) return fail("이미 있는 Descriptive Tag입니다.");
+  const [row] = await sql`select count(*)::int n,
+      bool_or(normalized = any(${keys}::text[]) or lower(translation) = any(${keys}::text[])) dup
+    from descriptive_tags where reference_id = ${id}`;
+  if (row.dup) return fail("이미 있는 Descriptive Tag입니다. (원문이나 번역이 같습니다)");
   if (row.n >= MAX_DESCRIPTIVE) return fail(`Descriptive Tags는 최대 ${MAX_DESCRIPTIVE}개입니다.`);
   await sql.transaction([
-    sql`delete from descriptive_tag_exclusions where reference_id = ${id} and normalized = ${c.normalized}`,
-    sql`insert into descriptive_tags (reference_id, phrase, normalized, created_by) values (${id}, ${c.phrase}, ${c.normalized}, 'user')`,
+    sql`delete from descriptive_tag_exclusions where reference_id = ${id} and normalized = any(${keys}::text[])`,
+    sql`insert into descriptive_tags (reference_id, phrase, normalized, lang, translation, created_by)
+        values (${id}, ${c.phrase}, ${c.normalized}, ${isKorean(c.phrase) ? "ko" : "en"}, ${tr.value}, 'user')`,
   ]);
   await touch(id);
   return done(`“${c.phrase}”를 붙였습니다.`);
 }
 
+/** 이미 있는 Descriptive Tag의 번역만 고친다. 태그는 하나 그대로이고, 번역은 그 태그의 다른 언어 표기다 */
+export async function setDescriptiveTranslation(id: number, normalized: string, raw: string): Promise<EditResult> {
+  const sql = sqlOrThrow();
+  const [cur] = await sql`select phrase from descriptive_tags where reference_id = ${id} and normalized = ${normalized}`;
+  if (!cur) return fail("Descriptive Tag를 찾지 못했습니다.");
+  const tr = cleanTranslation(raw, cur.phrase as string);
+  if (!tr.ok) return fail(tr.error);
+  // 다른 태그의 원문·번역과 같은 번역은 막는다 (번역이 별도 태그처럼 겹치지 않게)
+  if (tr.value) {
+    const k = tr.value.toLowerCase();
+    const [dup] = await sql`select 1 from descriptive_tags where reference_id = ${id} and normalized <> ${normalized}
+      and (normalized = ${k} or lower(translation) = ${k}) limit 1`;
+    if (dup) return fail("다른 Descriptive Tag와 같은 말입니다.");
+  }
+  await sql`update descriptive_tags set translation = ${tr.value} where reference_id = ${id} and normalized = ${normalized}`;
+  await touch(id);
+  return done(tr.value ? `번역을 “${tr.value}”(으)로 저장했습니다.` : "번역을 지웠습니다.");
+}
+
 export async function removeDescriptive(id: number, normalized: string): Promise<EditResult> {
   const sql = sqlOrThrow();
+  // 지운 태그는 원문과 번역 모두 기억해, 재분석이 같은 뜻을 다른 언어로 다시 붙이지 않게 한다
+  const [cur] = await sql`select translation from descriptive_tags where reference_id = ${id} and normalized = ${normalized}`;
+  const keys = [normalized, ((cur?.translation as string | null) ?? "").toLowerCase()].filter(Boolean);
   await sql.transaction([
     sql`delete from descriptive_tags where reference_id = ${id} and normalized = ${normalized}`,
-    sql`insert into descriptive_tag_exclusions (reference_id, normalized) values (${id}, ${normalized}) on conflict do nothing`,
+    ...keys.map((k) => sql`insert into descriptive_tag_exclusions (reference_id, normalized) values (${id}, ${k}) on conflict do nothing`),
   ]);
   await touch(id);
   return done("Descriptive Tag를 뺐습니다.");

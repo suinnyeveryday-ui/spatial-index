@@ -52,8 +52,8 @@ export function checkAddTag(current: string[], tagId: string, types: { primary: 
   return { ok: true, remove: [...remove] };
 }
 
-/** Descriptive Tag 정리: 공백 정리, 60자 이하, 표준 태그 이름과 같으면 안 된다 */
-const standardNames = new Set(TAXONOMY.tags.map((t) => t.name.toLowerCase()));
+/** Descriptive Tag 정리: 공백 정리, 60자 이하, 표준 태그 이름(영어·한국어 표시명·검색어)과 같으면 안 된다 */
+const standardNames = new Set(TAXONOMY.tags.flatMap((t) => [t.name, t.labelKo ?? "", ...t.synonymsKo].map((s) => s.toLowerCase()).filter(Boolean)));
 export function cleanDescriptive(phrase: string): { ok: true; phrase: string; normalized: string } | { ok: false; error: string } {
   const p = phrase.normalize("NFKC").replace(/\s+/g, " ").trim();
   if (!p) return { ok: false, error: "내용을 적어 주세요." };
@@ -90,14 +90,20 @@ export function mergeAiTags<T extends { tagId: string }>(userTags: string[], aiT
 /** 단수·복수만 다른 문구를 같은 것으로 본다 (minimal furnishings = minimal furnishing) */
 const looseKey = (s: string) => s.toLowerCase().split(/[\s-]+/).map((w) => w.replace(/(?<=\w{3})(es|s)$/, "")).join(" ");
 
-export function mergeAiDescriptive(userNormalized: string[], ai: string[], excluded: string[]): string[] {
+/**
+ * userKeys: 사용자 Descriptive Tag의 원문·번역(소문자). 원문이든 번역이든 겹치면 같은 태그로 본다.
+ * userCount: 사용자 태그 개수 (5개 한도 계산)
+ */
+export function mergeAiDescriptive<T extends { phrase: string; translation: string | null }>(
+  userKeys: string[], userCount: number, ai: T[], excluded: string[],
+): T[] {
   const ex = new Set(excluded.map(looseKey));
-  const seen = new Set(userNormalized.map(looseKey));
-  const out: string[] = [];
+  const seen = new Set(userKeys.map(looseKey));
+  const out: T[] = [];
   for (const d of ai) {
-    const n = looseKey(d);
-    if (ex.has(n) || seen.has(n) || seen.size >= MAX_DESCRIPTIVE) continue;
-    seen.add(n);
+    const keys = [d.phrase, d.translation].filter((s): s is string => !!s).map(looseKey);
+    if (keys.some((k) => ex.has(k) || seen.has(k)) || userCount + out.length >= MAX_DESCRIPTIVE) continue;
+    keys.forEach((k) => seen.add(k));
     out.push(d);
   }
   return out;

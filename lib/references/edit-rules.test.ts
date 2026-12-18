@@ -54,8 +54,11 @@ describe("재분석 결과와 사용자 수정 합치기", () => {
     expect(out).toEqual([]);
   });
   it("Descriptive: 지운 것은 다시 붙지 않고 5개를 넘지 않는다", () => {
-    expect(mergeAiDescriptive(["a", "b", "c", "d"], ["Spiral stair", "e", "f"], ["spiral stair"])).toEqual(["e"]);
+    const d = (phrase: string, translation: string | null = null) => ({ phrase, translation });
+    expect(mergeAiDescriptive(["a", "b", "c", "d"], 4, [d("Spiral stair"), d("e"), d("f")], ["spiral stair"])).toEqual([d("e")]);
     // 단수·복수만 다른 문구도 지운 것으로 본다
-    expect(mergeAiDescriptive([], ["minimal furnishing", "bookshelves"], ["minimal furnishings"])).toEqual(["bookshelves"]);
+    expect(mergeAiDescriptive([], 0, [d("minimal furnishing"), d("bookshelves")], ["minimal furnishings"])).toEqual([d("bookshelves")]);
+    // 사용자가 한국어로 적은 태그와 AI 번역이 같으면 같은 태그다 (번역을 따로 등록하지 않음)
+    expect(mergeAiDescriptive(["복층 보이드"], 1, [d("double-height void", "복층 보이드"), d("loft", "로프트")], [])).toEqual([d("loft", "로프트")]);
   });
 });

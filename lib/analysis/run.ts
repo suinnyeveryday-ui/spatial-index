@@ -204,11 +204,12 @@ async function saveResult(refId: number, r: ValidatedAnalysis, jobId: number, ra
   const [userTags, excludedTags, userDesc, excludedDesc] = await Promise.all([
     sql`select tag_id from reference_tags where reference_id = ${refId} and created_by = 'user'`,
     sql`select tag_id from reference_tag_exclusions where reference_id = ${refId}`,
-    sql`select normalized from descriptive_tags where reference_id = ${refId} and created_by = 'user'`,
+    sql`select normalized, translation from descriptive_tags where reference_id = ${refId} and created_by = 'user'`,
     sql`select normalized from descriptive_tag_exclusions where reference_id = ${refId}`,
   ]);
   const aiTags = mergeAiTags(userTags.map((t) => t.tag_id as string), r.tags, excludedTags.map((t) => t.tag_id as string));
-  const aiDesc = mergeAiDescriptive(userDesc.map((d) => d.normalized as string), r.descriptive, excludedDesc.map((d) => d.normalized as string));
+  const userDescKeys = userDesc.flatMap((d) => [d.normalized as string, ((d.translation as string | null) ?? "").toLowerCase()]).filter(Boolean);
+  const aiDesc = mergeAiDescriptive(userDescKeys, userDesc.length, r.descriptive, excludedDesc.map((d) => d.normalized as string));
 
   const queries = [
     sql`update reference_items set
@@ -235,8 +236,9 @@ async function saveResult(refId: number, r: ValidatedAnalysis, jobId: number, ra
     ),
     sql`delete from descriptive_tags where reference_id = ${refId} and created_by = 'ai'`,
     ...aiDesc.map(
-      (d) => sql`insert into descriptive_tags (reference_id, phrase, normalized, created_by)
-                 values (${refId}, ${d}, ${d.toLowerCase()}, 'ai') on conflict (reference_id, normalized) do nothing`,
+      (d) => sql`insert into descriptive_tags (reference_id, phrase, normalized, lang, translation, created_by)
+                 values (${refId}, ${d.phrase}, ${d.phrase.toLowerCase()}, 'en', ${d.translation}, 'ai')
+                 on conflict (reference_id, normalized) do nothing`,
     ),
     ...credits.map(
       (c) => sql`insert into reference_credits (reference_id, entity_id, role, evidence_quote)

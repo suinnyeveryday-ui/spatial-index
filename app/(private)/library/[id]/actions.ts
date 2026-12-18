@@ -46,7 +46,10 @@ export async function removeTag(p: FormState, f: FormData) {
   return run(f, (id) => detail.removeTag(id, text(f, "tagId")));
 }
 export async function addDescriptive(p: FormState, f: FormData) {
-  return run(f, (id) => detail.addDescriptive(id, text(f, "phrase")));
+  return run(f, (id) => detail.addDescriptive(id, text(f, "phrase"), text(f, "translation")));
+}
+export async function saveDescriptiveTranslation(p: FormState, f: FormData) {
+  return run(f, (id) => detail.setDescriptiveTranslation(id, text(f, "normalized"), text(f, "translation")));
 }
 export async function removeDescriptive(p: FormState, f: FormData) {
   return run(f, (id) => detail.removeDescriptive(id, text(f, "normalized")));

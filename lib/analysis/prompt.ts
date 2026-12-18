@@ -4,7 +4,7 @@ import { TAXONOMY } from "@/lib/taxonomy";
 // 지시문 내용을 바꾸면 PROMPT_VERSION을 올린다. 분석 기록에 남아 어떤 지시문으로 분석했는지 알 수 있다. (D-046)
 // 이 글은 요청마다 똑같아서 프롬프트 캐시로 재사용된다. 날짜나 레퍼런스 정보처럼 바뀌는 값을 넣지 않는다.
 
-export const PROMPT_VERSION = "p1";
+export const PROMPT_VERSION = "p2";
 
 const LEVEL_MARK = { always: "●", if_visible: "○", none: "–" } as const;
 const TYPES = ["space", "material", "graphic", "object", "archive", "concept"] as const;
@@ -72,7 +72,7 @@ If you cannot decide between types, still choose the best one and set type_uncer
 7. Names of architects, designers, brands, photographers and places go to credits, never to tags — only if written in the metadata.
    name must be copied exactly from the metadata; evidence_quote is the phrase where it appears; aliases = other spellings of the same name that appear in the metadata (may be empty).
 8. tag_id must be the full id: axis id + "." + tag suffix as listed (for sub-tags the suffix contains a dot, e.g. physical.material.material_family.timber.oak).
-   Never invent ids. Features not covered by the taxonomy go to descriptive_tags (at most 5 short English phrases).
+   Never invent ids. Notable features not covered by the taxonomy go to descriptive_tags (usually 2–5 when there is an image, at most 5). Each item is ONE feature: "en" = a short English phrase, "ko" = a natural Korean translation of the same phrase (not a second tag).
 9. If there is NO image: give types, metadata-evidence tags and credits only. No visual or interpretive tags, no descriptive tags, every sensory dimension "unknown".
 10. Sensory profile: rate each dimension 1–5 from the image only (relative, not measured). Use "unknown" if it cannot be judged, "na" if it does not apply to this type.
 

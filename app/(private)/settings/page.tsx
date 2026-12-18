@@ -6,16 +6,19 @@ import { kstLabel, periodBounds } from "@/lib/analysis/limits";
 import { analysisModel, analysisProvider } from "@/lib/analysis/model";
 import { queueStatus } from "@/lib/analysis/queue";
 import { usageSummary } from "@/lib/analysis/usage";
-import { saveLimits } from "./actions";
+import { Bi } from "@/app/components/bi";
+import { layerLabel, tagLabel, TAG_DISPLAY_LABELS, TAG_DISPLAY_VALUES } from "@/lib/display/labels";
+import { getTagDisplay } from "@/lib/display/settings";
+import { saveDisplay, saveLimits } from "./actions";
 
 export const metadata: Metadata = { title: "Settings · Spatial Index" };
 
-// 설정: AI 분석 한도와 이번 달 사용량 (PLAN 9번). 화면 마무리는 PLAN 12번.
+// 설정: AI 분석 한도와 이번 달 사용량 (PLAN 9번), 태그 표시 방식 (PLAN 11번). 화면 마무리는 PLAN 12번.
 export default function SettingsPage({ searchParams }: PageProps<"/settings">) {
   return (
     <div className="px-6 py-10 sm:px-10">
       <p className="note">Settings</p>
-      <h1 className="mt-1 font-serif text-[44px] leading-none">Usage &amp; Limits</h1>
+      <h1 className="mt-1 font-serif text-[44px] leading-none">Usage, Limits &amp; Display</h1>
       <Suspense fallback={<p className="note mt-10">Loading…</p>}>
         <SettingsBody searchParams={searchParams} />
       </Suspense>
@@ -29,7 +32,7 @@ async function SettingsBody({ searchParams }: { searchParams: PageProps<"/settin
   await requireSession();
   await connection();
   const sp = await searchParams;
-  const [usage, queue] = await Promise.all([usageSummary(), queueStatus()]);
+  const [usage, queue, display] = await Promise.all([usageSummary(), queueStatus(), getTagDisplay()]);
   const bounds = periodBounds(new Date());
   const provider = analysisProvider();
   const dailyPct = usage.dailyLimit > 0 ? Math.min(100, (usage.today / usage.dailyLimit) * 100) : 100;
@@ -78,6 +81,43 @@ async function SettingsBody({ searchParams }: { searchParams: PageProps<"/settin
           <li>건수는 실제 AI 호출 기준이라, 다시 시도한 호출도 한 건으로 셉니다. 비용은 요금표로 어림한 값이라 실제 청구액과 조금 다를 수 있습니다.</li>
           <li>AI 제공사 콘솔(지금은 OpenAI)에서도 월 사용 한도를 따로 설정해 두세요. 제공사의 과금 주기는 이 앱의 초기화 시점과 다를 수 있습니다.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="display-title" className="lg:col-span-2">
+        <h2 id="display-title" className="caption border-b border-foreground pb-2">태그 표시 · Tag Display</h2>
+        <form action={saveDisplay} className="mt-5">
+          <fieldset>
+            <legend className="text-[13px]">Standard Tags와 층위·축 이름, Descriptive Tags를 어떤 언어로 보여 줄까요?</legend>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              {TAG_DISPLAY_VALUES.map((v) => (
+                <label key={v} className="cursor-pointer border border-line p-4 transition-colors hover:border-foreground has-[:checked]:border-foreground has-[:checked]:bg-surface">
+                  <span className="flex items-center gap-2">
+                    <input type="radio" name="display" value={v} defaultChecked={display === v} className="accent-black" />
+                    <span className="font-serif text-lg">{TAG_DISPLAY_LABELS[v].title}</span>
+                    {v === "both" && <span className="caption">기본</span>}
+                  </span>
+                  <span className="note mt-1 block">{TAG_DISPLAY_LABELS[v].note}</span>
+                  {/* 미리보기: 실제 화면과 같은 위계 */}
+                  <span aria-hidden className="mt-4 block border-t border-line pt-3">
+                    <Bi label={layerLabel("perceptual", v)} className="caption text-foreground" subClassName="!text-[10px] tracking-normal normal-case" />
+                    <span className="mt-2 flex flex-wrap gap-1.5">
+                      {["perceptual.light.delivery.diffused", "physical.material.material_family.timber.oak"].map((id) => (
+                        <span key={id} className="border border-line bg-paper px-2 py-1 text-[12px]">
+                          <Bi label={tagLabel(id, v)} subClassName="text-[11px]" />
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="mt-4 flex items-center gap-4">
+            <button type="submit" className="bg-foreground px-5 py-2.5 font-serif text-[15px] italic text-background hover:opacity-80">Save display</button>
+            <p role="status" className="text-[12px] text-muted">{sp.display === "saved" ? "표시 방식을 저장했습니다." : sp.error === "display" ? "표시 방식을 다시 골라 주세요." : ""}</p>
+          </div>
+        </form>
+        <p className="note mt-4">표시만 바뀝니다. 태그 ID와 영어 표준 이름은 그대로이고, 검색은 표시 방식과 관계없이 영어·한국어 모두 됩니다. 메모와 저장 이유는 적은 언어 그대로 저장·검색됩니다.</p>
       </section>
     </div>
   );

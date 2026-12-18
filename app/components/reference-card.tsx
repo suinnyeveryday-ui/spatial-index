@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { ReferenceCard as Ref } from "@/lib/references/store";
 import { ANALYSIS_LABELS, COLLECT_LABELS, REVIEW_LABELS, refNo } from "@/lib/references/labels";
 import { REFERENCE_TYPE_LABELS } from "@/lib/taxonomy";
+import { tagLabel, type TagDisplay } from "@/lib/display/labels";
+import { Bi } from "./bi";
 import { RemoteImage } from "./remote-image";
 
 // 실제 레퍼런스 카드. 견본 카드(IndexCard)와 같은 색인 탭·떠오르는 반응을 쓰되, 아래에 세 가지 상태를 보여 준다.
 // 이미지가 있으면 사진 위에 제목을, 없으면(Link Only) 종이 카드에 제목을 크게 적는다.
-export function ReferenceCard({ item }: { item: Ref }) {
+export function ReferenceCard({ item, display }: { item: Ref; display: TagDisplay }) {
   const url = new URL(item.pageUrl);
   const host = url.hostname.replace(/^www\./, "");
   // 제목을 못 읽은 링크(PDF 등)는 주소의 마지막 부분을 이름으로 보여 준다
@@ -61,7 +63,7 @@ export function ReferenceCard({ item }: { item: Ref }) {
         )}
       </div>
 
-      {(item.primaryType || item.tagNames.length > 0 || item.needsReviewReason) && (
+      {(item.primaryType || item.tagIds.length > 0 || item.needsReviewReason) && (
         <div className="space-y-1.5 border-t border-line px-3 pt-2.5">
           {item.primaryType && (
             <p className="caption text-foreground">
@@ -69,8 +71,16 @@ export function ReferenceCard({ item }: { item: Ref }) {
               {item.creditNames.length > 0 && <span className="ml-2 normal-case tracking-normal text-muted">{item.creditNames.join(", ")}</span>}
             </p>
           )}
-          {item.tagNames.length > 0 && (
-            <p className="line-clamp-2 text-[11px] leading-relaxed text-muted">{item.tagNames.join(" · ")}</p>
+          {item.tagIds.length > 0 && (
+            // 병기일 때 한국어는 더 옅게: 영어 표준 이름이 먼저 읽히게 한다
+            <p className="line-clamp-2 text-[11px] leading-relaxed text-foreground/70">
+              {item.tagIds.map((id, i) => (
+                <span key={id}>
+                  {i > 0 && <span className="text-muted/60" aria-hidden> · </span>}
+                  <Bi label={tagLabel(id, display)} subClassName="!text-[10px] !ml-1 text-muted/80" />
+                </span>
+              ))}
+            </p>
           )}
           {item.analysisStatus === "needs_review" && item.needsReviewReason && (
             <p className="line-clamp-2 text-[11px] leading-relaxed text-foreground">{item.needsReviewReason}</p>

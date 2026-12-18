@@ -85,6 +85,111 @@ Layer (층위)            Perceptual
 - **AI는 Standard Tags를 새로 만들지 않는다.** 목록에 없는 특징은 Descriptive Tags로만 표현한다.
 - **Descriptive Tags도 중복을 막는다.** 대소문자, 단수·복수, 띄어쓰기를 맞춘 뒤 비교해 같은 레퍼런스에 같은 문구를 두 번 붙이지 않는다. Standard Tag나 그 동의어와 같은 뜻의 문구는 Descriptive Tag로 만들지 않는다.
 
+
+### 2.4 한·영 표시명과 검색어
+
+- **기준은 영어 이름과 ID다.** 한국어는 표시명과 검색어로만 붙고, ID와 영어 표준 이름은 바뀌지 않는다.
+- **태그**: 5·6장 표의 괄호 안이 한국어 표시명이다. 쉼표로 나뉜 말은 모두 한국어 검색어(동의어)로 쓴다.
+- **층위·속성·하위 분류 축**: 아래 표의 한국어 표시명을 쓴다. 같은 영어 이름이 속성과 축에 함께 있으면 구분 칸으로 나눈다.
+- **표시 방식**: 앱 설정에서 English / 한국어 / 한·영 병기 중 고른다. 기본은 한·영 병기다. 병기할 때는 영어를 위에, 한국어를 작고 옅게 아래나 옆에 둔다.
+- **검색**: 영어 이름, 한국어 표시명, 한국어 검색어 중 무엇으로 찾아도 같은 태그 ID로 연결된다. (9장 4번)
+- **Descriptive Tags**: 문구 하나에 원문과 번역(영어 ↔ 한국어)을 함께 저장한다. 번역을 다른 태그로 따로 등록하지 않으며, 원문이든 번역이든 같은 태그로 검색된다.
+
+| 구분 | 영어 이름 | 한국어 표시명 |
+|---|---|---|
+| 층위 | Physical | 물리 |
+| 층위 | Perceptual | 지각 |
+| 층위 | Experiential | 경험 |
+| 층위 | Contextual | 맥락 |
+| 속성 | Material | 재료 |
+| 속성 | Finish | 마감 |
+| 속성 | Structure | 구조 |
+| 속성 | Form | 형태 |
+| 속성 | Light | 빛 |
+| 속성 | Colour | 색 |
+| 속성 | Density | 밀도 |
+| 속성 | Texture | 질감 |
+| 속성 | Contrast | 대비 |
+| 속성 | Atmosphere | 분위기 |
+| 속성 | Intimacy | 친밀감 |
+| 속성 | Openness | 개방감 |
+| 속성 | Spatial Tension | 공간 긴장감 |
+| 속성 | Program | 용도 |
+| 속성 | Period | 시대 |
+| 속성 | Style | 양식 |
+| 속성 | Region | 지역 |
+| 속성 | Design Context | 디자인 맥락 |
+| 속성 | Spatial Configuration | 공간 구성 |
+| 속성 | Threshold | 경계·전이 |
+| 속성 | Pattern | 패턴 |
+| 속성 | Format | 규격 |
+| 속성 | Typography | 타이포그래피 |
+| 속성 | Composition | 구성 |
+| 속성 | Medium | 매체 |
+| 속성 | Object Category | 오브제 분류 |
+| 속성 | Construction | 제작 방식 |
+| 속성 | Document | 기록 자료 |
+| 속성 | Abstract Quality | 추상적 특성 |
+| 속성 | Source Medium | 원천 매체 |
+| 축 | Material Appearance | 재료 외관 |
+| 축 | Material Family | 재료 계열 |
+| 축 | Surface Sheen | 표면 광택 |
+| 축 | Surface Condition | 표면 상태 |
+| 축 | Finish Process | 마감 공법 |
+| 축 | Structural Expression | 구조 표현 |
+| 축 | Ceiling Form | 천장 형태 |
+| 축 | Structural System | 구조 방식 |
+| 축 | Form Language | 형태 언어 |
+| 축 | Massing | 매스 |
+| 축 | Edge & Profile | 모서리·윤곽 |
+| 축 | Geometric Motif | 기하 모티프 |
+| 축 | Source | 광원 |
+| 축 | Distribution | 빛 분포 |
+| 축 | Delivery | 조사 방식 |
+| 축 | Brightness | 밝기 |
+| 축 | Pattern | 빛 무늬 |
+| 축 | Hue | 색상 |
+| 축 | Saturation | 채도 |
+| 축 | Temperature | 색온도 |
+| 축 | Value | 명도 |
+| 축 | Palette Strategy | 배색 방식 |
+| 축 | Visual Density | 시각 밀도 |
+| 축 | Arrangement | 배치 |
+| 축 | Repetition | 반복 |
+| 축 | Surface Texture | 표면 질감 |
+| 축 | Texture Scale | 질감 스케일 |
+| 축 | Texture Variety | 질감 다양성 |
+| 축 | Contrast Type | 대비 종류 |
+| 축 | Contrast Level | 대비 정도 |
+| 축 | Mood | 무드 |
+| 축 | Human Scale | 인체 척도 |
+| 축 | Spatial Enclosure | 위요감 |
+| 축 | View Relation | 시야 관계 |
+| 축 | Spatial Dynamic | 공간 역학 |
+| 축 | Use Cues | 사용 단서 |
+| 축 | Program | 용도 |
+| 축 | Period | 시대 |
+| 축 | Style | 양식 |
+| 축 | Region | 지역 |
+| 축 | Project Type | 프로젝트 유형 |
+| 축 | Plan Type | 평면 유형 |
+| 축 | Section Type | 단면 유형 |
+| 축 | Threshold Type | 전이 유형 |
+| 축 | Natural Pattern | 자연 무늬 |
+| 축 | Applied Pattern | 적용 패턴 |
+| 축 | Module | 모듈 |
+| 축 | Typeface Class | 서체 분류 |
+| 축 | Layout | 레이아웃 |
+| 축 | Format | 형식 |
+| 축 | Print Technique | 인쇄 기법 |
+| 축 | Category | 분류 |
+| 축 | Visible Joinery | 접합부 노출 |
+| 축 | Joinery Technique | 접합 기법 |
+| 축 | Document Type | 자료 종류 |
+| 축 | Reproduction | 재현 방식 |
+| 축 | Quality | 특성 |
+| 축 | Medium | 매체 |
+
 ---
 
 ## 3. 확인 근거 (Evidence)
@@ -393,7 +498,7 @@ PRD 「5. 주요 기능」 Must 2의 규칙을 분류 체계 기준으로 구체
    - 예: Light/Delivery가 *Diffused* 또는 *Indirect*이면서, Light/Brightness가 *Low-key*이고, Material/Material Appearance가 *Wood-like*인 레퍼런스
 2. **계층 검색**: 상위 태그로 검색하면 하위 태그가 붙은 레퍼런스도 포함한다. (예: *Stone* → *Marble*, *Travertine* 포함)
 3. **유형을 넘나드는 검색**: 공통 속성으로 검색하면 Space, Material, Object 등 서로 다른 유형의 레퍼런스가 함께 검색된다.
-4. **한국어 검색**: 한국어 검색어는 연결된 영어 표준 태그로 바꿔 검색한다. (예: "확산광" → *Diffused*)
+4. **한국어·한영 혼용 검색**: 한국어 검색어와 영어 이름은 모두 같은 표준 태그 ID로 바꿔 검색한다. (예: "확산광", "Diffused" → `perceptual.light.delivery.diffused`) 한 검색어에 한국어와 영어가 섞여도(예: "오크 diffused") 말마다 태그로 바꾼 뒤 모두 만족하는 자료를 찾는다. 태그로 바뀌지 않는 말은 제목·출처·메모 등 글에서 찾는다. 사용자 메모와 저장 이유는 입력한 언어 그대로 저장하고 검색한다.
 5. **근거 필터**: 필요하면 근거(Visual / Interpretive / Metadata)로 결과를 좁힐 수 있다. (예: 출처에서 확인된 *Travertine*만 보기)
 6. **변경된 태그**: 통합된 태그로 검색하면 통합 전 태그가 붙은 레퍼런스도 함께 검색된다.
 7. **Credits 검색**: 건축가, 디자이너, 브랜드 등 Credits도 검색과 필터링에 쓴다. 같은 대상의 다른 표기(예: "Tadao Ando", "安藤忠雄", "안도 다다오")는 하나의 대상으로 묶어 함께 검색되게 한다. Credits 조건은 태그 조건과 AND로 결합한다.
@@ -559,6 +664,7 @@ PRD 「8. 기술 스택」의 데이터 구조 중 분류 체계에 관한 부�
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v0.1 (보강) | 2026-12-18 | 2.4 한·영 표시명 추가: 층위·속성·축 한국어 표시명, 표시 방식(기본 한·영 병기), Descriptive Tags 원문·번역 저장, 한영 혼용 검색(9장 4번). 태그 ID와 영어 이름은 그대로 |
 | v0.1 | 2026-12-18 | 첫 버전. 4개 층위, 5단계 구조, 확인 근거, 유형별 적용 범위, 단계형 감각 프로필 설계. PRD 최종 검토 결과(이미지 없는 자료의 제한적 분석, 검토 상태, 키워드 검색, 분석 기록) 반영 |
 
 ### 14.2 미결 사항

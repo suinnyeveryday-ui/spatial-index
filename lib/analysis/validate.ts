@@ -11,13 +11,14 @@ type Evidence = "visual" | "interpretive" | "metadata";
 
 export type ValidTag = { tagId: string; role: "primary" | "secondary"; evidence: Evidence; quote: string | null };
 export type ValidCredit = { name: string; kind: (typeof CREDIT_KINDS)[number]; aliases: string[]; quote: string };
+export type ValidDescriptive = { phrase: string; translation: string | null };
 export type ValidSensory = { dimension: string; state: "scored" | "unknown" | "na"; score: number | null };
 
 export type ValidatedAnalysis = {
   primaryType: RefType | null;
   secondaryTypes: RefType[];
   tags: ValidTag[];
-  descriptive: string[];
+  descriptive: ValidDescriptive[];
   credits: ValidCredit[];
   sensory: ValidSensory[];
   violations: string[];
@@ -35,7 +36,8 @@ const tagById = new Map(TAXONOMY.tags.map((t) => [t.id, t]));
 const axisById = new Map(TAXONOMY.axes.map((a) => [a.id, a]));
 const attrById = new Map(TAXONOMY.attributes.map((a) => [a.id, a]));
 const applicability = new Map(TAXONOMY.applicability.map((a) => [`${a.attributeId}|${a.refType}`, a.level]));
-const tagNames = new Set(TAXONOMY.tags.map((t) => t.name.toLowerCase()));
+// 표준 태그 이름·한국어 표시명·검색어와 같은 문구는 Descriptive Tag로 만들지 않는다 (TAXONOMY.md 2.3)
+const tagNames = new Set(TAXONOMY.tags.flatMap((t) => [t.name, t.labelKo ?? "", ...t.synonymsKo].map((s) => s.toLowerCase()).filter(Boolean)));
 
 const norm = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 const isRefType = (s: string): s is RefType => (REF_TYPES as readonly string[]).includes(s);
@@ -175,15 +177,18 @@ export function validateAnalysis(raw: AnalysisOutput, ctx: ValidateContext): Val
   }
 
   // 7) Descriptive Tags 최대 5개 (이미지 없는 자료는 만들지 않음)
-  const descriptive: string[] = [];
+  const descriptive: ValidDescriptive[] = [];
   if (ctx.hasImage) {
     const dseen = new Set<string>();
     for (const d of raw.descriptive_tags) {
-      const phrase = d.replace(/\s+/g, " ").trim();
+      const phrase = d.en.replace(/\s+/g, " ").trim();
       const key = norm(phrase);
       if (!phrase || phrase.length > 60 || dseen.has(key) || tagNames.has(key)) continue;
+      // 번역: 한글이 있고 60자 이하일 때만 쓴다
+      const ko = d.ko.normalize("NFKC").replace(/\s+/g, " ").trim();
+      const translation = ko && ko.length <= 60 && /[가-힣]/.test(ko) && norm(ko) !== key ? ko : null;
       dseen.add(key);
-      descriptive.push(phrase);
+      descriptive.push({ phrase, translation });
     }
     if (descriptive.length > LIMITS.descriptive) violations.push(`Descriptive Tags ${descriptive.length}개라 5개만 남김`);
     descriptive.splice(LIMITS.descriptive);

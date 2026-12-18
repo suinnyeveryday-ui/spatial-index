@@ -22,7 +22,8 @@ export const AnalysisSchema = z.object({
       evidence_quote: z.string().nullable(),
     }),
   ),
-  descriptive_tags: z.array(z.string()),
+  // 한 문구에 영어 원문과 한국어 번역을 함께 받는다. 번역을 별도 태그로 만들지 않는다 (TAXONOMY.md 2.4)
+  descriptive_tags: z.array(z.object({ en: z.string(), ko: z.string() })),
   credits: z.array(
     z.object({
       name: z.string(),
